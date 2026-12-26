@@ -3,7 +3,7 @@ title: vetro
 description: The concise UI language that compiles to GTK at build time.
 ---
 
-Every Singularity app authors its interface in `.vetro` files. vetro is a small,
+Every Sinty app authors its interface in `.vetro` files. vetro is a small,
 declarative language for describing a GTK widget tree, compiled to a standard GTK
 `.ui` file at build time. There is no runtime cost: what ships is plain, fast GTK
 loaded through `GtkBuilder`.
@@ -28,7 +28,7 @@ on). Children go in the braces. Method-style calls chain on after: `.cssClass(..
 adds a CSS class, and `.translatable(...)` marks a string for translation.
 
 You can use generic GTK widgets (`Box`, `Button`, `Label`, `Image`, `Grid`,
-`ScrolledWindow`) and the Singularity primitives from
+`ScrolledWindow`) and the Sinty primitives from
 [libsingularity](/docs/libsingularity/) in the same tree.
 
 ## What it compiles to

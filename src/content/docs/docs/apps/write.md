@@ -1,6 +1,6 @@
 ---
 title: Write
-description: The Singularity markdown editor and PDF reader.
+description: The Sinty markdown editor and PDF reader.
 ---
 
 Write is for prose. It is a Markdown editor with a live preview, a reader for

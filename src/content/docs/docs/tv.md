@@ -1,9 +1,9 @@
 ---
-title: Singularity on a TV
+title: Sinty on a TV
 description: The TV home, moving around with a remote, apps that are made for the TV and apps that are not, and what the TV interface does to save power.
 ---
 
-When a screen behaves as a TV, Singularity swaps the desktop for an interface
+When a screen behaves as a TV, Sinty swaps the desktop for an interface
 made to be read from the sofa and driven with a remote, a keyboard or a game
 pad. To make a screen a TV, see [Screens and form factors](/docs/screens/).
 

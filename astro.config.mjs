@@ -5,9 +5,10 @@ export default defineConfig({
   site: 'https://sinty.dev',
   integrations: [
     starlight({
-      title: 'Singularity OS',
-      description: 'Singularity OS - A new operating system.',
-      logo: { src: './src/assets/logo.svg', alt: 'Singularity OS', replacesTitle: true },
+      title: 'Sinty OS',
+      favicon: '/icon.svg',
+      description: 'Sinty OS - A new operating system.',
+      logo: { src: './src/assets/logo.svg', alt: 'Sinty OS', replacesTitle: true },
       customCss: ['@fontsource-variable/montserrat', './src/styles/tokens.css', './src/styles/starlight-skins.css'],
       sidebar: [
         {
@@ -21,7 +22,7 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Using Singularity',
+          label: 'Using Sinty',
           items: [
             { label: 'Desktop tour', slug: 'docs/desktop-tour' },
             { label: 'Scrolling tiling', slug: 'docs/scrolling-tiling' },
@@ -34,8 +35,8 @@ export default defineConfig({
             { label: 'Sinty AI', slug: 'docs/sinty-ai' },
             { label: 'Keyboard shortcuts', slug: 'docs/keyboard-shortcuts' },
             { label: 'Screens and form factors', slug: 'docs/screens' },
-            { label: 'Singularity on a TV', slug: 'docs/tv' },
-            { label: 'Singularity on a watch', slug: 'docs/watch' },
+            { label: 'Sinty on a TV', slug: 'docs/tv' },
+            { label: 'Sinty on a watch', slug: 'docs/watch' },
             { label: 'Web apps', slug: 'docs/web-apps' },
             { label: 'Typing and input methods', slug: 'docs/typing' },
             { label: 'Profiles and focus', slug: 'docs/profiles' },
@@ -117,7 +118,7 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Building on Singularity',
+          label: 'Building on Sinty',
           items: [
             { label: 'Under the Hood', slug: 'docs/under-the-hood' },
             { label: 'Repositories', slug: 'docs/repositories' },
@@ -202,7 +203,7 @@ export default defineConfig({
         {
           label: 'The bigger picture',
           items: [
-            { label: 'Singularity OS', slug: 'docs/singularity-os' },
+            { label: 'Sinty OS', slug: 'docs/singularity-os' },
             { label: 'Atom Loops', slug: 'docs/atom-loops' },
             { label: 'Contributing', slug: 'docs/contributing' },
           ],

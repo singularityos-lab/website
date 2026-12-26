@@ -47,8 +47,8 @@ Most boards have no TPM: the disk is unlocked with a passphrase, as described in
 3. Boot from it and follow the installer, as in
    [Installing Sinty OS](/docs/os/install/).
 
-ARM builds are listed in their own release, `nightly-arm64`, with the same columns
-as the PC builds plus the family kernels and the board firmware.
+The ARM image is on the [download page](/download/). Its release also carries the
+family kernels and the board firmware.
 
 ## Updates
 

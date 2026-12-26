@@ -1,6 +1,6 @@
 ---
 title: Videos
-description: The Singularity video player.
+description: The Sinty video player.
 ---
 
 Videos plays your local video files, simply.

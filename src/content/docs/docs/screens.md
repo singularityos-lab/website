@@ -1,9 +1,9 @@
 ---
 title: Screens and form factors
-description: How Singularity adapts to a desktop, a tablet, a phone or a TV, and how to choose what each connected screen behaves as.
+description: How Sinty adapts to a desktop, a tablet, a phone or a TV, and how to choose what each connected screen behaves as.
 ---
 
-Singularity is one shell that changes shape with the screen it runs on. The same
+Sinty is one shell that changes shape with the screen it runs on. The same
 session can be a desktop on a monitor, a tablet, a phone, or a TV interface driven
 by a remote, and each screen connected to the computer can behave in its own way.
 
@@ -14,15 +14,15 @@ by a remote, and each screen connected to the computer can behave in its own way
 | **Desktop** | Top bar, dock, windows you move and resize, the global menu. |
 | **Tablet** | Apps full screen, a home with the dock, a swipe up to go home, the top bar pulled down with a finger, and a divider to put two apps side by side. |
 | **Phone** | A paged home screen, the home pill, the notification shade and a stacked layout. See [Sinty OS on phones](/docs/os/mobile/). |
-| **TV** | A home built for a remote and a sofa, apps full screen, focus you move with the arrow keys. See [Singularity on a TV](/docs/tv/). |
-| **Watch** | A watch face, an apps grid and a quick settings shade. Developer preview. See [Singularity on a watch](/docs/watch/). |
+| **TV** | A home built for a remote and a sofa, apps full screen, focus you move with the arrow keys. See [Sinty on a TV](/docs/tv/). |
+| **Watch** | A watch face, an apps grid and a quick settings shade. Developer preview. See [Sinty on a watch](/docs/watch/). |
 
 Apps follow the screen they are on: a window moved from the monitor to the TV
 takes the TV layout as soon as it arrives.
 
 ## Automatic choice
 
-By default every screen is **Automatic**. Singularity measures the diagonal of
+By default every screen is **Automatic**. Sinty measures the diagonal of
 the screen:
 
 - below 2.2 inches it behaves as a **watch**;
@@ -37,7 +37,7 @@ When a Sinty Core says which kind of machine it is, Laptop, Desktop or TV in
 
 ## Choosing for each screen
 
-When you connect a screen, Singularity asks how it should behave and shows its
+When you connect a screen, Sinty asks how it should behave and shows its
 suggestion. Pick another one, or close the card to keep the suggestion.
 
 You can change it later in **Settings, Displays**: select the screen and set

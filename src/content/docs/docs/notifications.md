@@ -3,7 +3,7 @@ title: Notifications
 description: How notifications appear, how they are enriched and grouped, and how to quiet them.
 ---
 
-Notifications in Singularity arrive as small pop-ups and are kept in the
+Notifications in Sinty arrive as small pop-ups and are kept in the
 notification center so you can come back to them.
 
 ## Pop-ups
@@ -16,7 +16,7 @@ than stacking a second one.
 
 ## Enriched icons
 
-A notification is more useful when it looks like what it is about. Singularity
+A notification is more useful when it looks like what it is about. Sinty
 picks the most specific image a notification carries rather than always falling
 back to the app's logo: if the notification ships its own image, a path or raw
 image data, that is what you see. So a chat message can show the contact's avatar

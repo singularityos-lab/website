@@ -1,51 +1,43 @@
 ---
 title: The compositor
-description: How Singularity drives labwc, and the protocols it speaks.
+description: How Sinty drives its Wayland compositor, and the protocols it speaks.
 ---
 
-Singularity does not ship its own compositor. It builds on **labwc**, a
-lightweight, stacking Wayland compositor based on wlroots, and drives it from the
-shell. labwc is tracked on a `singularity` branch with a small set of patches on
-top of upstream.
+`sinty-compositor` is the Wayland compositor of Sinty. It is a fork of
+**labwc**, a lightweight stacking compositor based on wlroots, with the window
+materials, animations, tiling and previews the desktop needs added on top. The
+source lives in the `singularity` branch of the
+[labwc fork](https://github.com/singularityos-lab/labwc).
 
-## Built for labwc today, not married to it
-
-Right now the shell targets labwc, because it is small and capable and let the
-desktop come together quickly. That is a convenience, not a commitment. The stated
-goal, and a promise the project has made in the open, is for the shell to be
-compositor-agnostic: able to run on top of whichever Wayland compositor you bring.
-Work toward that is already underway, separating the labwc-specific pieces, the
-config files and the protocols below, behind a clean boundary so the shell does
-not assume any one compositor. So treat what follows as how it works on labwc
-today, not as a permanent dependency.
+The shell needs those additions, so it runs on this compositor and not on others.
 
 ## Configuration
 
-The shell writes labwc's configuration rather than asking you to edit it by
-hand. The files live under `~/.config/labwc`:
+The shell writes the compositor's configuration rather than asking you to edit it by
+hand. The files keep the names and the place they have in labwc, `~/.config/labwc`:
 
 - `rc.xml` holds keybindings, workspaces, and window rules. Keyboard shortcuts
-  set in the desktop are translated into labwc's key syntax and written here.
+  set in the desktop are translated into the compositor's key syntax and written here.
 - `themerc` holds the window decoration colors. The shell tints these with your
   accent so the borders match the rest of the desktop.
 - `environment.xml` holds the keyboard layout.
 
-After writing a change, the shell tells labwc to reload with a reconfigure, so
+After writing a change, the shell tells the compositor to reload with a reconfigure, so
 updates take effect without restarting your session.
 
 ## Talking to the compositor
 
-The shell talks to labwc over Wayland protocols: foreign-toplevel management for
+The shell talks to the compositor over Wayland protocols: foreign-toplevel management for
 the window list and activation, output management for displays, workspaces,
 gamma control for night light, screencopy for screenshots, and session lock for
 the lock screen.
 
-A few protocols are specific to Singularity, carried by the branch patches:
+A few protocols are specific to Sinty, carried by the branch patches:
 previews for the app switcher, tiling hints, and the blur used for frosted
 surfaces.
 
 ## Shortcuts across the boundary
 
-Because some bindings are handled by the shell and some by labwc, custom
+Because some bindings are handled by the shell and some by the compositor, custom
 [keyboard shortcuts](/docs/keyboard-shortcuts/) are pushed into `rc.xml` as well.
 A binding you set behaves the same regardless of which side acts on it.

@@ -3,7 +3,7 @@ title: Touchpad gestures
 description: The default workspace, launcher, desktop, and scrolling tiling gestures.
 ---
 
-Singularity keeps workspace gestures on four fingers and reserves three fingers
+Sinty keeps workspace gestures on four fingers and reserves three fingers
 for the active scrolling tiling strip. The surfaces and windows follow the
 gesture before settling into place when you release.
 

@@ -1,9 +1,9 @@
 ---
 title: Files
-description: The Singularity file manager.
+description: The Sinty file manager.
 ---
 
-Files is the file manager of the Singularity desktop. It lets you navigate,
+Files is the file manager of the Sinty desktop. It lets you navigate,
 organize, and act on everything on your machine, and reach files that live
 elsewhere on your network too.
 

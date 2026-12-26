@@ -1,6 +1,6 @@
 ---
 title: Calculator
-description: The Singularity calculator.
+description: The Sinty calculator.
 ---
 
 Calculator covers both quick sums and the longer expressions you reach for less

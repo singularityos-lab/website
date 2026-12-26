@@ -27,7 +27,7 @@ account and cannot be started from the desktop.
 Sites** to open only the sites in the list instead. Add a site by its address,
 such as `example.com`.
 
-The filter applies to the Singularity Browser. Other browsers need their own
+The filter applies to the Sinty Browser. Other browsers need their own
 settings, so block them in **Apps** if the child should only use this one.
 
 ## Screen time

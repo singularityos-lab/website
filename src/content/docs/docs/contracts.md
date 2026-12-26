@@ -1,9 +1,9 @@
 ---
 title: Contracts
-description: The public D-Bus, extension, and settings contracts Singularity exposes.
+description: The public D-Bus, extension, and settings contracts Sinty exposes.
 ---
 
-Singularity exposes a small set of stable contracts that apps, plugins, and
+Sinty exposes a small set of stable contracts that apps, plugins, and
 widgets build against. They live in `libsingularity` so every component shares
 the same definitions.
 

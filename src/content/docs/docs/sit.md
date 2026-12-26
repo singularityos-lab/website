@@ -1,9 +1,9 @@
 ---
 title: SIT and Liquid Glass
-description: SIT, the GTK 4 fork Singularity apps run on, what it adds, and how Liquid Glass is drawn.
+description: SIT, the GTK 4 fork Sinty apps run on, what it adds, and how Liquid Glass is drawn.
 ---
 
-Singularity apps run on **SIT**, a fork of GTK 4. It ships as `libgtk-4.so.1`,
+Sinty apps run on **SIT**, a fork of GTK 4. It ships as `libgtk-4.so.1`,
 with the same library name and binary interface as GTK, so any GTK 4 app runs on
 it unchanged. A check on every change fails if an exported symbol differs from
 upstream.

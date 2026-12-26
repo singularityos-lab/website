@@ -39,7 +39,7 @@ quarters, up to 3. A Pixel 7 Pro (1440 x 3120 on 6.7 inches) runs at 3.
 ## Touch input
 
 - **Press and hold** opens the context menu of whatever is under the finger,
-  in Singularity apps and in any GTK 4 app. Keep the finger down and slide to an
+  in Sinty apps and in any GTK 4 app. Keep the finger down and slide to an
   item to choose it, or lift to leave the menu open. See the
   [SIT post](/news/sit-a-month-later/) for how this works.
 - **The screen keyboard** appears when a text field takes focus, in apps and in

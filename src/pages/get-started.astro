@@ -1,0 +1,512 @@
+---
+import Base from '../layouts/Base.astro';
+
+const A = '/news/sinty-os-27';
+const S = '/get-started';
+const SITE = 'https://singularityos-lab.github.io/packaging';
+const RELEASES = 'https://github.com/singularityos-lab/packaging/releases/download';
+const install = `curl -fsSL ${SITE}/install.sh | sudo sh`;
+const image = 'ghcr.io/singularityos-lab/vanilla-singularity:main';
+const buildRun = 'git clone https://github.com/singularityos-lab/singularity-desktop.git\ncd singularity-desktop\nmake\nsudo make install';
+const origin = 'github.com/singularityos-lab/singularity-desktop';
+const cpakRun = `cpak install ${origin}\ncpak system setup\ncpak session enable ${origin} dev.sinty.singularity`;
+
+const nixFlake = `{
+  inputs.singularity-desktop.url =
+    "github:mateoalfaro/singularity-flake";
+
+  outputs = { nixpkgs, singularity-desktop, ... }: {
+    nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        singularity-desktop.nixosModules.default
+        { programs.singularity-desktop.enable = true; }
+      ];
+    };
+  };
+}`;
+
+const title = 'Sinty Desktop: get started';
+const description = 'See what Sinty Desktop does, then install it on Arch, Fedora, NixOS, Nobara, openSUSE, Solus, Ubuntu, Vanilla OS or Void, or anywhere else with cpak.';
+
+const walls = [
+  { id: 'gate', name: 'Gate', accent: '#e66100' },
+  { id: 'waves', name: 'Waves', accent: '#3584e4' },
+  { id: 'aurora', name: 'Aurora', accent: '#26a269' },
+  { id: 'loophole', name: 'Loophole', accent: '#d56199' },
+  { id: 'nebula', name: 'Nebula', accent: '#9141ac' },
+  { id: 'epic', name: 'Epic', accent: '#c88800' },
+  { id: 'topology', name: 'Topology', accent: '#2190a4' },
+  { id: 'default', name: 'Default', accent: '#3584e4' },
+];
+
+const accents = [
+  ['Blue', '#3584e4', '#174a8c'], ['Teal', '#2190a4', '#0f525e'], ['Green', '#3a944a', '#1c5529'], ['Yellow', '#c88800', '#6b4900'], ['Orange', '#ed5b00', '#8f3700'],
+  ['Red', '#e62d42', '#8e1525'], ['Pink', '#d56199', '#863059'], ['Purple', '#9141ac', '#592469'], ['Slate', '#6f8396', '#3d4b59'],
+];
+const materials = [
+  ['solid', 'Normal', 'The one you start with: opaque and quiet.'],
+  ['blur', 'Blur', 'The wallpaper shows through, softened. How much is yours to set.'],
+  ['liquid', 'Reflected Glass', 'Clear glass that bends and catches the light at the edges.'],
+];
+
+const views = [
+  ['grid', 'Grid', 'Icons and previews, for finding a picture by looking at it.'],
+  ['column', 'Columns', 'Every folder opens to the right of the last one, so the path stays in sight. The file you pick shows its preview at the end.'],
+  ['list', 'List', 'Name, size and date, one line each.'],
+];
+
+const office = [
+  { id: 'write', name: 'Write', c: '#1c4f97', opens: 'docx, doc, odt, rtf, epub, md', steps: [
+    'A .docx from Word opens with its fonts, styles and layout.', 'Turn on Track Changes and every edit is marked for review.', 'Select a passage and leave a comment.',
+    'The comment sits beside the page and in the sidebar.', 'Every change is listed, with who made it and when.', 'Accept them all and the document is clean again.'] },
+  { id: 'spreadsheet', name: 'Spreadsheet', c: '#1a6a3c', opens: 'xlsx, xlsm, xls, ods, csv', steps: [
+    'Type = and every function explains itself as you write it.', 'Pick a range and the formula shows what it expects next.', 'Press Enter and the total is there.',
+    'Select the numbers and choose a chart from more than twenty-five types.', 'The preview redraws the moment you pick a type.'] },
+  { id: 'slides', name: 'Slides', c: '#a3411a', opens: 'pptx, ppsx, odp', steps: [
+    'A .pptx from PowerPoint opens with its slides and layouts.', 'Pick a theme and the whole deck changes with it.', 'Titles, bullets and backgrounds follow the theme on every slide.',
+    'Choose how each slide arrives, from subtle fades to bolder moves.', 'Press Play and the slide fills the screen.'] },
+  { id: 'database', name: 'Database', c: '#7a2850', opens: 'accdb, mdb, sqlite, csv', steps: [
+    'An Access or SQLite database opens with its tables, queries, forms and reports.', 'Every table is a sheet you can sort, filter and edit in place.', 'Relationships show how the tables connect, one customer to many orders.',
+    'Build a query visually: add the tables and the join draws itself.', 'Double-click the fields you want and type a criterion, like over 100.', 'Run it and the matching orders come back with their customer names.'] },
+];
+
+const apps = [
+  ['write', 'Write'], ['spreadsheet', 'Spreadsheet'], ['slides', 'Slides'], ['notes', 'Notes'], ['tasks', 'Tasks'],
+  ['calendar', 'Calendar'], ['contacts', 'Contacts'], ['lettere', 'Lettere'], ['messages', 'Messages'], ['browser', 'Browser'],
+  ['files', 'Files'], ['photos', 'Photos'], ['music', 'Music'], ['videos', 'Videos'], ['podcasts', 'Podcasts'],
+  ['radio', 'Radio'], ['news', 'News'], ['reader', 'Reader'], ['weather', 'Weather'], ['maps', 'Maps'],
+  ['clock', 'Clock'], ['calculator', 'Calculator'], ['camera', 'Camera'], ['voice', 'Recorder'], ['translate', 'Translate'],
+  ['draw', 'Draw'], ['vector', 'Vector'], ['atelier', 'Atelier'], ['publish', 'Publish'], ['keyframe', 'Keyframe'],
+  ['montage', 'Montage'], ['wave', 'Wave'], ['formula', 'Formula'], ['database', 'Database'], ['git', 'Git'],
+  ['edit', 'Edit'], ['leafs', 'Leafs'], ['machines', 'Machines'], ['passwords', 'Passwords'], ['authenticator', 'Authenticator'],
+  ['backups', 'Backups'], ['disks', 'Disks'], ['drivewriter', 'Drive Writer'], ['scanner', 'Scanner'], ['fonts', 'Fonts'],
+  ['characters', 'Characters'], ['colorpicker', 'Color Picker'], ['qrcodes', 'QR Codes'], ['logs', 'Logs'], ['monitor', 'Monitor'],
+  ['store', 'Store'], ['help', 'Help'],
+];
+
+const rest = [
+  ['icons/singularity-shortcuts', 'Hold Super for shortcuts.', 'Hold the Super key to see every shortcut of the desktop and of the app in front of you.'],
+  ['icons/singularity-snap-layouts', 'Snap layouts.', 'Snap a window into a layout and the desktop suggests the ones that fill the rest of the screen.'],
+  ['icons/video-display', 'Workspaces per screen.', 'Each monitor keeps its own workspaces, so switching on the laptop leaves the big screen where it is.'],
+  ['icons/singularity-gestures', 'Touchpad gestures.', 'Swipe left or right to change workspace, down for the workspace overview and up for the launcher.'],
+  ['icons/singularity-hot-corners', 'Hot corners.', 'Push the pointer into a corner to open workspaces, the launcher or Settings. You pick what each corner does.'],
+  ['icons/input-tablet', 'Three ways to scroll.', 'With two fingers, along the edge or with a circle on the touchpad, each at its own speed.'],
+  ['icons/user-desktop', 'Your windows, back in place.', 'Log out or restart, and at the next login the desktop offers to open the same windows where they were.'],
+  ['icons/clipboard', 'Clipboard history.', 'Everything you copy waits in the top bar. Pick it and it is back on the clipboard.'],
+  ['appicons/files', 'Quick Look.', 'Select a file, press Space, and read the document, watch the video or listen to the track without opening an app.'],
+  ['icons/media-record', 'Screenshots and recording.', 'Capture the screen, a window or a part you draw, mark it up, or record it as a video with the system sound.'],
+  ['appicons/videos', 'Picture in picture.', 'Pop a video out of the browser, or draw around any part of the screen, and it floats above your work.'],
+  ['icons/singularity-text-recognition', 'Copy text from pictures.', 'Select the text in an image in Markup, Photos and Quick Look. It is read on this computer.'],
+  ['icons/singularity-emoji', 'Emoji picker.', 'Press Super and the period key and search every emoji. Pick one and it is ready to paste.'],
+  ['icons/singularity-dictation', 'Dictation.', 'Press Super+H in a text field and speak. Your voice is recognized on this computer and never leaves it.'],
+  ['icons/singularity-input-methods', 'Every language.', 'Type Chinese, Japanese, Korean and more, with candidates next to the cursor. Hold a letter to pick its accents.'],
+  ['icons/singularity-screen-reader', 'Screen reader.', 'It speaks the desktop, its apps and the login screen, with natural voices you download from Settings.'],
+  ['icons/preferences-desktop-accessibility', 'Made easier to see.', 'Zoom, high contrast, color filters, larger text, a larger pointer and less motion.'],
+  ['icons/input-keyboard', 'Screen keyboard.', 'For touch screens, and for anyone who cannot use a physical one. Slide across the letters to write a word.'],
+  ['icons/camera-web', 'Hands-free control.', 'With a camera, your hand becomes the pointer: point, click, drag and scroll.'],
+  ['icons/auth-fingerprint', 'Fingerprint unlock.', 'Rest a finger on the reader and the lock screen opens.'],
+  ['icons/weather-clear-night', 'Night light.', 'Warmer colors in the evening, and the whole desktop to dark on the same schedule.'],
+  ['icons/singularity-dynamic-wallpaper', 'Wallpapers that follow the sun.', 'They change with the time of day, or with light and dark. Import your own, or search stock photos from Settings.'],
+  ['icons/preferences-system-notifications', 'Focus.', 'Silence notifications for an hour or on a schedule, and pick who still gets through.'],
+  ['appicons/calendar', 'Widgets.', 'Your calendar, tasks, weather, music and more on the desktop overview, in the sizes you choose.'],
+  ['icons/system-users', 'One sign-in for every app.', 'Add an account in Settings and mail, calendars, contacts, tasks and photos pick it up.'],
+  ['icons/phone', 'Your phone, paired.', 'Phones with KDE Connect send files, show their notifications here and share the clipboard both ways.'],
+  ['icons/network-wireless', 'Send to a device nearby.', 'Pick Send To in any app and the file goes to another computer in the room, with no cable and no account.'],
+  ['icons/input-mouse', 'Two computers, one pointer.', 'Cross the edge of the screen onto the computer next to you, and the keyboard follows.'],
+  ['appicons/write', 'Edit together.', 'Open a shared session and write the same document, sheet or deck, each with your own cursor.'],
+  ['icons/video-television', 'TV, tablet and phone layouts.', 'Connect a TV and it gets its own home screen, moved with the arrows, while the laptop stays a desktop.'],
+  ['icons/singularity-vpn', 'VPN.', 'Import an OpenVPN or WireGuard configuration, or type in the details.'],
+  ['appicons/passwords', 'Passwords and keys.', 'One keyring for passwords, passkeys, SSH and GPG keys, opened when you log in.'],
+  ['appicons/store', 'A store.', 'Sinty apps and Flathub in one place, with updates.'],
+  ['icons/application-x-addon', 'Plugins.', 'Add tiles, dock items, search results, wallpaper sources and panel widgets, turned on and off from Settings.'],
+];
+
+const distros = [
+  { id: 'arch', name: 'Arch Linux', logo: 'archlinux', tested: 'Arch Linux', c: '#1793d1', run: install,
+    hand: [`curl -fsSL ${SITE}/singularity.asc -o singularity.asc`, 'sudo pacman-key --add singularity.asc', 'sudo pacman-key --lsign-key 37A15C7E45B823911FCB3DB11C8DAC43A15DE1C8', `printf '\\n[singularity]\\nServer = ${RELEASES}/archlinux\\n' | sudo tee -a /etc/pacman.conf`, 'sudo pacman -Syu singularity-desktop'],
+    note: 'The script also brings the rest of the system up to date, because Arch does not support partial upgrades.' },
+  { id: 'fedora', name: 'Fedora', logo: 'fedora', tested: 'Fedora 45', c: '#51a2da', run: install,
+    hand: [`sudo curl -fsSL ${SITE}/singularity-fedora.repo -o /etc/yum.repos.d/singularity.repo`, 'sudo dnf install singularity-desktop'],
+    note: 'If you already have a login screen, choose Sinty Desktop in its list of sessions.' },
+  { id: 'nixos', name: 'NixOS', logo: 'nixos', c: '#5277c3', run: 'sudo nixos-rebuild switch --flake .',
+    lead: 'Add singularity-flake to your flake, enable the module, then rebuild:',
+    note: 'The flake builds the desktop from source and follows it every day. The community maintains it: report problems with the package in its repository.',
+    links: [['/docs/install-nixos/', 'NixOS guide'], ['https://github.com/mateoalfaro/singularity-flake', 'singularity-flake']],
+    code: nixFlake },
+  { id: 'nobara', name: 'Nobara', logo: 'nobaralinux', tested: 'Nobara 44', c: '#a259ff', run: install,
+    hand: [`sudo curl -fsSL ${SITE}/singularity-fedora.repo -o /etc/yum.repos.d/singularity.repo`, 'sudo dnf install singularity-desktop'],
+    note: 'Nobara uses the Fedora repository. Your login screen stays the one you have: choose Sinty Desktop in its list of sessions.' },
+  { id: 'opensuse', name: 'openSUSE', logo: 'opensuse', tested: 'openSUSE Tumbleweed', c: '#73ba25', run: install,
+    hand: [`sudo curl -fsSL ${SITE}/singularity-opensuse.repo -o /etc/zypp/repos.d/singularity.repo`, 'sudo zypper --gpg-auto-import-keys install singularity-desktop'],
+    note: 'The packages are for Tumbleweed. Leap has libraries that are too old for them.' },
+  { id: 'solus', name: 'Solus', logo: 'solus', tested: 'Solus 4.9', c: '#5294e2', run: install,
+    hand: [`sudo eopkg add-repo Sinty ${RELEASES}/solus/eopkg-index.xml.xz`, 'sudo eopkg install singularity-desktop'],
+    note: 'Solus allows one login screen at a time, so yours stays. Choose Sinty Desktop in its list of sessions.' },
+  { id: 'ubuntu', name: 'Ubuntu', logo: 'ubuntu', tested: 'Ubuntu 26.10', c: '#e95420', run: install,
+    hand: ['sudo mkdir -p /etc/apt/keyrings', `sudo curl -fsSL ${SITE}/singularity.asc -o /etc/apt/keyrings/singularity.asc`, `sudo curl -fsSL ${SITE}/singularity.sources -o /etc/apt/sources.list.d/singularity.sources`, 'sudo apt update', 'sudo apt install singularity-desktop'],
+    note: 'The same repository is meant for Debian 13, Ubuntu 25.10 and 26.04. I have not tried those three yet.' },
+  { id: 'vanilla', name: 'Vanilla OS', logo: 'vanillaos', tested: 'Vanilla OS 3', c: '#ff7a2f', run: `pkexec abroot rebase ${image}`,
+    hand: [image], handTitle: 'On a new computer',
+    handText: 'In the installer of Vanilla OS choose Install Custom Image and type this address.',
+    note: 'On Vanilla OS the system is an image, so the desktop arrives as one. Restart when the command ends.' },
+  { id: 'void', name: 'Void Linux', logo: 'voidlinux', tested: 'Void Linux, glibc', c: '#478061', run: `sudo xbps-install -Sy curl\n${install}`,
+    hand: [`sudo mkdir -p /var/db/xbps/keys`, `sudo curl -fsSL ${SITE}/singularity-void.plist -o /var/db/xbps/keys/42:92:6d:30:04:39:a5:6e:91:5e:e6:ae:7e:26:09:db.plist`, `echo "repository=${RELEASES}/void" | sudo tee /etc/xbps.d/singularity.conf`, 'sudo xbps-install -Syu', 'sudo xbps-install singularity-desktop'],
+    note: 'It runs on runit and elogind, without systemd. NetworkManager takes the place of dhcpcd. The packages are for glibc.' },
+];
+
+const logos = distros.map((d) => ({ id: d.id, name: d.name, logo: d.logo}));
+const make = [
+  ['make APPS=system', 'the desktop on its own'],
+  ['make APPS=essential', 'with Files, Edit, Leafs, Store, System Monitor, Disks and Help'],
+  ['make APPS=core', 'with the everyday apps, such as Photos and Calendar'],
+  ['make', 'everything: more than sixty programs, a few hours'],
+];
+
+const keys = [
+  [['Super', 'Space'], 'Every app and open window, with search on top'],
+  [['Super', 'Tab'], 'Spotlight: apps, files, sums'],
+  [['Super', 'W'], 'Your workspaces, with the windows in each'],
+  [['Super', 'Left'], 'The window takes half of the screen'],
+  [['Super', 'D'], 'Windows step aside to show the desktop'],
+  [['Super', 'Return'], 'A terminal'],
+  [['Shift', 'Print'], 'A screenshot of the area you draw'],
+  [['Super', 'L'], 'Lock the screen'],
+];
+---
+
+<Base title={title} description={description}>
+  <link rel="stylesheet" href={`${A}/sui/sintyui.css`} />
+  <article class="gs">
+    <header class="gs-hero">
+      <div class="gs-in gs-title">
+        <h1>Sinty Desktop</h1>
+        <div>
+          <p>A whole desktop for the Linux you already use: panel, dock, launcher, settings and {apps.length} apps. It arrives as one package and leaves the desktop you have now where it is.</p>
+          <a class="btn btn-solid" href="#install">Install it</a>
+        </div>
+      </div>
+      <div class="gs-wide">
+        <div class="gs-screen"><div class="gs-live" data-live-hero role="img" aria-label="The Sinty desktop with Files, Calendar and Settings open"></div></div>
+        <div class="gs-walls" role="group" aria-label="Wallpaper">
+          {walls.map((w, i) => (
+            <button type="button" data-wall={w.id} data-accent={w.accent} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={w.name}><img src={`${A}/wall/${w.id}-thumb.webp`} alt="" /></button>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <nav class="gs-runs" aria-label="Distributions">
+      <div class="gs-in">
+        {logos.map((d) => (
+          <a href={`#${d.id}`} style={`--logo:url(${S}/${d.logo}.svg)`}><i></i><span>{d.name}</span></a>
+        ))}
+      </div>
+    </nav>
+
+    <section class="gs-look" data-look style={`--c:${accents[0][2]}`}>
+      <div class="gs-in">
+        <div class="gs-look-text">
+          <h2>Pick a color and<br />everything takes it.</h2>
+          <p>Windows, switches, folders, the panel and the dock all follow the accent. Then choose what they are made of: with Blur and Reflected Glass, the sliders in the Settings page below are yours to move.</p>
+        </div>
+        <div class="gs-dots" role="group" aria-label="Accent color">
+          {accents.map(([n, c, g], i) => <button type="button" data-hue={c} data-ground={g} aria-label={n} aria-pressed={i === 0 ? 'true' : 'false'} style={`--h:${c}`}></button>)}
+        </div>
+      </div>
+      <div class="gs-wide"><div class="gs-stage" data-live-look role="img" aria-label="Files and the Colors and Effects page of Settings"></div></div>
+      <div class="gs-in gs-look-bar">
+        <div class="gs-seg" role="group" aria-label="Material">
+          {materials.map(([id, n, t], i) => <button type="button" data-mat={id} data-text={t} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}
+        </div>
+        <p data-mat-text aria-live="polite">{materials[0][2]}</p>
+      </div>
+    </section>
+
+    <section class="gs-files" data-views>
+      <div class="gs-in gs-side">
+        <div>
+          <h2>Files, the way you think of them</h2>
+          <div class="gs-opts" role="group" aria-label="Views in Files">
+            {views.map(([id, n, t], i) => <button type="button" data-view={id} aria-pressed={i === 0 ? 'true' : 'false'}><b>{n}</b><span>{t}</span></button>)}
+          </div>
+        </div>
+        <div class="gs-stage" data-live-files role="img" aria-label="Files in the chosen view"></div>
+      </div>
+    </section>
+
+    <section class="gs-office" data-office style={`--c:${office[0].c}`}>
+      <div class="gs-in">
+        <h2>Open the file they sent you</h2>
+        <div class="gs-apps4" role="tablist" aria-label="Office apps">
+          {office.map((o, i) => (
+            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-app={o.id} data-c={o.c} data-opens={o.opens} data-steps={JSON.stringify(o.steps)}>
+              <img src={`${A}/appicons/${o.id}.svg`} alt="" /><span>{o.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="gs-wide"><div class="gs-stage" data-live-office></div></div>
+      <div class="gs-in gs-office-bar">
+        <p class="gs-cap" data-cap>{office[0].steps[0]}</p>
+        <p>Opens <span data-opens-text>{office[0].opens}</span></p>
+      </div>
+    </section>
+
+    <section class="gs-leafs">
+      <div class="gs-in gs-side gs-flip">
+        <div class="gs-stage" data-live-leafs role="img" aria-label="Leafs, the terminal, with three shells in one window"></div>
+        <div>
+          <h2>A terminal that grows leaves</h2>
+          <p>Each shell in Leafs is a leaf. Split the window, drag a leaf to another place, or pull it out into its own window: what runs inside keeps running.</p>
+          <button type="button" class="gs-pause" data-pause aria-pressed="false">Pause the count</button>
+          <p>Pausing stops everything in one leaf. Press again and it goes on from the same line.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gs-all">
+      <div class="gs-in">
+        <h2>{apps.length} apps, installed together</h2>
+        <p>All of them share the same settings, shortcuts, file dialogs and accent color. Your GTK, Qt and Flatpak apps keep working beside them.</p>
+        <ul>{apps.map(([id, n]) => <li><img src={`${A}/appicons/${id}.svg`} alt="" loading="lazy" width="96" height="96" /><span>{n}</span></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="gs-distro" id="install" data-distros style={`--c:${distros[0].c}`}>
+      <div class="gs-in">
+        <div class="gs-head">
+          <h2>Install it</h2>
+          <p>Choose what your computer runs. The desktop you use now stays: Sinty Desktop is one more session in the login screen, and you can go back at every login.</p>
+          <p>It is a release candidate, with little testing outside Sinty OS. It can be slower than it should, and some parts of your system may not work with it yet. The installer says so and asks before it starts.</p>
+        </div>
+        <div class="gs-dist">
+          <div>
+            <div class="gs-tabs" role="tablist" aria-label="Your system" aria-orientation="vertical">
+              {distros.map((d, i) => (
+                <button type="button" role="tab" id={`tab-${d.id}`} aria-controls={d.id} aria-selected={i === 0 ? 'true' : 'false'} data-c={d.c} style={`--logo:url(${S}/${d.logo}.svg)`}>
+                  <i></i><span>{d.name}</span>
+                </button>
+              ))}
+              <button type="button" role="tab" id="tab-cpak" aria-controls="cpak" aria-selected="false" data-c="#4a7a2c" class="gs-other"><span>Any other, with cpak</span></button>
+              <button type="button" role="tab" id="tab-source" aria-controls="source" aria-selected="false" data-c="#4d5561"><span>From source</span></button>
+            </div>
+            <a class="gs-os" href="/os"><img src="/icon.svg" alt="" /><span>Sinty OS</span></a>
+          </div>
+          <div class="gs-panels">
+            {distros.map((d) => (
+              <div class="gs-panel" role="tabpanel" id={d.id} aria-labelledby={`tab-${d.id}`}>
+                {d.lead && <p>{d.lead}</p>}
+                {d.code && <pre data-copy><code set:text={d.code} /></pre>}
+                <pre data-copy class="gs-run"><code set:text={d.run} /></pre>
+                <p>{['nixos', 'vanilla'].includes(d.id) ? '' : 'Restart, then choose Sinty Desktop in the login screen. '}{d.note}</p>
+                {d.links && <p class="gs-more">{d.links.map(([h, t]) => <a href={h}>{t}</a>)}</p>}
+                {d.hand && <details>
+                  <summary>{d.handTitle ?? 'Without the script'}</summary>
+                  {d.handText && <p>{d.handText}</p>}
+                  <pre data-copy><code set:text={d.hand.join('\n')} /></pre>
+                </details>}
+                {d.tested && <figure>
+                  <img src={`${S}/${d.id}.webp`} width="1280" height="800" loading="lazy" alt={`Sinty Desktop on ${d.tested}, with Settings open on the About page`} />
+                  <figcaption>Sinty Desktop on {d.tested}, x86-64.</figcaption>
+                </figure>}
+              </div>
+            ))}
+            <div class="gs-panel" role="tabpanel" id="cpak" aria-labelledby="tab-cpak">
+              <p><a href="https://cpak.it/docs/install">Install cpak</a>, then run these three commands:</p>
+              <pre data-copy class="gs-run"><code set:text={cpakRun} /></pre>
+              <p>The desktop brings its own libraries and leaves the ones of your distribution alone. <code>cpak update</code> brings the next version.</p>
+              <div class="gs-term"><div data-live-cpak role="img" aria-label="Leafs installing the desktop with cpak"></div></div>
+              <p class="gs-more"><a href="/docs/install-cpak/">cpak guide</a></p>
+            </div>
+            <div class="gs-panel" role="tabpanel" id="source" aria-labelledby="tab-source">
+              <p>You need Git, Make and podman or docker. The build runs in a container that already holds the Foundation compiler and the libraries.</p>
+              <pre data-copy class="gs-run"><code set:text={buildRun} /></pre>
+              <table class="gs-make"><tbody>{make.map(([c, t]) => <tr><th scope="row">{c}</th><td>{t}</td></tr>)}</tbody></table>
+              <p class="gs-more"><a href="/docs/build-from-source/">Build guide</a><a href="https://github.com/singularityos-lab/singularity-desktop">Repository</a></p>
+            </div>
+          </div>
+        </div>
+        <p class="gs-foot">To have the desktop without the apps, install <code>singularity-core</code> instead of <code>singularity-desktop</code>, then add the ones you want, such as <code>singularity-write</code>.</p>
+      </div>
+    </section>
+
+    <section class="gs-keys">
+      <div class="gs-in">
+        <h2>Eight shortcuts for the first day</h2>
+        <dl>{keys.map(([k, t]) => <div><dt>{k.map((x) => <kbd>{x}</kbd>)}</dt><dd>{t}</dd></div>)}</dl>
+        <p class="gs-more"><a href="/docs/first-boot/">Your first login</a><a href="/docs/desktop-tour/">A tour of the desktop</a><a href="/docs/keyboard-shortcuts/">All the shortcuts</a><a href="/docs/troubleshooting/">When something goes wrong</a></p>
+      </div>
+    </section>
+
+    <section class="gs-rest">
+      <div class="gs-in">
+        <h2>And all the rest</h2>
+        <div>{rest.map(([icon, h, p]) => <div><img src={`${A}/${icon}.svg`} alt="" width="44" height="44" loading="lazy" /><p><strong>{h}</strong> {p}</p></div>)}</div>
+      </div>
+    </section>
+  </article>
+  <script is:inline src={`${A}/sui/sintyui.js`}></script>
+</Base>
+
+<script>
+  import '../scripts/get-started.js';
+</script>
+
+<style>
+  .gs { overflow-x: clip; }
+  .gs-in { width: min(1240px, calc(100vw - 40px)); margin: 0 auto; }
+  .gs-wide { width: min(1520px, calc(100vw - 40px)); margin: 0 auto; }
+  .gs h1, .gs h2 { color: #fff; font-weight: 600; text-transform: none; letter-spacing: -0.03em; line-height: 1.02; margin: 0; }
+  .gs h1 { font-size: clamp(3rem, 7.5vw, 6.9rem); }
+  .gs h2 { font-size: clamp(2.3rem, 5vw, 4.4rem); text-wrap: balance; }
+  .gs p { color: #fff; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.55; margin: 0 0 20px; }
+  .gs p a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .gs code { font-family: var(--font-mono); }
+  .gs p code { font-size: 0.92em; }
+  .gs :is(button, a, summary):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .gs button { font: inherit; cursor: pointer; }
+  .gs .btn { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; }
+  .gs-stage { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; }
+  .gs section { transition: background-color 0.5s ease; }
+
+  .gs-rest { padding: clamp(70px, 9vw, 140px) 0; }
+  .gs-rest .gs-in > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 48px; margin-top: clamp(40px, 5vw, 70px); }
+  .gs-rest img { display: block; width: 44px; height: 44px; margin-bottom: 18px; }
+  .gs-rest p { margin: 0; color: var(--text-muted); font-size: 1.02rem; }
+  .gs-rest strong { color: #fff; font-weight: 600; }
+  @media (max-width: 900px) { .gs-rest .gs-in > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .gs-rest .gs-in > div { grid-template-columns: 1fr; gap: 36px; } }
+
+  .gs-hero { padding-top: clamp(16px, 2vw, 32px); }
+  .gs-title { display: grid; gap: clamp(20px, 2.4vw, 34px); padding-bottom: clamp(32px, 4vw, 60px); }
+  .gs-title > div { display: grid; grid-template-columns: minmax(0, 46rem) auto; justify-content: space-between; align-items: end; gap: 24px 60px; }
+  .gs-title p { margin: 0; }
+  .gs-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
+  .gs-live { position: absolute; inset: 0; overflow: hidden; }
+  .gs-walls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 22px 0 0; }
+  .gs-walls button { width: 92px; height: 58px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: none; }
+  .gs-walls button[aria-pressed='true'] { box-shadow: 0 0 0 3px #000, 0 0 0 6px #fff; }
+  .gs-walls img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .gs-runs { padding: clamp(48px, 6vw, 84px) 0; }
+  .gs-runs .gs-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 26px 20px; }
+  .gs-runs a { min-width: 92px; min-height: 48px; display: grid; justify-items: center; gap: 12px; color: var(--text-main); font-size: 0.95rem; }
+  .gs-runs a:hover { color: #fff; }
+  .gs-runs :is(i, img) { width: 46px; height: 46px; }
+  .gs-runs i, .gs-tabs i { background: currentColor; mask: var(--logo) center / contain no-repeat; -webkit-mask: var(--logo) center / contain no-repeat; }
+
+  .gs-look, .gs-office { background: var(--c); padding: clamp(64px, 8vw, 130px) 0 clamp(48px, 5vw, 80px); }
+  .gs-look .gs-in:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 60px; align-items: end; margin-bottom: clamp(30px, 4vw, 54px); }
+  .gs-look-text p { max-width: 40rem; margin: 24px 0 0; }
+  .gs-dots { display: grid; grid-template-columns: repeat(3, 56px); gap: 14px; }
+  .gs-dots button { width: 56px; height: 56px; border-radius: 50%; border: 3px solid transparent; background: var(--h); background-clip: padding-box; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5); }
+  .gs-dots button[aria-pressed='true'] { box-shadow: 0 0 0 4px #fff; }
+  .gs-look-bar, .gs-office-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 50px; margin-top: 28px !important; }
+  .gs-look-bar p, .gs-office-bar p { margin: 0; }
+  .gs-seg { display: flex; flex-wrap: wrap; padding: 5px; border-radius: 30px; background: rgba(0, 0, 0, 0.34); }
+  .gs-seg button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: none; color: #fff; }
+  .gs-seg button[aria-pressed='true'] { background: #fff; color: #000; }
+
+  .gs-files { background: #0b6474; padding: clamp(64px, 8vw, 130px) 0; }
+  .gs-side { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(30px, 4.5vw, 72px); align-items: center; }
+  .gs-flip { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .gs-side h2 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); margin-bottom: 26px; }
+  .gs-opts button { display: block; width: 100%; text-align: left; padding: 16px 18px; border: 0; border-radius: 10px; background: none; color: #fff; }
+  .gs-opts b { display: block; font-size: 1.3rem; font-weight: 600; }
+  .gs-opts span { display: none; font-size: 1rem; line-height: 1.5; margin-top: 6px; }
+  .gs-opts button:hover { background: rgba(0, 0, 0, 0.14); }
+  .gs-opts button[aria-pressed='true'] { background: rgba(0, 0, 0, 0.28); }
+  .gs-opts button[aria-pressed='true'] span { display: block; }
+
+  .gs-apps4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: clamp(28px, 4vw, 50px) 0 26px; }
+  .gs-apps4 button { display: flex; align-items: center; gap: 16px; min-height: 92px; padding: 12px 18px; border: 0; border-radius: 14px; background: rgba(0, 0, 0, 0.2); color: #fff; font-size: 1.2rem; font-weight: 500; }
+  .gs-apps4 button[aria-selected='true'] { background: #fff; color: #000; }
+  .gs-apps4 img { width: 62px; height: 62px; }
+  .gs .gs-cap { font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 500; min-height: 1.5em; }
+
+  .gs-leafs { background: #14603a; padding: clamp(64px, 8vw, 130px) 0; }
+  .gs-pause { min-height: 52px; padding: 0 24px; margin: 6px 0 18px; border: 0; border-radius: 26px; background: #fff; color: #000; font-weight: 600 !important; }
+
+  .gs-all { padding: clamp(80px, 9vw, 150px) 0; }
+  .gs-all p { max-width: 44rem; margin: 24px 0 0; }
+  .gs-all ul { list-style: none; margin: clamp(36px, 5vw, 70px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 34px 12px; }
+  .gs-all li { display: grid; justify-items: center; gap: 12px; color: var(--text-main); font-size: 0.95rem; text-align: center; }
+  .gs-all img { width: 84px; height: 84px; }
+
+  .gs-distro { padding: clamp(64px, 8vw, 130px) 0; background: color-mix(in srgb, var(--c) 58%, #000); scroll-margin-top: 0; }
+  .gs-distro .gs-head { max-width: 46rem; }
+  .gs-distro h2 { margin-bottom: 24px; }
+  .gs-dist { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); margin-top: clamp(30px, 4vw, 56px); align-items: start; }
+  .gs-tabs button, .gs-os { width: 100%; min-height: 54px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border: 0; border-radius: 10px; background: none; color: #fff; font-size: 1.08rem; text-align: left; }
+  .gs-tabs button:hover, .gs-os:hover { background: rgba(0, 0, 0, 0.2); }
+  .gs-tabs :is(i, img), .gs-os img { flex: none; width: 28px; height: 28px; }
+  .gs-tabs button[aria-selected='true'] { background: #fff; color: #000; }
+  .gs-tabs .gs-other { margin-top: 18px; }
+  .gs-os { margin-top: 18px; text-decoration: underline; text-underline-offset: 4px; }
+  .gs-panel + .gs-panel { margin-top: 60px; }
+  [data-ready] .gs-panel + .gs-panel { margin-top: 0; }
+  .gs-panel[hidden] { display: none; }
+  .gs figure { margin: 26px 0 0; }
+  .gs figure img { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .gs figcaption { font-size: 0.95rem; margin-top: 12px; color: #fff; }
+  .gs summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; color: #fff; text-decoration: underline; text-underline-offset: 4px; list-style: none; }
+  .gs summary::-webkit-details-marker { display: none; }
+  .gs .gs-foot { margin: 48px 0 0; max-width: 46rem; }
+  .gs .gs-more { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 18px 0 0; }
+  .gs-more a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  .gs pre { position: relative; margin: 0 0 22px; padding: 20px 100px 20px 22px; border-radius: 10px; background: #000; color: #fff; font-size: 0.95rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .gs .gs-run { font-size: clamp(0.95rem, 1.35vw, 1.2rem); }
+  .gs :global(.gs-copy) { position: absolute; right: 10px; top: 10px; min-width: 76px; height: 46px; padding: 0 14px; border: 0; border-radius: 8px; background: #fff; color: #000; font: 600 0.88rem var(--font-sans); cursor: pointer; }
+  .gs-term { position: relative; aspect-ratio: 8 / 3; border-radius: 12px; overflow: hidden; }
+  .gs-term > div { position: absolute; inset: 0; }
+  .gs-make { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .gs-make :is(th, td) { padding: 12px 0; text-align: left; vertical-align: top; line-height: 1.5; border: 0; background: none; color: #fff; }
+  .gs-make th { font: 0.98rem var(--font-mono); white-space: nowrap; padding-right: 28px; }
+
+  .gs-keys { padding: clamp(80px, 9vw, 150px) 0; }
+  .gs-keys dl { display: grid; grid-template-columns: 1fr 1fr; gap: 34px clamp(30px, 6vw, 90px); margin: clamp(36px, 5vw, 64px) 0 40px; }
+  .gs-keys dl > div { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .gs-keys dt { display: flex; gap: 8px; }
+  .gs-keys kbd { min-width: 58px; height: 58px; padding: 0 16px; display: inline-grid; place-items: center; border-radius: 10px; background: #e9e9ec; color: #111; font: 600 1rem var(--font-sans); box-shadow: 0 5px 0 #9a9aa2; border: 0; }
+  .gs-keys dd { margin: 0; color: #fff; font-size: 1.08rem; line-height: 1.45; }
+
+  @media (prefers-reduced-motion: reduce) { .gs section { transition: none; } }
+  @media (max-width: 1080px) {
+    .gs-keys dl { grid-template-columns: 1fr; }
+    .gs-side, .gs-flip { grid-template-columns: minmax(0, 1fr); }
+    .gs-title > div, .gs-look .gs-in:first-child { grid-template-columns: minmax(0, 1fr); }
+    .gs-dots { grid-template-columns: repeat(9, minmax(0, 56px)); gap: 10px; }
+    .gs-dots button { width: 100%; height: auto; aspect-ratio: 1; }
+    .gs-apps4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .gs-in, .gs-wide { width: calc(100vw - 32px); }
+    .gs-wide { width: 100vw; }
+    .gs-wide :is(.gs-screen, .gs-stage) { border-radius: 0; }
+    .gs-walls { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 8px 16px; margin-top: 14px; }
+    .gs-walls button { flex: none; }
+    .gs-runs .gs-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .gs-dots { grid-template-columns: repeat(5, 1fr); max-width: 330px; }
+    .gs-seg { border-radius: 16px; width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .gs-seg button { border-radius: 12px; padding: 0 8px; }
+    .gs-look-bar p { min-height: 3.2em; }
+    .gs-apps4 button { min-height: 72px; padding: 8px 10px; gap: 10px; font-size: 1rem; }
+    .gs-apps4 img { width: 44px; height: 44px; }
+    .gs .gs-cap { min-height: 4.6em; }
+    .gs-all ul { grid-template-columns: repeat(4, 1fr); gap: 24px 6px; }
+    .gs-all li { font-size: 0.78rem; }
+    .gs-all img { width: 58px; height: 58px; }
+    .gs-dist { grid-template-columns: minmax(0, 1fr); }
+    .gs-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .gs-tabs button { font-size: 0.96rem; padding: 0 10px; gap: 10px; }
+    .gs-tabs .gs-other { margin-top: 0; }
+    .gs-os { margin-top: 4px; }
+    .gs .btn { width: 100%; }
+    .gs pre { padding: 66px 16px 16px; }
+    .gs-make :is(th, td) { display: block; padding: 4px 0; }
+    .gs-make td { padding-bottom: 14px; }
+    .gs-keys dl > div { grid-template-columns: 1fr; gap: 12px; }
+  }
+</style>

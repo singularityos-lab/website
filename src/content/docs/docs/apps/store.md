@@ -3,9 +3,9 @@ title: Store
 description: Find and install apps from Flathub and the Sinty collection.
 ---
 
-Store is where you find more apps for Singularity. It browses Flathub, the
+Store is where you find more apps for Sinty. It browses Flathub, the
 catalog the rest of the Linux desktop uses, and on Sinty OS it also lists the
-optional Singularity apps.
+optional Sinty apps.
 
 The first time you open it, a welcome screen introduces the catalog.
 
@@ -18,7 +18,7 @@ The first time you open it, a welcome screen introduces the catalog.
 
 ## The Sinty collection
 
-On Sinty OS, Store also lists optional Singularity apps that are not part of the
+On Sinty OS, Store also lists optional Sinty apps that are not part of the
 system image. They are installed as SXI packages built for Sinty OS. Install only the ones you
 need, and remove them like any other app.
 

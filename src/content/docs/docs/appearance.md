@@ -3,7 +3,7 @@ title: Appearance
 description: Wallpaper, dark mode, accent color, and themes.
 ---
 
-Appearance in Singularity is a handful of decisions that carry across the whole
+Appearance in Sinty is a handful of decisions that carry across the whole
 desktop. You will find them in the desktop settings.
 
 ## Wallpaper
@@ -12,7 +12,7 @@ Choose a **Theme pack** and then a **Wallpaper pack**, or select your own
 image. The wallpaper you set on the desktop also shows up, blurred, on the
 login screen.
 
-Wallpaper sources are providers supplied by plugins. Singularity ships stock,
+Wallpaper sources are providers supplied by plugins. Sinty ships stock,
 Bing, and OCS wallpaper plugins. The OCS and Bing sources are opt-in and
 disabled by default. After enabling one in Plugins, use **Explore Wallpaper
 Sources**, described in the interface as **Browse sources enabled from
@@ -44,10 +44,9 @@ choice is applied everywhere at once.
 behind transparent windows, the top bar, the dock, menus, notifications and the
 overview:
 
-- **Glass**: a frosted material with a tint of the accent colour;
-- **Liquid Glass**: glass whose edges bend the backdrop and catch the light;
-- **Classic Blur**: a plain blur;
-- **Disabled**: solid surfaces.
+- **Normal**: solid surfaces;
+- **Blur**: the wallpaper shows through, blurred;
+- **Reflected Glass**: glass whose edges bend the backdrop and catch the light.
 
 Then tune it:
 
@@ -57,7 +56,7 @@ Then tune it:
 - **Tint**, how much accent colour the material takes, and **Tint the Top Bar
   and Dock**;
 - **Vibrancy**, the colour saturation of what shows through;
-- for Liquid Glass, **Refraction** and **Edge Light**.
+- for Reflected Glass, **Refraction** and **Edge Light**.
 
 Apps can ask for the material for their own windows, and web apps can too.
 
@@ -65,7 +64,7 @@ Apps can ask for the material for their own windows, and web apps can too.
 
 Beyond the accent, you can change the look more deeply:
 
-- **Singularity theme** picks the style applied to Singularity apps, with any
+- **Sinty theme** picks the style applied to Sinty apps, with any
   user themes you have installed listed alongside the built-in default.
 - A fine-tuning section lets you set the GTK 3, GTK 4, and Qt themes separately,
   so apps from across the toolkits can be brought into line. The Qt option
@@ -73,7 +72,7 @@ Beyond the accent, you can change the look more deeply:
 
 ## Icons and cursors
 
-The icons of Singularity are called Iride. Many of them have a short motion of
+The icons of Sinty are called Iride. Many of them have a short motion of
 their own: it plays when you point at an app in the dock, the app grid or search,
 when an app opens from the dock, and when a dialog or a page with a large icon
 appears. Turn this off with **Animated Icons** in **Settings**, **Desktop**. With

@@ -20,7 +20,7 @@ Keyboard**: it then has Ctrl, Alt, Super and Shift keys as well.
 - **Feedback**: on phones every key press vibrates.
 
 On a TV the keyboard is driven by the remote. See
-[Singularity on a TV](/docs/tv/).
+[Sinty on a TV](/docs/tv/).
 
 ## Input methods
 

@@ -74,7 +74,7 @@ build against matching **SDKs** (the same base plus a toolchain). When you insta
 an app, its runtime is pulled in automatically; you rarely manage these by hand.
 
 If you are packaging your own app as a Flatpak, you build against an SDK such as
-`org.freedesktop.Sdk` with `flatpak-builder`. Building and shipping a Singularity
+`org.freedesktop.Sdk` with `flatpak-builder`. Building and shipping a Sinty
 app is covered in [Build an App](/docs/build-an-app/).
 
 ## Choosing where to work

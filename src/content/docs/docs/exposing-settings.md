@@ -1,9 +1,9 @@
 ---
 title: Exposing app settings
-description: Surface your app's settings in the Singularity Apps page with a JSON descriptor.
+description: Surface your app's settings in the Sinty Apps page with a JSON descriptor.
 ---
 
-Your app can surface its settings inside Singularity's
+Your app can surface its settings inside Sinty's
 [Apps page](/docs/app-settings/), so users configure it without opening it. You do
 this by shipping a small JSON descriptor alongside the app. The shell reads it,
 renders a row per setting, and binds each control to your `GSettings` schema, so

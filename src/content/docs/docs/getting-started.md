@@ -1,33 +1,86 @@
 ---
 title: Getting Started
-description: What Singularity is, and where to go next.
+description: The ways to run Sinty, from a whole computer to a single window.
 ---
 
-Singularity is a Wayland desktop environment built on `labwc`, with its own
-shell, a shared application framework, and a small family of first-party apps.
-It is designed to be calm by default, quick under your hands, and yours to shape.
+Sinty is a Wayland desktop with its own shell, compositor and applications,
+written in [Foundation](https://github.com/mirkobrombin/foundation-lang). The
+[Get started](/get-started) page shows every way to run it, with the commands
+ready to copy.
 
-This documentation has three parts.
+## Choose how to run it
 
-## Using Singularity
+| | What you get | What you need |
+| --- | --- | --- |
+| [Sinty OS](/docs/os/install/) | The whole system: signed, encrypted, with Sinty as its desktop | A computer that meets the [requirements](/docs/os/requirements/) and a disk to erase |
+| [Sinty Desktop](/docs/install/) | The desktop and its apps next to what you already use | Arch, Fedora, NixOS, Nobara, openSUSE Tumbleweed, Solus, Ubuntu, Vanilla OS or Void |
+| [Sinty Desktop with cpak](/docs/install-cpak/) | The same desktop in a package apart from the system | Any distribution where cpak runs |
+| [From source](/docs/build-from-source/) | The desktop built by you, all of it or a few components | Git, Make and podman or docker |
 
-If you want to run and live in the desktop, start here:
+## Sinty OS
 
-- [Install](/docs/install/) covers the ways to get Singularity onto a machine.
-- [First boot](/docs/first-boot/) walks through the greeter and your first login.
-- [Desktop tour](/docs/desktop-tour/) introduces the panel, the dock, and the
-  overview, with deeper pages for each piece.
+[Download the image](/download/),
+then follow [Install Sinty OS](/docs/os/install/) to write it to a USB stick and
+start from it. [First boot](/docs/os/first-boot/) covers the PIN and the recovery
+code.
 
-## Building on Singularity
+## Sinty Desktop
 
-If you want to build apps, plugins, widgets, or themes:
+On Arch, Fedora, Nobara, openSUSE, Solus, Ubuntu and Void:
+
+```sh
+curl -fsSL https://singularityos-lab.github.io/packaging/install.sh | sudo sh
+```
+
+Void has no `curl` at first: install it with `sudo xbps-install -Sy curl`. On
+Vanilla OS the desktop arrives as a system image:
+
+```sh
+pkexec abroot rebase ghcr.io/singularityos-lab/vanilla-singularity:main
+```
+
+On NixOS, use the flake the community maintains: see
+[Install on NixOS](/docs/install-nixos/).
+
+Restart and choose Sinty in the login screen. [Install](/docs/install/) has
+the repositories to add by hand and the smaller packages.
+
+## Sinty Desktop with cpak
+
+[cpak](https://cpak.it) keeps the desktop in a package of its own, on any
+distribution:
+
+```sh
+cpak install github.com/singularityos-lab/singularity-desktop
+cpak system setup
+cpak session enable github.com/singularityos-lab/singularity-desktop dev.sinty.singularity
+```
+
+Log out and choose Sinty. [Install with cpak](/docs/install-cpak/) has the
+details.
+
+## From source
+
+```sh
+git clone https://github.com/singularityos-lab/singularity-desktop.git
+cd singularity-desktop
+make
+sudo make install
+```
+
+[Build from source](/docs/build-from-source/) explains how to build only a part.
+
+## After the first login
+
+- [First boot](/docs/first-boot/) walks through the login screen and your first
+  session.
+- [Desktop tour](/docs/desktop-tour/) introduces the panel, the dock and the
+  overview.
+- [Keyboard shortcuts](/docs/keyboard-shortcuts/) lists what the keyboard can do.
+- [Troubleshooting](/docs/troubleshooting/) helps when something goes wrong.
+
+## Make something for it
 
 - [Under the Hood](/docs/under-the-hood/) explains how the pieces fit together.
-- [Build from source](/docs/build-from-source/) gets the full system compiled.
-- [Build an App](/docs/build-an-app/) and [vetro](/docs/vetro/) cover the app
-  workflow.
-
-## The bigger picture
-
-[Singularity OS](/docs/singularity-os/) is where the project is heading, and
-[Contributing](/docs/contributing/) is how to help get it there.
+- [Build an App](/docs/build-an-app/) starts a new application.
+- [Contributing](/docs/contributing/) is how to help.

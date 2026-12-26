@@ -1,9 +1,9 @@
 ---
 title: Atom Loops
-description: The atomic, reproducible update model behind Singularity OS.
+description: The atomic, reproducible update model behind Sinty OS.
 ---
 
-Atom Loops is the update model planned for [Singularity OS](/docs/singularity-os/),
+Atom Loops is the update model planned for [Sinty OS](/docs/singularity-os/),
 and a project in its own right: an open-source system for atomic and reproducible
 deployment of the operating system on Linux devices, from small boards to desktops
 and servers.

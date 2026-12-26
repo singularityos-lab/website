@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: The Singularity calendar.
+description: The Sinty calendar.
 ---
 
 Calendar keeps your schedule, with calendars you store on your machine and ones

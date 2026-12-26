@@ -3,7 +3,7 @@ title: Wallpaper packs
 description: How wallpaper providers and local wallpaper collections fit together.
 ---
 
-Singularity shows wallpapers from providers. The built-in provider has the ID
+Sinty shows wallpapers from providers. The built-in provider has the ID
 `singularity`; plugins can register additional providers. In the interface,
 choose a **Theme pack** and a **Wallpaper pack**. Online provider plugins are
 available through Plugins; OCS and Bing are opt-in and disabled by default.

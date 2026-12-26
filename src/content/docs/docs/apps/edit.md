@@ -1,10 +1,10 @@
 ---
 title: Edit
-description: The Singularity code editor.
+description: The Sinty code editor.
 ---
 
 Edit is the code editor. Its whole job is to get out of the way and show you the
-code, and it is built around that idea more than any other Singularity app.
+code, and it is built around that idea more than any other Sinty app.
 
 ## Languages
 

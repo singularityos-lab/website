@@ -3,7 +3,7 @@ title: Repositories
 description: How the project is split across repos, wired together by a meta repo.
 ---
 
-Singularity is not one repository. It is split into focused repos, each with its
+Sinty is not one repository. It is split into focused repos, each with its
 own history and issues, orchestrated by a lean meta repo.
 
 ## The meta repo

@@ -3,7 +3,7 @@ title: SXI apps
 description: The signed, immutable app format of Sinty OS, the sxi command, and how to build and publish an app for it.
 ---
 
-Sinty OS ships a small base system. More Singularity apps, such as Browser,
+Sinty OS ships a small base system. More Sinty apps, such as Browser,
 Notes, Photos and Tasks, are installed later from the Store as **SXI** apps.
 
 An SXI app is one signed bundle. Before any of it runs, the system checks who

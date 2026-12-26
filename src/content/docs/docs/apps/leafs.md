@@ -1,6 +1,6 @@
 ---
 title: Leafs
-description: The Singularity terminal.
+description: The Sinty terminal.
 ---
 
 Leafs is the terminal. It is built on VTE, and it arranges your shells into panes

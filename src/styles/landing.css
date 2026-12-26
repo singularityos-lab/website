@@ -6,7 +6,7 @@ body {
   background-color: var(--bg);
   color: var(--text-main);
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -51,10 +51,10 @@ header.site nav a:hover { color: var(--hi); }
 main { flex: 1; }
 
 .hero { max-width: var(--maxw); margin: 0 auto; padding: 80px 5% 60px; }
-.hero h1 { font-size: clamp(1.5rem, 3.4vw, 2.5rem); font-weight: 300; line-height: 1.4; margin-bottom: 22px; text-transform: uppercase; letter-spacing: var(--track); }
-.hero p.lede { color: var(--text-muted); font-size: 0.98rem; font-weight: 300; max-width: 570px; margin-bottom: 34px; line-height: 1.7; }
+.hero h1 { font-size: clamp(1.5rem, 3.4vw, 2.5rem); font-weight: 400; line-height: 1.4; margin-bottom: 22px; text-transform: uppercase; letter-spacing: var(--track); }
+.hero p.lede { color: var(--text-muted); font-size: 0.98rem; font-weight: 400; max-width: 570px; margin-bottom: 34px; line-height: 1.7; }
 .hero h1.type .line { display: block; min-height: 1.4em; }
-.hero h1.type .line.typing::after { content: '|'; margin-left: 3px; color: var(--text-muted); font-weight: 300; animation: caret 0.9s steps(1) infinite; }
+.hero h1.type .line.typing::after { content: '|'; margin-left: 3px; color: var(--text-muted); font-weight: 400; animation: caret 0.9s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .hero .cta { display: flex; gap: 16px; flex-wrap: wrap; }
 
@@ -79,7 +79,7 @@ main { flex: 1; }
 
 .section { max-width: var(--maxw); margin: 0 auto; padding: 0 5%; margin-bottom: 90px; scroll-margin-top: 100px; }
 .section-title { font-size: 0.95rem; font-weight: 400; text-transform: uppercase; letter-spacing: var(--track); margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 14px; }
-.section .sub { color: var(--text-muted); font-size: 0.98rem; font-weight: 300; max-width: 620px; margin-bottom: 36px; line-height: 1.7; }
+.section .sub { color: var(--text-muted); font-size: 0.98rem; font-weight: 400; max-width: 620px; margin-bottom: 36px; line-height: 1.7; }
 
 .rows { display: flex; flex-direction: column; }
 .row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--border-faint); }
@@ -131,8 +131,8 @@ a.tier .badge { position: absolute; top: 18px; right: 18px; font-family: var(--f
 .sponsors-row .sp-cta:hover { color: var(--hi); }
 .sponsors-row .sp-cta .arr { width: 18px; height: 18px; }
 .feature.wide { max-width: 1180px; }
-.feature h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--track); margin-bottom: 18px; }
-.feature p { color: var(--text-muted); font-weight: 300; font-size: 1.02rem; line-height: 1.8; max-width: 640px; margin: 0 auto; }
+.feature h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 400; text-transform: uppercase; letter-spacing: var(--track); margin-bottom: 18px; }
+.feature p { color: var(--text-muted); font-weight: 400; font-size: 1.02rem; line-height: 1.8; max-width: 640px; margin: 0 auto; }
 .cta-center { margin-top: 30px; display: flex; justify-content: center; }
 .showcase { margin-top: 48px; display: flex; justify-content: center; padding: 24px 6px; }
 
@@ -347,7 +347,7 @@ a.tier .badge { position: absolute; top: 18px; right: 18px; font-family: var(--f
 .sticky-block { max-width: 1180px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; text-align: left; }
 .sb-text { display: flex; flex-direction: column; gap: 140px; padding: 40px 0; }
 .sb-block h2 { margin-bottom: 18px; }
-.sb-block p { color: var(--text-muted); font-weight: 300; font-size: 1.02rem; line-height: 1.8; }
+.sb-block p { color: var(--text-muted); font-weight: 400; font-size: 1.02rem; line-height: 1.8; }
 .sb-illus { position: sticky; top: 90px; align-self: start; display: flex; justify-content: center; }
 .sb-illus .cc-stack { width: auto; }
 
@@ -373,7 +373,7 @@ a.tier .badge { position: absolute; top: 18px; right: 18px; font-family: var(--f
 }
 
 .launcher-section { text-align: center; padding: 90px 5% 64px; }
-.launcher-section h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--track); margin: 0 0 18px; }
+.launcher-section h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 400; text-transform: uppercase; letter-spacing: var(--track); margin: 0 0 18px; }
 .launcher-section p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, 0.66); font-size: 1.05rem; line-height: 1.6; }
 .launcher-section kbd { font-family: inherit; font-size: 0.78rem; line-height: 1; padding: 4px 8px; margin: 0 2px; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.16); border-bottom-width: 2px; border-radius: 6px; color: #fff; vertical-align: 1px; }
 .spotlight { max-width: 500px; margin: 46px auto 0; border-radius: 22px; overflow: hidden; background: rgba(42, 40, 44, 0.96); border: 1px solid rgba(255, 255, 255, 0.10); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); text-align: left; }
@@ -397,7 +397,7 @@ a.tier .badge { position: absolute; top: 18px; right: 18px; font-family: var(--f
 .spotlight-hint { padding: 8px 20px 9px; font-size: 0.68rem; color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.04); text-align: center; }
 
 .apps-showcase { text-align: center; padding: 90px 5% 64px; }
-.apps-showcase h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--track); margin: 0 0 18px; }
+.apps-showcase h2 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 400; text-transform: uppercase; letter-spacing: var(--track); margin: 0 0 18px; }
 .apps-showcase p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, 0.66); font-size: 1.05rem; line-height: 1.6; }
 .apps-shot { margin: 48px auto 0; max-width: 1040px; }
 .apps-shot img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55); }
@@ -440,7 +440,7 @@ a.tier .badge { position: absolute; top: 18px; right: 18px; font-family: var(--f
 
 .os-teaser { max-width: var(--maxw-wide); margin: 0 auto; padding: 60px 5%; }
 .os-teaser-inner { border: 1px solid var(--border-color); padding: 56px 44px; text-align: center; background: radial-gradient(120% 140% at 50% 0%, rgba(53, 132, 228, 0.10), transparent 60%); }
-.os-teaser-inner h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 300; margin: 0 0 16px; }
+.os-teaser-inner h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 400; margin: 0 0 16px; }
 .os-teaser-inner p { max-width: 600px; margin: 0 auto 28px; color: var(--text-muted); line-height: 1.7; }
 
 .modal[hidden] { display: none; }
@@ -449,6 +449,8 @@ a.tier .badge { position: absolute; top: 18px; right: 18px; font-family: var(--f
 .modal-card { position: relative; z-index: 1; width: 100%; max-width: 460px; background: #161616; border: 1px solid var(--border-color); border-radius: 16px; padding: 30px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6); text-align: left; }
 .modal-x { position: absolute; top: 14px; right: 16px; width: 30px; height: 30px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-color); color: var(--text-main); cursor: pointer; line-height: 1; }
 .modal-card h3 { font-weight: normal; font-size: 1.25rem; text-transform: uppercase; letter-spacing: var(--track-tight); margin-bottom: 14px; }
+.modal-card > p { margin-bottom: 16px; }
+.modal-card > .modal-actions + p { margin-top: 18px; }
 .modal-card > .modal-step > p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.7; margin-bottom: 22px; }
 .modal-step[hidden] { display: none; }
 .btn.is-disabled { opacity: 0.5; }

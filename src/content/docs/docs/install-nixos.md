@@ -1,6 +1,6 @@
 ---
 title: Install on NixOS (community maintained)
-description: Run Singularity on NixOS through the community flake.
+description: Run Sinty on NixOS through the community flake.
 ---
 
 The community-maintained
@@ -9,11 +9,11 @@ desktop and exposes a small NixOS module, so you can enable it with a single
 option. It builds the full desktop from source, updating on a daily basis.
 
 :::danger[Pre-release: install at your own risk]
-Singularity is in active development. Building and installing it touches your system and carries real risk: it has been tested on several machines, but there is no guarantee it will not break something, or, worse, leave the device unable to boot. In any case you might need to roll back to a previous generation if your setup is impacted negatively and wait for an update
+Sinty is in active development. Building and installing it touches your system and carries real risk: it has been tested on several machines, but there is no guarantee it will not break something, or, worse, leave the device unable to boot. In any case you might need to roll back to a previous generation if your setup is impacted negatively and wait for an update
 :::
 
 :::note[Community maintained]
-This flake is maintained by the community, not the Singularity core team. If a
+This flake is maintained by the community, not the Sinty core team. If a
 build breaks, or a piece of the desktop does not behave the way the rest of these
 docs describe, please report it in the
 [flake's repository](https://github.com/mateoalfaro/singularity-flake) first,
@@ -67,7 +67,7 @@ Then rebuild and switch:
 sudo nixos-rebuild switch --flake .
 ```
 
-Once built, the session shows up in your display manager. Log out then pick the Singularity session and log back in.
+Once built, the session shows up in your display manager. Log out then pick the Sinty session and log back in.
 Note: In some cases, when you update the flake, you may need to reboot to see certain changes take effect.
 
 ## Try it without installing

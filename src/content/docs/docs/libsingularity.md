@@ -1,6 +1,6 @@
 ---
 title: libsingularity primitives
-description: A reference of the UI building blocks every Singularity app reuses.
+description: A reference of the UI building blocks every Sinty app reuses.
 ---
 
 libsingularity is the shared GTK4 framework under the shell and every first-party
@@ -476,7 +476,7 @@ DataListView ()
 GroupedDataListView ()
 ```
 
-A scrollable `Gtk.ColumnView` with Singularity styling. `set_selection_model(...)`,
+A scrollable `Gtk.ColumnView` with Sinty styling. `set_selection_model(...)`,
 `add_column(title, factory)`; signals `row_activated`, `background_right_clicked`.
 The grouped variant adds collapsible groups (signal `group_toggle_requested`).
 
@@ -557,7 +557,7 @@ SourceView (GtkSource.Buffer? buf = null)
 SourceView.with_buffer (GtkSource.Buffer buf)
 ```
 
-A `GtkSource.View` with Singularity defaults and a built-in context menu. Options:
+A `GtkSource.View` with Sinty defaults and a built-in context menu. Options:
 `toolbar_top_padding`, `use_context_menu`.
 
 ### PageCanvas

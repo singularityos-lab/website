@@ -1,59 +1,98 @@
 ---
 title: Install
-description: The ways to run Singularity today.
+description: The ways to run Sinty today.
 ---
 
-There are three ways to get Singularity. The cpak package and source build are
-available today, while the complete OS image is still being built.
+To put Sinty on the Linux you already use, install its package. To see every
+way to run it side by side, open [Get started](/get-started).
 
-:::danger[Pre-release: install at your own risk]
-Singularity is in public alpha. Expect unfinished behavior and regressions, use
-a spare machine or virtual machine for the first test, and back up anything you
-care about before adding a login session.
+:::danger[Release candidate: install at your own risk]
+Sinty has had little testing outside Sinty OS. It can be slower than it should, and
+some parts of your system may not work with it yet. Expect regressions, use a spare machine or a virtual machine for the first test,
+and back up anything you care about before adding a login session.
 :::
 
-## The OS image
+## Install the package
 
-Singularity OS, the full operating system, is still being built. When it is
-ready, an installable image will be the simplest way to run the whole thing.
-For now, see [Singularity OS](/docs/singularity-os/) for what it is and where it
-is going.
+```sh
+curl -fsSL https://singularityos-lab.github.io/packaging/install.sh | sudo sh
+```
+
+The script says that this is a release candidate and asks before it changes
+anything. Then it adds the repository for your distribution and installs the
+`singularity-desktop` package: the shell, the session and every application. Log
+out, or restart, and pick Sinty in the login screen. A system without a
+login screen gets the one of Sinty. New versions arrive with the updates of
+the system.
+
+| Distribution | Tested on a clean system |
+| --- | --- |
+| Arch Linux | yes |
+| Fedora 45 | yes |
+| Ubuntu 26.10 | yes |
+| openSUSE Tumbleweed | yes |
+| Solus 4.9 | yes |
+| Nobara 44 | yes |
+| Void Linux (glibc) | yes |
+| Vanilla OS 3 | yes, as an [image](#vanilla-os) |
+| Debian 13, Ubuntu 25.10 and 26.04 | not yet |
+
+The packages are for x86-64. `singularity-core` installs the desktop without
+applications, and every application has a package of its own, such as
+`singularity-write`.
+
+The recipes live in the
+[packaging](https://github.com/singularityos-lab/packaging) repository.
+
+### Vanilla OS
+
+On Vanilla OS the system is an image, so the desktop comes as one:
+
+```sh
+pkexec abroot rebase ghcr.io/singularityos-lab/vanilla-singularity:main
+```
+
+On a new computer, choose **Install Custom Image** in the installer of Vanilla OS and
+type `ghcr.io/singularityos-lab/vanilla-singularity:main`.
+
+### NixOS
+
+The community maintains a flake with a NixOS module. See
+[Install on NixOS](/docs/install-nixos/).
 
 ## Install with cpak
 
-cpak installs the published Singularity image, keeps its writable profile
-separate and registers it with the display manager after showing the requested
-permissions. This is the shortest way to try the same build maintained by the
-project on another Linux distribution.
+[cpak](https://cpak.it) brings the whole desktop as one package that stays apart
+from the system, on any distribution. It is the way to go when there is no package
+for yours, or when you do not want to touch the system:
 
-Start with [Install with cpak](/docs/install-cpak/) for the host check, package
-installation, login registration, updates and removal.
+```sh
+cpak install github.com/singularityos-lab/singularity-desktop
+cpak system setup
+cpak session enable github.com/singularityos-lab/singularity-desktop dev.sinty.singularity
+```
+
+[Install with cpak](/docs/install-cpak/) covers the host check, updates and
+removal.
+
+## Sinty OS
+
+[Sinty OS](/docs/os/about/) is the whole system, with Sinty as its desktop.
+Check the [requirements](/docs/os/requirements/), then follow
+[Install Sinty OS](/docs/os/install/).
 
 ## Build from source
 
-For a native installation, the meta repository wires every component together
-as submodules and builds them with a single command:
+The build runs in a container, so the system needs only Git, Make and either
+podman or docker:
 
 ```sh
-git clone --recurse-submodules https://github.com/singularityos-lab/singularity-desktop.git singularity-desktop
+git clone https://github.com/singularityos-lab/singularity-desktop.git
 cd singularity-desktop
-make compile
-make install
+make
+sudo make install
 ```
 
-The source installation has been tested on Vanilla OS 2 Orchid, Vanilla OS 3
-Reunion, Debian Sid, and Ubuntu 26.04 (Resolute Raccoon). Other systems may need
-dependency or display-manager adjustments. On immutable systems, do not install
-into the system prefix: `make install` deploys to `/opt/local`, the persistent
-writable prefix.
-
-`make install` does the full install to `/opt/local` (binaries, bundled
-libraries, portal and systemd wiring, icon theme, and session entry), and
-self-elevates when needed. `make deploy-host` is a deprecated alias kept for
-compatibility; it now just runs `make install`.
-
-Once installed, the session shows up in your display manager. Log in through the
-[greeter](/docs/first-boot/) and pick the Singularity session.
-
-The full build options, dependencies, and single-component builds are covered in
-[Build from source](/docs/build-from-source/).
+Log out and choose Sinty in the login screen. The full build compiles more
+than sixty programs and takes several hours; `make APPS=system` builds the desktop
+without applications. See [Build from source](/docs/build-from-source/).

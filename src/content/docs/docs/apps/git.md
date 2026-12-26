@@ -1,6 +1,6 @@
 ---
 title: Git
-description: The Singularity git client.
+description: The Sinty git client.
 ---
 
 Git is a graphical client for the everyday git loop: see what changed, stage it,

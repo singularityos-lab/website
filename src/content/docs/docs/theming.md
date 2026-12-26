@@ -1,9 +1,9 @@
 ---
 title: Theming
-description: The CSS variables Singularity exposes, and how to write a theme.
+description: The CSS variables Sinty exposes, and how to write a theme.
 ---
 
-Singularity themes are CSS, driven by a set of named colors that the desktop keeps
+Sinty themes are CSS, driven by a set of named colors that the desktop keeps
 in sync with the user's accent and their light or dark preference. A theme builds
 on those variables rather than literal hex values, so it follows the accent and
 the color scheme automatically. Use `alpha(@accent_color, x)` for tints instead of

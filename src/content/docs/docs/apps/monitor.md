@@ -1,6 +1,6 @@
 ---
 title: Monitor
-description: The Singularity system monitor.
+description: The Sinty system monitor.
 ---
 
 Monitor shows you what your machine is doing right now, and lets you act on

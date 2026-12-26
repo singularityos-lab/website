@@ -1,6 +1,6 @@
 ---
 title: How the global menu works
-description: The native path Singularity apps use, and the fallback chain for everyone else.
+description: The native path Sinty apps use, and the fallback chain for everyone else.
 ---
 
 The shell shows the focused app's menus in the center of the panel. Getting a menu
@@ -9,7 +9,7 @@ app ends up with a menu even if it was never built for this desktop.
 
 ## The native path
 
-A Singularity app is a GTK4 app, and that is all it needs to be. It builds a
+A Sinty app is a GTK4 app, and that is all it needs to be. It builds a
 `GLib.Menu` as its menubar and registers its actions on the application and the
 window:
 
@@ -64,6 +64,6 @@ their enormous trees would stall the scan.
 Every fallback is a best effort at reconstructing a menu the app never meant to
 share. The native path is the only one where you control exactly what appears and
 how it is grouped, and it is the cheapest for the shell to read. If you are
-building an app for Singularity, expose a real GTK4 menubar and actions, and let
+building an app for Sinty, expose a real GTK4 menubar and actions, and let
 the fallbacks serve everyone else. These interfaces are part of the public
 [contracts](/docs/contracts/).

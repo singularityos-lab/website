@@ -12,7 +12,7 @@ const sizes = [16, 24, 32, 48, 64, 96, 128];
 const names = Object.fromEntries(family.groups.flatMap((g) => g.icons.map((i) => [i.id, i.name])));
 ---
 
-<Base title={`${title} - Singularity OS`} description={description}>
+<Base title={`${title} - Sinty OS`} description={description}>
   <article class="ir">
     <header class="ir-hero">
       <a class="ir-back" href="/news">Back to news</a>
@@ -118,13 +118,13 @@ const names = Object.fromEntries(family.groups.flatMap((g) => g.icons.map((i) =>
   .ir-neon { position: relative; display: block; margin: 0 auto; }
   .ir-neon[data-failed] { display: none; }
   .ir-neon canvas { position: absolute; top: 0; height: 100%; pointer-events: none; }
-  .ir-sub { color: var(--text-main); font-size: clamp(1.1rem, 2.4vw, 1.7rem); font-weight: 300; }
+  .ir-sub { color: var(--text-main); font-size: clamp(1.1rem, 2.4vw, 1.7rem); font-weight: 400; }
   .ir-sky { max-width: 1040px; margin: clamp(36px, 6vw, 72px) auto 0; display: grid; grid-template-columns: repeat(6, 128px); justify-content: center; gap: 36px; }
   .ir-sky canvas { width: 128px; height: 128px; }
 
   .ir-text { max-width: 840px; }
   .ir-text p { color: var(--text-muted); font-size: 1.08rem; line-height: 1.75; margin-bottom: 22px; }
-  .ir-text .ir-big { color: var(--text-main); font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 300; line-height: 1.4; }
+  .ir-text .ir-big { color: var(--text-main); font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 400; line-height: 1.4; }
   .ir-lede { max-width: 720px; color: var(--text-muted); font-size: 1.08rem; line-height: 1.7; margin-bottom: 28px; }
 
   .ir-lab, .ir-family, .ir-cursors { width: var(--wide); padding-left: 0 !important; padding-right: 0 !important; }
@@ -141,7 +141,7 @@ const names = Object.fromEntries(family.groups.flatMap((g) => g.icons.map((i) =>
   .ir-sizes figcaption { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.78rem; }
 
   .ir-group h3 { margin: 64px 0 24px; color: var(--hi); font-size: 1.2rem; font-weight: 500; text-transform: none; }
-  .ir-group h3 span { color: var(--text-muted); margin-left: 8px; font-weight: 300; }
+  .ir-group h3 span { color: var(--text-muted); margin-left: 8px; font-weight: 400; }
   .ir-grid, .ir-pointers { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 26px 10px; }
   .ir-item { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; min-width: 0; }
   .ir-item canvas { width: 64px; height: 64px; }

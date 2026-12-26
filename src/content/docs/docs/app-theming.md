@@ -1,9 +1,9 @@
 ---
 title: Theming third-party apps
-description: How labwc, GTK3, GTK4 and (soon) Qt apps pick up the Singularity look.
+description: How labwc, GTK3, GTK4 and (soon) Qt apps pick up the Sinty look.
 ---
 
-First-party Singularity apps read their style directly from libsingularity, so
+First-party Sinty apps read their style directly from libsingularity, so
 they always match the desktop. Third-party apps are themed through a few
 separate channels, one per toolkit, that together make foreign windows look at
 home and follow your accent.
@@ -11,7 +11,7 @@ home and follow your accent.
 ## labwc window decorations
 
 Apps that use server-side decorations get their titlebar drawn by the
-compositor. Singularity tints that titlebar with your accent and keeps it in
+compositor. Sinty tints that titlebar with your accent and keeps it in
 sync, so the window frame matches the rest of the desktop. This applies live:
 changing the accent re-tints the decorations immediately. See
 [Server-side decorations](/docs/server-side-decorations/) for how decoration
@@ -19,13 +19,13 @@ mode is chosen.
 
 ## GTK3 and GTK4 apps
 
-Singularity ships a complete GTK theme, also called `Singularity`, for
+Sinty ships a complete GTK theme, also called `Singularity`, for
 third-party GTK apps. It is built at compile time from the same visual tokens
 libsingularity uses for the shell (accent-tinted window and titlebar surfaces,
 our radii, our selection colors), on top of a widget base, so a foreign GTK app
 ends up resembling a first-party one rather than plain Adwaita.
 
-Enable it from [Appearance](/docs/appearance/) with **Use Singularity Theme for
+Enable it from [Appearance](/docs/appearance/) with **Use Sinty Theme for
 GTK Apps**. While it is on, the manual GTK theme selectors are locked and the
 desktop keeps the GTK theme and the light or dark preference in sync for you.
 
@@ -43,7 +43,7 @@ The accent reaches GTK apps in two ways:
 ## Qt apps
 
 Qt theming is planned. The goal is the same: generate a Kvantum theme from the
-Singularity tokens so Qt and KDE apps follow the accent and the surfaces like
+Sinty tokens so Qt and KDE apps follow the accent and the surfaces like
 everything else. This is not wired up yet.
 
 ## Icons
@@ -60,5 +60,5 @@ Changing your accent updates first-party apps and labwc decorations instantly,
 and libadwaita apps follow live through the portal. Plain GTK3 and GTK4 apps
 (for example Firefox or Brave) only re-read their theme colors when they start,
 so an already-open window keeps its old accent until you reopen it. This is a
-GTK limitation, not specific to Singularity, and is covered in
+GTK limitation, not specific to Sinty, and is covered in
 [Troubleshooting](/docs/troubleshooting/).

@@ -1,18 +1,20 @@
 ---
 title: Under the Hood
-description: Wayland, labwc, and the technical foundations of Singularity, for the curious.
+description: The compositor, the shell, the toolkit and the language behind Sinty, for the curious.
 ---
 
-## Wayland and labwc
+## Foundation
 
-Singularity is a Wayland desktop. Rather than writing a compositor from scratch,
-it builds on **labwc**, a lightweight, stacking Wayland compositor based on
-wlroots. Singularity drives labwc through a small set of protocols and a
-generated session launcher, and tints its window decorations to follow your
-accent.
+The shell, the services, the toolkit and every application are written in
+[Foundation](https://github.com/mirkobrombin/foundation-lang), a compiled language
+where values have an owner and there is no garbage collector.
 
-Why Wayland: a modern input and output stack, per-surface scaling, smooth
-compositing, and a cleaner security model than X11.
+## Wayland and the compositor
+
+Sinty is a Wayland desktop: a modern input and output stack, scaling for
+each surface, smooth compositing, and a cleaner security model than X11. Its
+[compositor](/docs/compositor/), `sinty-compositor`, is a fork of labwc, which is
+based on wlroots.
 
 ## The shell
 
@@ -21,20 +23,23 @@ notifications, lock screen, and the global menu. It talks to the system over
 D-Bus and to the compositor over Wayland protocols, and it keeps the desktop
 alive across restarts.
 
-## libsingularity
+## The toolkit
 
-Every first-party app, and the shell itself, builds on **libsingularity**: a
-shared GTK4 framework with the UI primitives, the accent-aware style system, and
-the public [contracts](/docs/contracts/) that third parties extend.
+The shell and the apps draw with [sit](https://github.com/singularityos-lab/sit),
+a widget toolkit that renders through Vulkan. On top of it
+[libsinty](https://github.com/singularityos-lab/libsinty) adds the windows,
+preferences, media, printing and collaboration that every app shares, and the
+[contracts](/docs/contracts/) that plugins and widgets use.
 
-## Vetro
+## Sessions and login
 
-UI is authored in concise `.vetro` files, transpiled to GTK `.ui` at build time.
-It keeps interface code short and readable without giving up native widgets.
+`singularity-session` starts the compositor, then the shell, and starts again with
+software rendering or in Safe Mode if something fails early. It works with systemd
+or elogind. The greeter runs on greetd.
 
 ## Wayland protocols in use
 
-The compositor is Singularity's own fork of labwc. Besides the standard
+Besides the standard
 protocols, it implements a few of its own, whose XML files live in the
 `protocols` directory of the labwc fork:
 

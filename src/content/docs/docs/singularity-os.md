@@ -1,12 +1,12 @@
 ---
-title: Singularity OS
+title: Sinty OS
 description: The operating system the desktop is heading toward.
 ---
 
 The desktop runs today. The operating system does not yet, and this page is a
 signpost rather than a release.
 
-Singularity OS is the longer arm of the project: a system built around the
+Sinty OS is the longer arm of the project: a system built around the
 desktop rather than the other way around. The plan is for it to be immutable,
 with a base that is reproducible and verifiable instead of one that drifts as you
 use it.

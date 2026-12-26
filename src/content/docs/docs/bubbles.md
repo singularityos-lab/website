@@ -1,9 +1,9 @@
 ---
 title: Bubble navigation
-description: Why Singularity apps wear floating bubbles instead of a titlebar, and how it works.
+description: Why Sinty apps wear floating bubbles instead of a titlebar, and how it works.
 ---
 
-Singularity apps do not wear a traditional titlebar. Instead, their controls are
+Sinty apps do not wear a traditional titlebar. Instead, their controls are
 bubbles: small translucent pills that sit at the top of the window, with a drag
 grip and a close bubble at the ends and the app's buttons between them. This is
 the bubble bar, and every first-party app is built on it.

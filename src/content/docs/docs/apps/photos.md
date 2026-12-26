@@ -1,6 +1,6 @@
 ---
 title: Photos
-description: The Singularity photo viewer.
+description: The Sinty photo viewer.
 ---
 
 Photos shows the images in your library and gives you a clean way to look through
