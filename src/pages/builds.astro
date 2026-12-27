@@ -12,7 +12,7 @@ const size = (bytes) => `${(bytes / 1e9).toFixed(1)} GB`;
 const served = (channel, arch) => feed.builds.find((build) => build.arch === arch && build.version === feed.channels[channel][arch]);
 
 const current = [
-  { channel: 'stable', arch: 'x86_64', title: 'Stable for PC', text: 'What an installed system receives unless you change channel.' },
+  { channel: 'stable', arch: 'x86_64', title: 'Stable for PC', text: 'An installed system updates from here unless you pick Canary in Settings.' },
   { channel: 'canary', arch: 'x86_64', title: 'Canary for PC', text: 'New work arrives here first, bugs included.' },
   { channel: 'stable', arch: 'aarch64', title: 'Stable for ARM', text: 'Supported boards, Snapdragon laptops and virtual machines.' },
   { channel: 'canary', arch: 'aarch64', title: 'Canary for ARM', text: 'New work for ARM, before it reaches stable.' },
@@ -54,7 +54,7 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
   <section class="section" id="write">
     <h2 class="section-title">Before you write one</h2>
     <div class="rows">
-      <div class="row"><h3>Image</h3><p>Installs Sinty OS. Unpack it, write it to a USB stick with Drive Writer or dd, and start from the stick. The installer erases the disk you choose. <a href="/docs/os/install/">Installation guide</a></p></div>
+      <div class="row"><h3>Image</h3><p>Installs Sinty OS. Unpack it, write it to a USB stick with dd or with Drive Writer, the Sinty app for it, and start from the stick. The installer erases the disk you choose. <a href="/docs/os/install/">Installation guide</a></p></div>
       <div class="row"><h3>Portable</h3><p>Runs from the USB stick without installing. It can open the data of an installed system, which makes it the one to keep for repairs.</p></div>
       <div class="row"><h3>SHA-256</h3><p>The checksum of the image. Put it next to the download and run <code>sha256sum -c</code> on it.</p></div>
       <div class="row"><h3>Build number</h3><p>In {served('stable', 'x86_64').build}, {served('stable', 'x86_64').product} is the version of Sinty OS and the rest counts its builds. The files of that build carry its short name, {served('stable', 'x86_64').version}.</p></div>
