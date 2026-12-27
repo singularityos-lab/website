@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import feed from '../data/builds.json';
 
 const RELEASES = 'https://github.com/singularityos-lab/sinty-updates/releases';
-const PC = `${RELEASES}/download/v377/sinty-os-v377.img.xz`;
-const ARM = `${RELEASES}/download/v377-aarch64/sinty-os-v377.img.xz`;
+const stable = feed.channels.stable;
+const PC = `${RELEASES}/download/${stable.x86_64}/sinty-os-${stable.x86_64}.img.xz`;
+const ARM = `${RELEASES}/download/${stable.aarch64}-aarch64/sinty-os-${stable.aarch64}.img.xz`;
 ---
 
 <Base title="Download - Sinty OS">
@@ -22,8 +24,10 @@ const ARM = `${RELEASES}/download/v377-aarch64/sinty-os-v377.img.xz`;
       <a class="cell" href={PC}><span class="k">x86_64</span><h3>PC</h3><p>Desktops and laptops with a 64-bit Intel or AMD processor. Intel, AMD and NVIDIA graphics.</p></a>
       <a class="cell" href={ARM}><span class="k">aarch64</span><h3>ARM</h3><p>Jetson, Rockchip RK3588, Raspberry Pi 4 and 5, Snapdragon laptops and virtual machines. Boards without a TPM unlock with a passphrase.</p></a>
       <a class="cell" href="/docs/os/install/"><span class="k">Guide</span><h3>Installing</h3><p>Unpack the image, write it with Drive Writer or dd, start from the stick, and follow the installer.</p></a>
+      <a class="cell" href="/builds"><span class="k">Archive</span><h3>All builds</h3><p>Stable and Canary, portable images to run from a stick, and the older builds with their checksums.</p></a>
       <a class="cell" href="/docs/os/arm/"><span class="k">ARM</span><h3>Boards and firmware</h3><p>Which boards are supported, which firmware they need, and how the kernel is chosen.</p></a>
       <a class="cell" href="/docs/os/requirements/"><span class="k">Requirements</span><h3>What you need</h3><p>UEFI firmware, a TPM 2.0 on PC, a few GB of memory and an SSD.</p></a>
+      <a class="cell" href="/docs/os/updates/"><span class="k">Updates</span><h3>Choosing a channel</h3><p>An installed system updates itself. Stable is the default, Canary gets new work first.</p></a>
       <a class="cell" href="/get-started#install"><span class="k">Desktop</span><h3>On your Linux</h3><p>Install Sinty on Arch, Fedora, NixOS, Nobara, openSUSE, Solus, Ubuntu, Vanilla OS or Void, with cpak anywhere else, or build it from source.</p></a>
     </div>
   </section>

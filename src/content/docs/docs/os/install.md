@@ -17,8 +17,8 @@ or a virtual machine while Sinty OS is pre-release.
 
 - A machine that meets the [requirements](/docs/os/requirements/): UEFI with Secure
   Boot, an x86-64-v2 CPU, and a TPM 2.0.
-- The Sinty OS installer image, written to a USB stick (or attached to a virtual
-  machine).
+- The [installer image](/download), written to a USB stick (or attached to a virtual
+  machine). Older images are on the [builds page](/builds).
 
 ## The install, step by step
 

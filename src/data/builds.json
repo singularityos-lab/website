@@ -1,0 +1,1364 @@
+{
+ "channels": {
+  "stable": {
+   "x86_64": "v401",
+   "aarch64": "v377"
+  },
+  "canary": {
+   "x86_64": "v401",
+   "aarch64": "v378"
+  }
+ },
+ "builds": [
+  {
+   "tag": "v401",
+   "version": "v401",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A233",
+   "date": "2026-12-27",
+   "image": 1530885872,
+   "portable": 1530885956
+  },
+  {
+   "tag": "v400",
+   "version": "v400",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A232",
+   "date": "2026-12-26",
+   "image": 1530410364,
+   "portable": 1530410428
+  },
+  {
+   "tag": "v399",
+   "version": "v399",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A231",
+   "date": "2026-12-25",
+   "image": 1499364004,
+   "portable": 1499364152
+  },
+  {
+   "tag": "v398",
+   "version": "v398",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A230",
+   "date": "2026-12-24",
+   "image": 1448539000,
+   "portable": 1448538584
+  },
+  {
+   "tag": "v397",
+   "version": "v397",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A229",
+   "date": "2026-12-24",
+   "image": 1448725788,
+   "portable": 1448725540
+  },
+  {
+   "tag": "v396",
+   "version": "v396",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A228",
+   "date": "2026-12-23",
+   "image": 1450526616,
+   "portable": 1450526800
+  },
+  {
+   "tag": "v394",
+   "version": "v394",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A226",
+   "date": "2026-12-10",
+   "image": 1374946120,
+   "portable": 1374943892
+  },
+  {
+   "tag": "v393",
+   "version": "v393",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A225",
+   "date": "2026-12-10",
+   "image": 1374705792,
+   "portable": 1374704116
+  },
+  {
+   "tag": "v392",
+   "version": "v392",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A224",
+   "date": "2026-12-08",
+   "image": 1403525184,
+   "portable": 1403525000
+  },
+  {
+   "tag": "v391",
+   "version": "v391",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A223",
+   "date": "2026-12-08",
+   "image": 1403056296,
+   "portable": 1403055744
+  },
+  {
+   "tag": "v390",
+   "version": "v390",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A222",
+   "date": "2026-12-08",
+   "image": 1402759292,
+   "portable": 1402759156
+  },
+  {
+   "tag": "v389",
+   "version": "v389",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A221",
+   "date": "2026-12-07",
+   "image": 1393431020,
+   "portable": 1393431032
+  },
+  {
+   "tag": "v388",
+   "version": "v388",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A220",
+   "date": "2026-12-07",
+   "image": 1393282964,
+   "portable": 1393282604
+  },
+  {
+   "tag": "v387",
+   "version": "v387",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A219",
+   "date": "2026-12-05",
+   "image": 1392608748,
+   "portable": 1392608640
+  },
+  {
+   "tag": "v386",
+   "version": "v386",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A218",
+   "date": "2026-12-05",
+   "image": 1392343144,
+   "portable": 1392326592
+  },
+  {
+   "tag": "v385",
+   "version": "v385",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A217",
+   "date": "2026-12-05",
+   "image": 1392317956,
+   "portable": 1392334156
+  },
+  {
+   "tag": "v384",
+   "version": "v384",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A216",
+   "date": "2026-12-05",
+   "image": 1392055124,
+   "portable": 1392071568
+  },
+  {
+   "tag": "v383",
+   "version": "v383",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A215",
+   "date": "2026-11-30",
+   "image": 1401907276,
+   "portable": 1401907292
+  },
+  {
+   "tag": "v382",
+   "version": "v382",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A214",
+   "date": "2026-11-30",
+   "image": 1402996272,
+   "portable": 1402996168
+  },
+  {
+   "tag": "v381",
+   "version": "v381",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A213",
+   "date": "2026-11-29",
+   "image": 1403090584,
+   "portable": 1403090700
+  },
+  {
+   "tag": "v380",
+   "version": "v380",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A212",
+   "date": "2026-11-29",
+   "image": 1403082376,
+   "portable": 1403082404
+  },
+  {
+   "tag": "v379",
+   "version": "v379",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A211",
+   "date": "2026-11-29",
+   "image": 1402756660,
+   "portable": 1402756628
+  },
+  {
+   "tag": "v378",
+   "version": "v378",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A210",
+   "date": "2026-11-28",
+   "image": 1397260556,
+   "portable": 1397260552
+  },
+  {
+   "tag": "v378-aarch64",
+   "version": "v378",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A210",
+   "date": "2026-11-28",
+   "image": 1732966840,
+   "portable": 1732967480
+  },
+  {
+   "tag": "v377",
+   "version": "v377",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A209",
+   "date": "2026-11-28",
+   "image": 1397320216,
+   "portable": 1397320260
+  },
+  {
+   "tag": "v377-aarch64",
+   "version": "v377",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A209",
+   "date": "2026-11-28",
+   "image": 1732966188,
+   "portable": 1732967504
+  },
+  {
+   "tag": "v376",
+   "version": "v376",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A208",
+   "date": "2026-11-28",
+   "image": 1397334144,
+   "portable": 1397334144
+  },
+  {
+   "tag": "v376-aarch64",
+   "version": "v376",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A208",
+   "date": "2026-11-28",
+   "image": 1732956288,
+   "portable": 1732955580
+  },
+  {
+   "tag": "v375",
+   "version": "v375",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A207",
+   "date": "2026-11-28",
+   "image": 1397308136,
+   "portable": 1397308380
+  },
+  {
+   "tag": "v375-aarch64",
+   "version": "v375",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A207",
+   "date": "2026-11-28",
+   "image": 1732933228,
+   "portable": 1732931380
+  },
+  {
+   "tag": "v374",
+   "version": "v374",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A206",
+   "date": "2026-11-27",
+   "image": 1275195236,
+   "portable": 1275195388
+  },
+  {
+   "tag": "v374-aarch64",
+   "version": "v374",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A206",
+   "date": "2026-11-27",
+   "image": 1732985116,
+   "portable": 1732984340
+  },
+  {
+   "tag": "v373",
+   "version": "v373",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A205",
+   "date": "2026-11-27",
+   "image": 1275268740,
+   "portable": 1275268748
+  },
+  {
+   "tag": "v372-aarch64",
+   "version": "v372",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A204",
+   "date": "2026-11-27",
+   "image": 1496682356,
+   "portable": 1496680356
+  },
+  {
+   "tag": "v371",
+   "version": "v371",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A203",
+   "date": "2026-11-26",
+   "image": 1214557232,
+   "portable": 1214557232
+  },
+  {
+   "tag": "v371-aarch64",
+   "version": "v371",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A203",
+   "date": "2026-11-26",
+   "image": 1496682736,
+   "portable": 1496681752
+  },
+  {
+   "tag": "v370",
+   "version": "v370",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A202",
+   "date": "2026-11-26",
+   "image": 1214660972,
+   "portable": 1214660928
+  },
+  {
+   "tag": "v370-aarch64",
+   "version": "v370",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A202",
+   "date": "2026-11-26",
+   "image": 1496640492,
+   "portable": 1496641704
+  },
+  {
+   "tag": "v369-aarch64",
+   "version": "v369",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A201",
+   "date": "2026-11-26",
+   "image": 1496397184,
+   "portable": 1496396924
+  },
+  {
+   "tag": "v368",
+   "version": "v368",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A200",
+   "date": "2026-11-26",
+   "image": 1214436384,
+   "portable": 1214436460
+  },
+  {
+   "tag": "v367",
+   "version": "v367",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A199",
+   "date": "2026-11-26",
+   "image": 1214447356,
+   "portable": 1214447404
+  },
+  {
+   "tag": "v366",
+   "version": "v366",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A198",
+   "date": "2026-11-26",
+   "image": 1214425220,
+   "portable": 1214425168
+  },
+  {
+   "tag": "v365",
+   "version": "v365",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A197",
+   "date": "2026-11-26",
+   "image": 1214423164,
+   "portable": 1214423124
+  },
+  {
+   "tag": "v364",
+   "version": "v364",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A196",
+   "date": "2026-11-26",
+   "image": 1214330984,
+   "portable": 1214330992
+  },
+  {
+   "tag": "v363",
+   "version": "v363",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A195",
+   "date": "2026-11-26",
+   "image": 1214298524,
+   "portable": 1214298504
+  },
+  {
+   "tag": "v362",
+   "version": "v362",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A194",
+   "date": "2026-11-25",
+   "image": 1214442208,
+   "portable": 1214441620
+  },
+  {
+   "tag": "v362-aarch64",
+   "version": "v362",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A194",
+   "date": "2026-11-25",
+   "image": 1496124844,
+   "portable": 1496124660
+  },
+  {
+   "tag": "v361",
+   "version": "v361",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A193",
+   "date": "2026-11-25",
+   "image": 1209782868,
+   "portable": 1209782908
+  },
+  {
+   "tag": "v361-aarch64",
+   "version": "v361",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A193",
+   "date": "2026-11-25",
+   "image": 1491878848,
+   "portable": 1491886712
+  },
+  {
+   "tag": "v360",
+   "version": "v360",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A192",
+   "date": "2026-11-25",
+   "image": 1209724324,
+   "portable": 1209723100
+  },
+  {
+   "tag": "v360-aarch64",
+   "version": "v360",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A192",
+   "date": "2026-11-25",
+   "image": 1491876360,
+   "portable": 1491876752
+  },
+  {
+   "tag": "v359",
+   "version": "v359",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A191",
+   "date": "2026-11-25",
+   "image": 1209712012,
+   "portable": 1209711776
+  },
+  {
+   "tag": "v359-aarch64",
+   "version": "v359",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A191",
+   "date": "2026-11-25",
+   "image": 1491865252,
+   "portable": 1491866256
+  },
+  {
+   "tag": "v358",
+   "version": "v358",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A190",
+   "date": "2026-11-25",
+   "image": 1209725076,
+   "portable": 1209723740
+  },
+  {
+   "tag": "v358-aarch64",
+   "version": "v358",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A190",
+   "date": "2026-11-25",
+   "image": 1491846296,
+   "portable": 1491847824
+  },
+  {
+   "tag": "v357",
+   "version": "v357",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A189",
+   "date": "2026-11-25",
+   "image": 1209687748,
+   "portable": 1209688524
+  },
+  {
+   "tag": "v357-aarch64",
+   "version": "v357",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A189",
+   "date": "2026-11-25",
+   "image": 1491851404,
+   "portable": 1491851088
+  },
+  {
+   "tag": "v356",
+   "version": "v356",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A188",
+   "date": "2026-11-24",
+   "image": 1209712312,
+   "portable": 1209711648
+  },
+  {
+   "tag": "v356-aarch64",
+   "version": "v356",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A188",
+   "date": "2026-11-25",
+   "image": 1491856820,
+   "portable": 1491857804
+  },
+  {
+   "tag": "v355",
+   "version": "v355",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A187",
+   "date": "2026-11-24",
+   "image": 1209370920,
+   "portable": 1209370948
+  },
+  {
+   "tag": "v354",
+   "version": "v354",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A186",
+   "date": "2026-11-24",
+   "image": 1205372732,
+   "portable": 1205373980
+  },
+  {
+   "tag": "v354-aarch64",
+   "version": "v354",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A186",
+   "date": "2026-11-24",
+   "image": 1487551440,
+   "portable": 1487550176
+  },
+  {
+   "tag": "v353",
+   "version": "v353",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A185",
+   "date": "2026-11-24",
+   "image": 1204472720,
+   "portable": 1204472712
+  },
+  {
+   "tag": "v353-aarch64",
+   "version": "v353",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A185",
+   "date": "2026-11-24",
+   "image": 1487319904,
+   "portable": 1487319124
+  },
+  {
+   "tag": "v352",
+   "version": "v352",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A184",
+   "date": "2026-11-24",
+   "image": 1204531548,
+   "portable": 1204530324
+  },
+  {
+   "tag": "v352-aarch64",
+   "version": "v352",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A184",
+   "date": "2026-11-24",
+   "image": 1487339768,
+   "portable": 1487338992
+  },
+  {
+   "tag": "v351",
+   "version": "v351",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A183",
+   "date": "2026-11-24",
+   "image": 1200973528,
+   "portable": 1200972260
+  },
+  {
+   "tag": "v351-aarch64",
+   "version": "v351",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A183",
+   "date": "2026-11-24",
+   "image": 1483219252,
+   "portable": 1483218700
+  },
+  {
+   "tag": "v350",
+   "version": "v350",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A182",
+   "date": "2026-11-23",
+   "image": 1200678800,
+   "portable": 1200680120
+  },
+  {
+   "tag": "v350-aarch64",
+   "version": "v350",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A182",
+   "date": "2026-11-23",
+   "image": 1483180300,
+   "portable": 1483178456
+  },
+  {
+   "tag": "v349",
+   "version": "v349",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A181",
+   "date": "2026-11-23",
+   "image": 1200593844,
+   "portable": 1200594536
+  },
+  {
+   "tag": "v348",
+   "version": "v348",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A180",
+   "date": "2026-11-23",
+   "image": 1196144544,
+   "portable": 1196144560
+  },
+  {
+   "tag": "v348-aarch64",
+   "version": "v348",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A180",
+   "date": "2026-11-23",
+   "image": 1482977264,
+   "portable": 1482977448
+  },
+  {
+   "tag": "v347",
+   "version": "v347",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A179",
+   "date": "2026-11-23",
+   "image": 1196121164,
+   "portable": 1196121124
+  },
+  {
+   "tag": "v347-aarch64",
+   "version": "v347",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A179",
+   "date": "2026-11-23",
+   "image": 1479017888,
+   "portable": 1479019228
+  },
+  {
+   "tag": "v346",
+   "version": "v346",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A178",
+   "date": "2026-11-23",
+   "image": 1196220560,
+   "portable": 1196220564
+  },
+  {
+   "tag": "v346-aarch64",
+   "version": "v346",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A178",
+   "date": "2026-11-23",
+   "image": 1478980036,
+   "portable": 1478981796
+  },
+  {
+   "tag": "v345",
+   "version": "v345",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A177",
+   "date": "2026-11-23",
+   "image": 1192137116,
+   "portable": 1192137156
+  },
+  {
+   "tag": "v345-aarch64",
+   "version": "v345",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A177",
+   "date": "2026-11-23",
+   "image": 1475253676,
+   "portable": 1475253324
+  },
+  {
+   "tag": "v344",
+   "version": "v344",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A176",
+   "date": "2026-11-23",
+   "image": 1192161960,
+   "portable": 1192161936
+  },
+  {
+   "tag": "v344-aarch64",
+   "version": "v344",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A176",
+   "date": "2026-11-23",
+   "image": 1475309880,
+   "portable": 1475309944
+  },
+  {
+   "tag": "v343",
+   "version": "v343",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A175",
+   "date": "2026-11-22",
+   "image": 1192306956,
+   "portable": 1192306892
+  },
+  {
+   "tag": "v343-aarch64",
+   "version": "v343",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A175",
+   "date": "2026-11-22",
+   "image": 1475292232,
+   "portable": 1475292840
+  },
+  {
+   "tag": "v342",
+   "version": "v342",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A174",
+   "date": "2026-11-22",
+   "image": 1188833324,
+   "portable": 1188832288
+  },
+  {
+   "tag": "v342-aarch64",
+   "version": "v342",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A174",
+   "date": "2026-11-22",
+   "image": 1472913084,
+   "portable": 1472913400
+  },
+  {
+   "tag": "v341",
+   "version": "v341",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A173",
+   "date": "2026-11-22",
+   "image": 1069424144,
+   "portable": 1069422844
+  },
+  {
+   "tag": "v341-aarch64",
+   "version": "v341",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A173",
+   "date": "2026-11-22",
+   "image": 1351621544,
+   "portable": 1351620344
+  },
+  {
+   "tag": "v340-aarch64",
+   "version": "v340",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A172",
+   "date": "2026-11-22",
+   "image": 1352545164,
+   "portable": 1352546164
+  },
+  {
+   "tag": "v339",
+   "version": "v339",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A171",
+   "date": "2026-11-21",
+   "image": 1063853180,
+   "portable": 1063853424
+  },
+  {
+   "tag": "v339-aarch64",
+   "version": "v339",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A171",
+   "date": "2026-11-21",
+   "image": 1352557924,
+   "portable": 1352555956
+  },
+  {
+   "tag": "v338",
+   "version": "v338",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A170",
+   "date": "2026-11-21",
+   "image": 1063900924,
+   "portable": 1063899748
+  },
+  {
+   "tag": "v338-aarch64",
+   "version": "v338",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A170",
+   "date": "2026-11-21",
+   "image": 1352574772,
+   "portable": 1352575840
+  },
+  {
+   "tag": "v337",
+   "version": "v337",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A169",
+   "date": "2026-11-21",
+   "image": 1061130660,
+   "portable": 1061131984
+  },
+  {
+   "tag": "v337-aarch64",
+   "version": "v337",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A169",
+   "date": "2026-11-21",
+   "image": 1349378368,
+   "portable": 1349378632
+  },
+  {
+   "tag": "v336",
+   "version": "v336",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A168",
+   "date": "2026-11-21",
+   "image": 1060955196,
+   "portable": 1060955240
+  },
+  {
+   "tag": "v336-aarch64",
+   "version": "v336",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A168",
+   "date": "2026-11-21",
+   "image": 1346989844,
+   "portable": 1346990960
+  },
+  {
+   "tag": "v335",
+   "version": "v335",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A167",
+   "date": "2026-11-20",
+   "image": 1060831936,
+   "portable": 1060830656
+  },
+  {
+   "tag": "v335-aarch64",
+   "version": "v335",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A167",
+   "date": "2026-11-20",
+   "image": 1346900100,
+   "portable": 1346900008
+  },
+  {
+   "tag": "v334",
+   "version": "v334",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A166",
+   "date": "2026-11-20",
+   "image": 1060394708,
+   "portable": 1060394768
+  },
+  {
+   "tag": "v333",
+   "version": "v333",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A165",
+   "date": "2026-11-20",
+   "image": 1057846344,
+   "portable": 1057846336
+  },
+  {
+   "tag": "v333-aarch64",
+   "version": "v333",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A165",
+   "date": "2026-11-20",
+   "image": 1345325988,
+   "portable": 1345325640
+  },
+  {
+   "tag": "v332-aarch64",
+   "version": "v332",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A164",
+   "date": "2026-11-20",
+   "image": 1345302700,
+   "portable": 1345302004
+  },
+  {
+   "tag": "v331-aarch64",
+   "version": "v331",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A163",
+   "date": "2026-11-20",
+   "image": 1345285028,
+   "portable": 1345284916
+  },
+  {
+   "tag": "v330-aarch64",
+   "version": "v330",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A162",
+   "date": "2026-11-20",
+   "image": 1345276188,
+   "portable": 1345275912
+  },
+  {
+   "tag": "v329-aarch64",
+   "version": "v329",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A161",
+   "date": "2026-11-19",
+   "image": 1344768584,
+   "portable": 1344768784
+  },
+  {
+   "tag": "v328",
+   "version": "v328",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A160",
+   "date": "2026-11-19",
+   "image": 1032431244,
+   "portable": 1032431208
+  },
+  {
+   "tag": "v328-aarch64",
+   "version": "v328",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A160",
+   "date": "2026-11-19",
+   "image": 1319624724,
+   "portable": 1319624552
+  },
+  {
+   "tag": "v327",
+   "version": "v327",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A159",
+   "date": "2026-11-18",
+   "image": 1051947684,
+   "portable": 1051947760
+  },
+  {
+   "tag": "v326",
+   "version": "v326",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A158",
+   "date": "2026-11-17",
+   "image": 1048085656,
+   "portable": 1048085840
+  },
+  {
+   "tag": "v326-aarch64",
+   "version": "v326",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A158",
+   "date": "2026-11-17",
+   "image": 1177633628,
+   "portable": 1177631888
+  },
+  {
+   "tag": "v325",
+   "version": "v325",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A157",
+   "date": "2026-11-16",
+   "image": 1052851768,
+   "portable": 1052850404
+  },
+  {
+   "tag": "v325-aarch64",
+   "version": "v325",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A157",
+   "date": "2026-11-16",
+   "image": 1177737304,
+   "portable": 1177737076
+  },
+  {
+   "tag": "v324",
+   "version": "v324",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A156",
+   "date": "2026-11-16",
+   "image": 1052810416,
+   "portable": 1052811088
+  },
+  {
+   "tag": "v323",
+   "version": "v323",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A155",
+   "date": "2026-11-16",
+   "image": 1052811952,
+   "portable": 1052811160
+  },
+  {
+   "tag": "v322",
+   "version": "v322",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A154",
+   "date": "2026-11-16",
+   "image": 1040029772,
+   "portable": 1040029932
+  },
+  {
+   "tag": "v322-aarch64",
+   "version": "v322",
+   "arch": "aarch64",
+   "product": "26",
+   "build": "26A154",
+   "date": "2026-11-16",
+   "image": 1161086088,
+   "portable": 1161086028
+  },
+  {
+   "tag": "v321",
+   "version": "v321",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A153",
+   "date": "2026-11-15",
+   "image": 1037441764,
+   "portable": 1037440220
+  },
+  {
+   "tag": "v320",
+   "version": "v320",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A152",
+   "date": "2026-11-15",
+   "image": 1037503948,
+   "portable": 1037505500
+  },
+  {
+   "tag": "v319",
+   "version": "v319",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A151",
+   "date": "2026-11-15",
+   "image": 1037402944,
+   "portable": 1037403060
+  },
+  {
+   "tag": "v318",
+   "version": "v318",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A150",
+   "date": "2026-11-13",
+   "image": 1034084336,
+   "portable": 1034085784
+  },
+  {
+   "tag": "v317",
+   "version": "v317",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A149",
+   "date": "2026-11-12",
+   "image": 1030345100,
+   "portable": 1030345312
+  },
+  {
+   "tag": "v316",
+   "version": "v316",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A148",
+   "date": "2026-11-12",
+   "image": 1030329400,
+   "portable": 1030329632
+  },
+  {
+   "tag": "v315",
+   "version": "v315",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A147",
+   "date": "2026-11-12",
+   "image": 1030358456,
+   "portable": 1030357244
+  },
+  {
+   "tag": "v314",
+   "version": "v314",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A146",
+   "date": "2026-11-12",
+   "image": 1030298688,
+   "portable": 1030298704
+  },
+  {
+   "tag": "v313",
+   "version": "v313",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A145",
+   "date": "2026-11-09",
+   "image": 892596580,
+   "portable": 892596104
+  },
+  {
+   "tag": "v307",
+   "version": "v307",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A139",
+   "date": "2026-11-09",
+   "image": 891365584,
+   "portable": 891365532
+  },
+  {
+   "tag": "v306",
+   "version": "v306",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A138",
+   "date": "2026-11-08",
+   "image": 889478188,
+   "portable": 889477504
+  },
+  {
+   "tag": "v305",
+   "version": "v305",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A137",
+   "date": "2026-11-08",
+   "image": 886652712,
+   "portable": 886652072
+  },
+  {
+   "tag": "v303",
+   "version": "v303",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A135",
+   "date": "2026-11-08",
+   "image": 886625540,
+   "portable": 0
+  },
+  {
+   "tag": "v302",
+   "version": "v302",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A134",
+   "date": "2026-11-07",
+   "image": 886625232,
+   "portable": 0
+  },
+  {
+   "tag": "v301",
+   "version": "v301",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A133",
+   "date": "2026-11-07",
+   "image": 886638604,
+   "portable": 0
+  },
+  {
+   "tag": "v299",
+   "version": "v299",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A131",
+   "date": "2026-11-07",
+   "image": 955592844,
+   "portable": 0
+  },
+  {
+   "tag": "v298",
+   "version": "v298",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A130",
+   "date": "2026-11-07",
+   "image": 933224840,
+   "portable": 0
+  },
+  {
+   "tag": "v294",
+   "version": "v294",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A126",
+   "date": "2026-11-06",
+   "image": 941113748,
+   "portable": 0
+  },
+  {
+   "tag": "v293",
+   "version": "v293",
+   "arch": "x86_64",
+   "product": "26",
+   "build": "26A125",
+   "date": "2026-11-05",
+   "image": 941120212,
+   "portable": 0
+  }
+ ]
+}
