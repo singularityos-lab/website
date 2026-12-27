@@ -3,13 +3,13 @@ title: First boot
 description: The greeter, logging in, and choosing your session.
 ---
 
-You sign in to Sinty from a login screen: the one you already have, or the
-one of Sinty.
+You sign in to Sinty Desktop from a login screen: the one you already have, or the
+one of Sinty Desktop.
 
 ## The greeter
 
 The greeter lists the users on the system and lets you sign in. It is built on
-the same toolkit as the rest of the desktop, so it already looks like Sinty
+the same toolkit as the rest of the desktop, so it already looks like Sinty Desktop
 before you have logged in once.
 
 Each user gets their own look on the login screen. The greeter reads your accent
@@ -23,7 +23,7 @@ keyboard, larger text, high contrast and the rest, before you type a password.
 ## Which login screen you get
 
 The package keeps the login screen of your system if there is one, such as GDM,
-SDDM or LightDM. A system without one gets the greeter of Sinty, which runs
+SDDM or LightDM. A system without one gets the greeter of Sinty Desktop, which runs
 on [greetd](https://git.sr.ht/~kennylevinsen/greetd).
 
 To switch to it later, on a system with systemd, turn off the current one and turn
@@ -34,7 +34,7 @@ sudo systemctl disable gdm
 sudo systemctl enable singularity-greeter
 ```
 
-If you built Sinty from source, `sudo make install-greeter` installs it. It
+If you built Sinty Desktop from source, `sudo make install-greeter` installs it. It
 needs greetd.
 
 ## Choosing a session
@@ -42,7 +42,7 @@ needs greetd.
 If more than one desktop session is installed, the greeter lets you choose which
 one to start. It finds sessions the standard way, by scanning the usual system
 locations for installed session files, so anything installed correctly shows up
-in the list. Pick the Sinty session and sign in.
+in the list. Pick the Sinty Desktop session and sign in.
 
 ## After login
 

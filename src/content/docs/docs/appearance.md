@@ -3,7 +3,7 @@ title: Appearance
 description: Wallpaper, dark mode, accent color, and themes.
 ---
 
-Appearance in Sinty is a handful of decisions that carry across the whole
+Appearance in Sinty Desktop is a handful of decisions that carry across the whole
 desktop. You will find them in the desktop settings.
 
 ## Wallpaper
@@ -11,7 +11,7 @@ desktop. You will find them in the desktop settings.
 Wallpapers come in packs. Choose a **Theme pack**, which is a set of images with a common subject, then a **Wallpaper pack** inside it, or select your own image. The wallpaper you set on the desktop also shows up, blurred, on the
 login screen.
 
-Wallpaper sources are providers supplied by plugins. Sinty ships three: its own wallpapers, the image of the day of Bing, and OCS, the protocol used by sites such as the KDE Store. The OCS and Bing sources are opt-in and
+Wallpaper sources are providers supplied by plugins. Sinty Desktop ships three: its own wallpapers, the image of the day of Bing, and OCS, the protocol used by sites such as the KDE Store. The OCS and Bing sources are opt-in and
 disabled by default. After enabling one in Plugins, use **Explore Wallpaper
 Sources**, described in the interface as **Browse sources enabled from
 Plugins**.
@@ -70,7 +70,7 @@ Beyond the accent, you can change the look more deeply:
 
 ## Icons and cursors
 
-The icons of Sinty are called Iride. Many of them have a short motion of
+The icons of Sinty Desktop are called Iride. Many of them have a short motion of
 their own: it plays when you point at an app in the dock, the app grid or search,
 when an app opens from the dock, and when a dialog or a page with a large icon
 appears. Turn this off with **Animated Icons** in **Settings**, **Desktop**. With

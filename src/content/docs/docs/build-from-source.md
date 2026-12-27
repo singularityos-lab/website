@@ -3,11 +3,11 @@ title: Build from source
 description: Build the full desktop, or a few components, with one command.
 ---
 
-Building is for people who want to change Sinty. To use it, install the
+Building is for people who want to change Sinty Desktop. To use it, install the
 [packages](/docs/install/).
 
 :::danger[Pre-release: install at your own risk]
-Sinty is in active development. Installing a build changes your system and
+Sinty Desktop is in active development. Installing a build changes your system and
 can leave it unable to start a session. Try it on a spare machine or a virtual
 machine, and back up anything you care about first.
 :::
@@ -24,12 +24,12 @@ sudo make install
 ```
 
 `make` fetches the submodules, prepares a container with the
-compiler of [Foundation](https://github.com/mirkobrombin/foundation-lang), the language Sinty is written in, and every
+compiler of [Foundation](https://github.com/mirkobrombin/foundation-lang), the language Sinty Desktop is written in, and every
 build dependency, and leaves the result in `build/root`. `make install` copies it
-to the system; set `DESTDIR` to copy it elsewhere. Log out and choose Sinty
+to the system; set `DESTDIR` to copy it elsewhere. Log out and choose Sinty Desktop
 in the login screen.
 
-`sudo make install-greeter` replaces the login screen with the one of Sinty,
+`sudo make install-greeter` replaces the login screen with the one of Sinty Desktop,
 which needs greetd.
 
 ## Build less
@@ -74,12 +74,12 @@ Log out and back in to use the new version.
 ## Runtime notes
 
 :::note[Qt apps following dark/light and accent]
-For Qt apps (Dolphin, Konsole, KWrite, and the like) to follow the Sinty
+For Qt apps (Dolphin, Konsole, KWrite, and the like) to follow the Sinty Desktop
 dark/light and accent settings, the Qt 6 `xdgdesktopportal` platform theme
 plugin must be present at runtime. It ships with Qt 6 qtbase: Debian/Ubuntu
 `qt6-base`, Arch `qt6-base`, Fedora `qt6-qtbase-gui`. The session exports
 `QT_QPA_PLATFORMTHEME=xdgdesktopportal` so Qt reads the colour scheme and accent
-from the Sinty settings portal.
+from the Sinty Desktop settings portal.
 :::
 
 :::note[Global menu for third-party GTK apps]

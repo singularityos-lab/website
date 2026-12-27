@@ -65,7 +65,7 @@ Without a TPM, the installer asks for a passphrase of at least 12 characters ins
 
 But the wrapped key now lives on the disk it protects, so an attacker who copies that disk can attempt passphrases offline, without a hardware rate limit or a machine-bound secret standing beside the passphrase.
 
-I do not like that trade-off, but it is still better than refusing to run on every otherwise capable machine that lacks a TPM, as long as the weaker mode is named correctly. Sinty calls it the software L1 tier, where TPM remains the expected and recommended configuration while L1 is a compatibility path with a longer secret and fewer guarantees.
+I do not like that trade-off, but it is still better than refusing to run on every otherwise capable machine that lacks a TPM, as long as the weaker mode is named correctly. Sinty OS calls it the software L1 tier, where TPM remains the expected and recommended configuration while L1 is a compatibility path with a longer secret and fewer guarantees.
 
 ## What is still not done
 

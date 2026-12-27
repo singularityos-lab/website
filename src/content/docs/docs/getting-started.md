@@ -1,9 +1,9 @@
 ---
 title: Getting Started
-description: The ways to run Sinty, from a whole computer to a single window.
+description: The ways to run Sinty Desktop, from a whole computer to a single window.
 ---
 
-Sinty is a desktop for Linux: a panel, a dock, settings and its own apps, in place of GNOME or KDE. You can run it on its own computer, next to the desktop you use now, or in a window to have a look. The
+Sinty Desktop is a desktop for Linux: a panel, a dock, settings and its own apps, in place of GNOME or KDE. You can run it on its own computer, next to the desktop you use now, or in a window to have a look. The
 [Get started](/get-started) page shows every way to run it, with the commands
 ready to copy.
 
@@ -11,7 +11,7 @@ ready to copy.
 
 | | What you get | What you need |
 | --- | --- | --- |
-| [Sinty OS](/docs/os/install/) | The whole system: signed, encrypted, with Sinty as its desktop | A computer that meets the [requirements](/docs/os/requirements/) and a disk to erase |
+| [Sinty OS](/docs/os/install/) | The whole system: signed, encrypted, with Sinty Desktop inside | A computer that meets the [requirements](/docs/os/requirements/) and a disk to erase |
 | [Sinty Desktop](/docs/install/) | The desktop and its apps next to what you already use | Arch, Fedora, NixOS, Nobara, openSUSE Tumbleweed, Solus, Ubuntu, Vanilla OS or Void |
 | [Sinty Desktop with cpak](/docs/install-cpak/) | The same desktop in a package apart from the system | Any distribution where cpak runs |
 | [From source](/docs/build-from-source/) | The desktop built by you, all of it or a few components | Git, Make and podman or docker |
@@ -41,7 +41,7 @@ pkexec abroot rebase ghcr.io/singularityos-lab/vanilla-singularity:main
 On NixOS, use the flake the community maintains: see
 [Install on NixOS](/docs/install-nixos/).
 
-Restart and choose Sinty in the login screen. [Install](/docs/install/) has
+Restart and choose Sinty Desktop in the login screen. [Install](/docs/install/) has
 the repositories to add by hand and the smaller packages.
 
 ## Sinty Desktop with cpak
@@ -55,7 +55,7 @@ cpak system setup
 cpak session enable github.com/singularityos-lab/singularity-desktop dev.sinty.singularity
 ```
 
-Log out and choose Sinty. [Install with cpak](/docs/install-cpak/) has the
+Log out and choose Sinty Desktop. [Install with cpak](/docs/install-cpak/) has the
 details.
 
 ## From source

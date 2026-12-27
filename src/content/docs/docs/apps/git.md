@@ -1,6 +1,6 @@
 ---
 title: Git
-description: The Sinty git client.
+description: The Sinty Desktop git client.
 ---
 
 Git is a graphical client for the everyday git loop: see what changed, stage it,

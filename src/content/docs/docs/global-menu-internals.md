@@ -64,6 +64,6 @@ their enormous trees would stall the scan.
 Every fallback is a best effort at reconstructing a menu the app never meant to
 share. The native path is the only one where you control exactly what appears and
 how it is grouped, and it is the cheapest for the shell to read. If you are
-building an app for Sinty, expose a real GTK4 menubar and actions, and let
+building an app for Sinty Desktop, expose a real GTK4 menubar and actions, and let
 the fallbacks serve everyone else. These interfaces are part of the public
 [contracts](/docs/contracts/).

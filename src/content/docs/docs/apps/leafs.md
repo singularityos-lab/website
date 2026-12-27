@@ -1,6 +1,6 @@
 ---
 title: Leafs
-description: The Sinty terminal.
+description: The Sinty Desktop terminal.
 ---
 
 Leafs is the terminal. You can keep several shells in one window, side by side, move them around, and take one out into a window of its own.

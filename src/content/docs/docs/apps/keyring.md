@@ -3,7 +3,7 @@ title: Keyring
 description: The secret store that works behind the scenes.
 ---
 
-Keyring is the part of Sinty you mostly do not see. It is the secret store:
+Keyring is the part of Sinty Desktop you mostly do not see. It is the secret store:
 the background service that keeps passwords and other secrets for the apps that
 need them.
 

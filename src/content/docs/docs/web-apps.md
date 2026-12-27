@@ -36,7 +36,7 @@ out of a site in Browser does not sign the web app out, and the other way round.
 
 Web apps declared for the TV open full screen without the app header, so the
 site fills the screen and the remote drives it. See
-[Sinty on a TV](/docs/tv/).
+[Sinty Desktop on a TV](/docs/tv/).
 
 ## From the command line
 

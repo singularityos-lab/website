@@ -1,9 +1,9 @@
 ---
 title: The compositor
-description: How Sinty drives its Wayland compositor, and the protocols it speaks.
+description: How Sinty Desktop drives its Wayland compositor, and the protocols it speaks.
 ---
 
-The compositor is the program that puts the windows on the screen. The one of Sinty is `sinty-compositor`, a fork of
+The compositor is the program that puts the windows on the screen. The one of Sinty Desktop is `sinty-compositor`, a fork of
 **labwc**, a lightweight stacking compositor based on wlroots, to which we added what the desktop needs: blur and glass behind windows, animations, tiling and window previews. The
 source lives in the `singularity` branch of the
 [labwc fork](https://github.com/singularityos-lab/labwc).
@@ -31,7 +31,7 @@ the window list and activation, output management for displays, workspaces,
 gamma control for night light, screencopy for screenshots, and session lock for
 the lock screen.
 
-A few protocols are specific to Sinty, carried by the branch patches:
+A few protocols are specific to Sinty Desktop, carried by the branch patches:
 previews for the app switcher, tiling hints, and the blur used for frosted
 surfaces.
 

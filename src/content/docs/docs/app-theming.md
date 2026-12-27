@@ -1,6 +1,6 @@
 ---
 title: Theming third-party apps
-description: How labwc, GTK3, GTK4 and (soon) Qt apps pick up the Sinty look.
+description: How labwc, GTK3, GTK4 and (soon) Qt apps pick up the Sinty Desktop look.
 ---
 
 First-party Sinty apps read their style directly from libsingularity, the library Sinty apps are built with, so
@@ -11,7 +11,7 @@ home and follow your accent.
 ## Window title bars
 
 Apps that use server-side decorations get their titlebar drawn by the
-compositor. Sinty tints that titlebar with your accent and keeps it in
+compositor. Sinty Desktop tints that titlebar with your accent and keeps it in
 sync, so the window frame matches the rest of the desktop. This applies live:
 changing the accent re-tints the decorations immediately. See
 [Server-side decorations](/docs/server-side-decorations/) for how decoration
@@ -19,7 +19,7 @@ mode is chosen.
 
 ## GTK3 and GTK4 apps
 
-Sinty ships a complete GTK theme, called `Singularity`, the old name of the desktop, for
+Sinty Desktop ships a complete GTK theme, called `Singularity`, the old name of the desktop, for
 third-party GTK apps. It is built at compile time from the same visual tokens
 libsingularity uses for the shell (accent-tinted window and titlebar surfaces,
 our radii, our selection colors), on top of a widget base, so a foreign GTK app
@@ -43,7 +43,7 @@ The accent reaches GTK apps in two ways:
 ## Qt apps
 
 Qt theming is planned. The goal is the same: generate a Kvantum theme from the
-Sinty tokens so Qt and KDE apps follow the accent and the surfaces like
+Sinty Desktop tokens so Qt and KDE apps follow the accent and the surfaces like
 everything else. This is not wired up yet.
 
 ## Icons
@@ -60,5 +60,5 @@ Changing your accent updates first-party apps and the title bars drawn by the co
 and libadwaita apps follow live through the portal. Plain GTK3 and GTK4 apps
 (for example Firefox or Brave) only re-read their theme colors when they start,
 so an already-open window keeps its old accent until you reopen it. This is a
-GTK limitation, not specific to Sinty, and is covered in
+GTK limitation, not specific to Sinty Desktop, and is covered in
 [Troubleshooting](/docs/troubleshooting/).

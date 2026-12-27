@@ -1,9 +1,9 @@
 ---
 title: Sinty OS
-description: The operating system built around the Sinty desktop, and where to read about it.
+description: The operating system with Sinty Desktop inside, and where to read about it.
 ---
 
-Sinty OS is a Linux operating system with Sinty as its desktop. You install it on
+Sinty OS is a Linux operating system with Sinty Desktop inside. You install it on
 a computer from a USB stick, and it brings the desktop, the apps and the updates
 with it.
 
@@ -25,5 +25,5 @@ this is [Atom Loops](/docs/atom-loops/).
   say whether it runs on your computer.
 - [Installing Sinty OS](/docs/os/install/) takes you from the download to the
   first start.
-- If you want only the desktop, [install Sinty](/docs/install/) on the Linux you
+- If you want only the desktop, [install Sinty Desktop](/docs/install/) on the Linux you
   already use.

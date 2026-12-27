@@ -1,6 +1,6 @@
 ---
 title: Music
-description: The Sinty music player.
+description: The Sinty Desktop music player.
 ---
 
 Music plays your local audio, with a now-playing view that takes its color from

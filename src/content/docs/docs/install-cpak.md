@@ -1,14 +1,14 @@
 ---
 title: Install with cpak
-description: Install the Sinty package and add it to the login screen.
+description: Install the Sinty Desktop package and add it to the login screen.
 ---
 
-[cpak](https://cpak.it) is a program that installs apps in packages kept apart from the rest of the system. This package holds Sinty as a whole desktop, so you can choose it at the login screen of any distribution where cpak runs. It contains the desktop, its apps and the libraries they need; the host keeps
+[cpak](https://cpak.it) is a program that installs apps in packages kept apart from the rest of the system. This package holds the whole of Sinty Desktop, so you can choose it at the login screen of any distribution where cpak runs. It contains the desktop, its apps and the libraries they need; the host keeps
 providing the kernel and the login screen. The image is built from the published
 [packages](/docs/install/), and follows them.
 
 :::caution[Public alpha]
-Both Sinty and cpak session support are still under active testing. Start
+Both Sinty Desktop and cpak session support are still under active testing. Start
 on a spare machine or virtual machine and keep another working login session
 available.
 :::
@@ -26,7 +26,7 @@ cpak doctor
 Resolve any failed checks before continuing. Optional hardening warnings do not
 prevent the package from starting, while a failed required capability does.
 
-## Install Sinty
+## Install Sinty Desktop
 
 Install the package from its GitHub origin:
 
@@ -47,7 +47,7 @@ cpak session list github.com/singularityos-lab/singularity-desktop
 
 ## Add the login session
 
-Install the cpak system authority once, then register Sinty:
+Install the cpak system authority once, then register Sinty Desktop:
 
 ```sh
 cpak system setup
@@ -56,7 +56,7 @@ cpak session enable github.com/singularityos-lab/singularity-desktop dev.sinty.s
 ```
 
 cpak shows the session permissions before asking Polkit to authorize the
-root-owned login entry. Log out when registration finishes, choose Sinty
+root-owned login entry. Log out when registration finishes, choose Sinty Desktop
 from the session menu in the display manager and log back in.
 
 GDM reads the local session directory directly. The system setup configures SDDM
@@ -74,7 +74,7 @@ cpak update github.com/singularityos-lab/singularity-desktop
 
 The new image becomes active only after its manifest, layers and permissions
 have been prepared. The writable profile remains in place. Log out of the active
-Sinty session before applying an update that changes the compositor or
+Sinty Desktop session before applying an update that changes the compositor or
 shell.
 
 ## Disable or remove

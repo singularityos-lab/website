@@ -1,9 +1,9 @@
 ---
 title: Apps
-description: The first-party apps that ship with Sinty.
+description: The first-party apps that ship with Sinty Desktop.
 ---
 
-Sinty ships a small set of first-party apps. The aim is to cover the
+Sinty Desktop ships a small set of first-party apps. The aim is to cover the
 everyday rather than to fill a catalog. They are all built with the same library, [libsingularity](/docs/libsingularity/), so they share the same look, the same
 primitives, and your accent color.
 

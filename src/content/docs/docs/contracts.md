@@ -1,9 +1,9 @@
 ---
 title: Contracts
-description: The public D-Bus, extension, and settings contracts Sinty exposes.
+description: The public D-Bus, extension, and settings contracts Sinty Desktop exposes.
 ---
 
-A contract here is an interface that other programs can rely on: a D-Bus service, an extension point or a setting that will not change under them. Apps, plugins and widgets use these to talk to Sinty. They are defined in `libsingularity`, the library Sinty apps are built with.
+A contract here is an interface that other programs can rely on: a D-Bus service, an extension point or a setting that will not change under them. Apps, plugins and widgets use these to talk to Sinty Desktop. They are defined in `libsingularity`, the library Sinty apps are built with.
 
 ## D-Bus services
 

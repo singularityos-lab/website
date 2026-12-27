@@ -38,7 +38,7 @@ deliberately stepping **outside** the verified system: putting the device into a
 unverified, developer state so you can run a root shell and change things the
 sealed system would otherwise refuse.
 
-That is a different machine from the one Sinty ships. Once you do it:
+That is a different machine from the one Sinty OS ships. Once you do it:
 
 - **The verification guarantee is gone.** You can no longer trust that the system
   is exactly what was built and signed, which is the whole point of the design.

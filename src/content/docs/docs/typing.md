@@ -20,7 +20,7 @@ Keyboard**: it then has Ctrl, Alt, Super and Shift keys as well.
 - **Feedback**: on phones every key press vibrates.
 
 On a TV the keyboard is driven by the remote. See
-[Sinty on a TV](/docs/tv/).
+[Sinty Desktop on a TV](/docs/tv/).
 
 ## Input methods
 
@@ -32,7 +32,7 @@ keyboard layout. Add them in **Settings, Keyboard, Input Methods**:
 2. Switch between your input methods and the keyboard layout with **Ctrl+Space**,
    in any text field, or from the top bar when **Show in the Panel** is on.
 
-Candidates appear next to the text cursor. Input methods need the Sinty input
+Candidates appear next to the text cursor. Input methods need the Sinty Desktop input
 service; the page says so when it is missing.
 
 ### Options of an input method

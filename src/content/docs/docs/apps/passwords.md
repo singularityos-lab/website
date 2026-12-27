@@ -1,6 +1,6 @@
 ---
 title: Passwords
-description: Keep your logins in the Sinty keyring, encrypted and always at hand.
+description: Keep your logins in the Sinty Desktop keyring, encrypted and always at hand.
 ---
 
 Passwords shows and edits the logins kept in the

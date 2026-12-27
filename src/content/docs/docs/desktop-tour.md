@@ -3,7 +3,7 @@ title: Desktop tour
 description: The panel, the overview, workspaces, hot corners, and how to find your way around.
 ---
 
-The Sinty desktop keeps the screen quiet. Two things are always present:
+Sinty Desktop keeps the screen quiet. Two things are always present:
 a thin panel at the top and a dock at the bottom. Everything else appears when
 you ask for it.
 

@@ -28,7 +28,7 @@ on). Children go in the braces. Method-style calls chain on after: `.cssClass(..
 adds a CSS class, and `.translatable(...)` marks a string for translation.
 
 You can use generic GTK widgets (`Box`, `Button`, `Label`, `Image`, `Grid`,
-`ScrolledWindow`) and the Sinty primitives from
+`ScrolledWindow`) and the Sinty Desktop primitives from
 [libsingularity](/docs/libsingularity/) in the same tree.
 
 ## What it compiles to

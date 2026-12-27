@@ -1,6 +1,6 @@
 ---
 title: Monitor
-description: The Sinty system monitor.
+description: The Sinty Desktop system monitor.
 ---
 
 Monitor shows you what your machine is doing right now, and lets you act on

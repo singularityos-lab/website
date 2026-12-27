@@ -1,13 +1,13 @@
 ---
 title: Install
-description: The ways to run Sinty today.
+description: The ways to run Sinty Desktop today.
 ---
 
-To put Sinty on the Linux you already use, install its package. To see every
+To put Sinty Desktop on the Linux you already use, install its package. To see every
 way to run it side by side, open [Get started](/get-started).
 
 :::danger[Release candidate: install at your own risk]
-Sinty has had little testing outside Sinty OS. It can be slower than it should, and
+Sinty Desktop has had little testing outside Sinty OS. It can be slower than it should, and
 some parts of your system may not work with it yet. Expect regressions, use a spare machine or a virtual machine for the first test,
 and back up anything you care about before adding a login session.
 :::
@@ -19,9 +19,9 @@ curl -fsSL https://singularityos-lab.github.io/packaging/install.sh | sudo sh
 ```
 
 The script says that this is a release candidate and asks before it changes
-anything. Then it adds the repository for your distribution and installs the `singularity-desktop` package (Singularity is the old name of Sinty, and the packages still use it): the shell, the session and every application. Log
-out, or restart, and pick Sinty in the login screen. A system without a
-login screen gets the one of Sinty. New versions arrive with the updates of
+anything. Then it adds the repository for your distribution and installs the `singularity-desktop` package (Singularity is the old name of Sinty Desktop, and the packages still use it): the shell, the session and every application. Log
+out, or restart, and pick Sinty Desktop in the login screen. A system without a
+login screen gets the one of Sinty Desktop. New versions arrive with the updates of
 the system.
 
 | Distribution | Tested on a clean system |
@@ -76,7 +76,7 @@ removal.
 
 ## Sinty OS
 
-[Sinty OS](/docs/os/about/) is the whole system, with Sinty as its desktop.
+[Sinty OS](/docs/os/about/) is the whole system, with Sinty Desktop inside.
 Check the [requirements](/docs/os/requirements/), then follow
 [Install Sinty OS](/docs/os/install/).
 
@@ -92,6 +92,6 @@ make
 sudo make install
 ```
 
-Log out and choose Sinty in the login screen. The full build compiles more
+Log out and choose Sinty Desktop in the login screen. The full build compiles more
 than sixty programs and takes several hours; `make APPS=system` builds the desktop
 without applications. See [Build from source](/docs/build-from-source/).

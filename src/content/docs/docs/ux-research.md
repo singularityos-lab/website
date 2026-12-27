@@ -1,6 +1,6 @@
 ---
 title: UX research
-description: A small attention study, and why Sinty keeps chrome out of your line of sight.
+description: A small attention study, and why Sinty Desktop keeps chrome out of your line of sight.
 ---
 
 Some of the decisions behind the desktop, the floating
@@ -44,4 +44,4 @@ eye reaches for first, and they go to your work.
 
 This was a small, informal study, not a formal paper, and it is a guiding signal
 rather than a law. But it held consistently enough across ages and devices to
-shape how Sinty treats the top of every window.
+shape how Sinty Desktop treats the top of every window.

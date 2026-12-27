@@ -7,8 +7,8 @@ When something goes wrong, here are the first things to check.
 
 ## The session does not start
 
-Make sure Sinty is installed where your display manager looks for
-sessions, and that you picked the Sinty session in the
+Make sure Sinty Desktop is installed where your display manager looks for
+sessions, and that you picked the Sinty Desktop session in the
 [greeter](/docs/first-boot/). The greeter only lists sessions it can find in the
 standard system locations, so a session installed somewhere unusual will not
 appear.
@@ -25,7 +25,7 @@ the session another way, from a TTY or over SSH, check that:
 - your user can open the devices in `/dev/dri`. On a system without logind or
   elogind that means being in the `video`, `render` and `input` groups.
 
-## Sinty is not listed on the login screen
+## Sinty Desktop is not listed on the login screen
 
 Display managers (SDDM, GDM, and the rest) only show sessions whose `.desktop`
 file sits in a `wayland-sessions` directory they scan, which in practice means
@@ -33,7 +33,7 @@ file sits in a `wayland-sessions` directory they scan, which in practice means
 or `/opt/local`, the entry lands in that prefix's `share/wayland-sessions` and
 the login screen does not list it.
 
-The packages put the session there. If you built Sinty with another prefix,
+The packages put the session there. If you built Sinty Desktop with another prefix,
 copy the entry, leaving `Exec` pointing at the installed launcher:
 
 ```sh
@@ -44,7 +44,7 @@ sudo cp /opt/local/share/wayland-sessions/singularity.desktop \
 ## The shell, dock, and panels open as separate windows
 
 If the desktop components appear as ordinary floating windows instead of being
-anchored to the screen edges, Sinty was started outside its compositor.
+anchored to the screen edges, Sinty Desktop was started outside its compositor.
 The shell, dock, and panels are Wayland layer-shell surfaces, placed by the
 compositor; inside another one they can fall back to regular windows. Start the
 desktop from the [login screen](/docs/first-boot/), or from a TTY run
@@ -53,7 +53,7 @@ together.
 
 ## The desktop has no icons
 
-The icons come from the Sinty icon theme, in the `singularity-themes`
+The icons come from the Sinty Desktop icon theme, in the `singularity-themes`
 package. Install it if it is missing, then log out and back in. If you chose
 another icon theme, check it in [Appearance](/docs/appearance/).
 
@@ -67,8 +67,8 @@ wlroots leaves X11 support out.
 
 ## Screenshots do not work
 
-The built-in tool talks to the compositor of Sinty, so it works only inside
-the Sinty session. Other tools, such as Flameshot, go through
+The built-in tool talks to the compositor of Sinty Desktop, so it works only inside
+the Sinty Desktop session. Other tools, such as Flameshot, go through
 `xdg-desktop-portal`: check that it is running and that
 `xdg-desktop-portal-singularity` is installed.
 
@@ -91,7 +91,7 @@ First-party apps and the window decorations update instantly, and libadwaita
 apps follow live through the portal. Plain GTK3 and GTK4 apps such as Firefox or
 Brave only read their theme colors when they start, so a window that is already
 open keeps the old accent until you close and reopen it. This is how GTK loads
-its per-user style, not something specific to Sinty, so there is nothing
+its per-user style, not something specific to Sinty Desktop, so there is nothing
 to fix beyond reopening the app. See
 [Theming third-party apps](/docs/app-theming/) for how each toolkit is themed.
 
@@ -110,7 +110,7 @@ that scrapes menus through the accessibility (AT-SPI) tree cannot help here
 either, because those entries only exist once the menus are actually opened on
 screen, which would mean popping every Firefox menu open just to mirror it.
 
-When no real menu can be detected, Sinty falls back to a File menu built
+When no real menu can be detected, Sinty Desktop falls back to a File menu built
 from the actions the app declares in its desktop entry, shown alongside the
 standard File and Window menus. It is the best that is possible until these apps
 expose their menus to Wayland.

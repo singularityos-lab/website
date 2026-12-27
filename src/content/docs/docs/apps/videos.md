@@ -1,6 +1,6 @@
 ---
 title: Videos
-description: The Sinty video player.
+description: The Sinty Desktop video player.
 ---
 
 Videos plays your local video files, simply.

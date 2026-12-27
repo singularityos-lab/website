@@ -1,11 +1,11 @@
 ---
 const { id, entry } = Astro.locals.starlightRoute;
 const section = /^docs\/(os\/|atom-|singularity-os)/.test(id)
-  ? 'Sinty OS is an operating system based on Linux. Its desktop, Sinty, can also be installed on other distributions.'
+  ? 'Sinty OS is a complete operating system based on Linux. Sinty Desktop, the desktop inside it, can also be installed on other distributions.'
   : id.startsWith('docs/apps/')
-  ? 'One of the apps of Sinty, a desktop for Linux. Sinty OS is the operating system built around it.'
+  ? 'One of the Sinty apps, made for Sinty Desktop, a desktop for Linux distributions, and for Sinty OS, a complete operating system.'
   : id.startsWith('docs/')
-    ? 'Sinty is a desktop for Linux, and Sinty OS is the operating system built around it. Commands and files still use the old name, singularity.'
+    ? 'Sinty Desktop is a desktop for Linux distributions. Sinty OS is a complete operating system, with Sinty Desktop inside. Commands and files still use the old name, singularity.'
     : '';
 ---
 

@@ -41,7 +41,7 @@ Other apps are being moved onto it one at a time.
 
 ## Outside Sinty OS
 
-The Sinty desktop and its apps also run on other distributions. There the
+Sinty Desktop and its apps also run on other distributions. There the
 kernel module is not present, the switch does not appear, and apps compute
 everything as usual.
 

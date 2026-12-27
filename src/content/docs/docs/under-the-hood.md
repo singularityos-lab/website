@@ -1,6 +1,6 @@
 ---
 title: Under the Hood
-description: The compositor, the shell, the toolkit and the language behind Sinty, for the curious.
+description: The compositor, the shell, the toolkit and the language behind Sinty Desktop, for the curious.
 ---
 
 ## Foundation
@@ -11,7 +11,7 @@ where values have an owner and there is no garbage collector.
 
 ## Wayland and the compositor
 
-Sinty is a Wayland desktop: a modern input and output stack, scaling for
+Sinty Desktop is a Wayland desktop: a modern input and output stack, scaling for
 each surface, smooth compositing, and a cleaner security model than X11. Its
 [compositor](/docs/compositor/), `sinty-compositor`, is a fork of labwc, which is
 based on wlroots.

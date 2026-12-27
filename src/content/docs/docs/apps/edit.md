@@ -1,6 +1,6 @@
 ---
 title: Edit
-description: The Sinty code editor.
+description: The Sinty Desktop code editor.
 ---
 
 Edit is the code editor. Its whole job is to get out of the way and show you the

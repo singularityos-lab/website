@@ -3,7 +3,7 @@ title: Developer mode
 description: The developer page and preview features, and what they expose.
 ---
 
-Sinty keeps its developer and experimental tools out of the way by default.
+Sinty Desktop keeps its developer and experimental tools out of the way by default.
 Two switches in the system settings turn them on.
 
 ## Turning it on

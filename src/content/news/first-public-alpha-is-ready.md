@@ -35,7 +35,7 @@ This distinction is not about terminology, marketing or some strange obsession w
 
 Sinty OS uses the Linux kernel because Linux provides an excellent hardware abstraction layer, mature drivers and decades of engineering. It also uses several existing open source libraries and userspace components where doing so makes sense.
 
-But Sinty OS is not built by taking Debian, Fedora, Arch or another distribution and changing its theme, package selection and defaults. Instead, the system around the kernel is being designed specifically for Sinty.
+But Sinty OS is not built by taking Debian, Fedora, Arch or another distribution and changing its theme, package selection and defaults. Instead, the system around the kernel is being designed specifically for Sinty OS.
 
 This includes its:
 
@@ -120,13 +120,13 @@ Once the kernel starts, the initramfs discovers the selected root deployment, at
 
 The complete chain is:
 
-**UEFI firmware → Atom Loops loader → signed kernelcache → Sinty initramfs → dm-verity verified root image**
+**UEFI firmware → Atom Loops loader → signed kernelcache → Sinty OS initramfs → dm-verity verified root image**
 
 The loader authenticates the kernelcache, while the kernelcache carries the trusted root hash that the initramfs uses to verify the root image. Only after that verification succeeds can the operating system be mounted and executed.
 
 If verification fails, Sinty OS does not silently mount the same filesystem without `dm-verity` just to keep booting, a corrupted, incomplete or modified root image makes the boot fail entirely.
 
-After mounting the trusted root, the initramfs prepares the writable portions of the system, mounts persistent data, creates the necessary overlays and finally hands execution to Sinty's init (all of this in a very limited time frame, boot is expected to be faster than an Ubuntu 26.04 but do not take this as a benchmark).
+After mounting the trusted root, the initramfs prepares the writable portions of the system, mounts persistent data, creates the necessary overlays and finally hands execution to Sinty OS's init (all of this in a very limited time frame, boot is expected to be faster than an Ubuntu 26.04 but do not take this as a benchmark).
 
 This is why the boot chain is not merely an implementation detail. The loader, updater, kernelcache, root image, recovery environment, TPM state and deployment lifecycle all need to agree on what the machine is allowed to run, or the whole chain just returns K.O.
 
@@ -138,14 +138,14 @@ Firmware is intentionally separated from the root operating system.
 
 Sinty OS includes a minimal survival firmware set inside the verified root image, providing a known fallback that is sufficient to preserve a basic boot path. Additional hardware support can then be distributed through independent and versioned firmware image bundles.
 
-Every bundle has its own image, hash tree, version, signed release anchor and `dm-verity` verification. During early boot, Sinty verifies each bundle separately and mounts the valid ones over the built-in firmware set.
+Every bundle has its own image, hash tree, version, signed release anchor and `dm-verity` verification. During early boot, Sinty OS verifies each bundle separately and mounts the valid ones over the built-in firmware set.
 
 As for the whole chain, an invalid bundle is never mounted, but an optional firmware failure must not brick the entire machine. That creates a deliberate difference between the root and firmware policies:
 
 * **root verification fails closed**
 * **an optional firmware bundle falls back to the built-in survival set**
 
-The root is the trusted operating system, so booting an unauthenticated copy would break the security model. A firmware add-on is optional hardware support, so Sinty can safely skip it and continue with the verified base set, this also means firmware can be updated independently without rebuilding the complete root image or turning every hardware compatibility issue into an unbootable system.
+The root is the trusted operating system, so booting an unauthenticated copy would break the security model. A firmware add-on is optional hardware support, so Sinty OS can safely skip it and continue with the verified base set, this also means firmware can be updated independently without rebuilding the complete root image or turning every hardware compatibility issue into an unbootable system.
 
 We will distribute the following firmware bundles (in the next days, just the time of testing them):
 
@@ -201,7 +201,7 @@ This is not a criticism of Debian, Vanilla OS or OCI-based systems. They solve a
 
 In a distribution-based system, the distribution remains underneath everything. Its packages, service conventions, compatibility requirements and package-manager assumptions still define the system, even when the final result is delivered as an immutable image.
 
-In Sinty OS, the boot protocol, image format, trust chain, init, permission model, recovery process and application boundary define the system. There is no complete general-purpose distribution underneath that Sinty must preserve.
+In Sinty OS, the boot protocol, image format, trust chain, init, permission model, recovery process and application boundary define the system. There is no complete general-purpose distribution underneath that Sinty OS must preserve.
 
 That makes choices possible which would be unreasonable for Debian itself:
 
@@ -219,7 +219,7 @@ The host is a controlled and verifiable image, not a package database that slowl
 
 Debian is still incredibly valuable, but here it serves as an application ecosystem rather than the architecture of the host.
 
-`ush` gives Sinty access to that ecosystem without granting every Debian package the same filesystem view, authority or trust as the operating system itself. Its APT configuration is the only strict Debian dependency, while the Sinty host underneath does not need to be Debian at all.
+`ush` gives Sinty OS access to that ecosystem without granting every Debian package the same filesystem view, authority or trust as the operating system itself. Its APT configuration is the only strict Debian dependency, while the Sinty OS host underneath does not need to be Debian at all.
 
 Debian exists inside the application boundary. It is not the foundation beneath the trusted operating system.
 
@@ -329,7 +329,7 @@ Even the root user inside `ush` is not the real host root. It is mapped through 
 
 This is how `ush` can provide a familiar Debian environment without making Debian the base operating system.
 
-Inside `ush`, Debian provides compatibility. Outside it, Sinty remains the authority.
+Inside `ush`, Debian provides compatibility. Outside it, Sinty OS remains the authority.
 
 Learn more about this [here](/docs/ush/).
 
@@ -400,11 +400,11 @@ I am also actively looking for a conventional Linux distribution willing to beli
 
 At the moment, “we” mostly means me, which makes that collaboration even more important.
 
-Sinty OS targets a very specific security and deployment model. It can work extremely well for someone who buys a laptop with Sinty preinstalled, turns it on and uses it without necessarily knowing what Linux is.
+Sinty OS targets a very specific security and deployment model. It can work extremely well for someone who buys a laptop with Sinty OS preinstalled, turns it on and uses it without necessarily knowing what Linux is.
 
 It is not necessarily the ideal operating system for every “btw, I use Linux” user.
 
-Many experienced Linux users enjoy unrestricted host access, replacing core components, switching kernels every afternoon and treating the installation itself as an ongoing project. Sinty deliberately limits parts of that workflow to protect the integrity of the machine.
+Many experienced Linux users enjoy unrestricted host access, replacing core components, switching kernels every afternoon and treating the installation itself as an ongoing project. Sinty OS deliberately limits parts of that workflow to protect the integrity of the machine.
 
 Singularity Desktop should not inherit that limitation.
 

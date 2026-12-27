@@ -1,6 +1,6 @@
 ---
 title: Calculator
-description: The Sinty calculator.
+description: The Sinty Desktop calculator.
 ---
 
 Calculator covers both quick sums and the longer expressions you reach for less

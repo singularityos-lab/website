@@ -3,7 +3,7 @@ title: Sinty OS
 description: What Sinty OS is, and how this manual is organized.
 ---
 
-Sinty OS is an immutable, verifiable operating system that runs the Sinty
+Sinty OS is an immutable, verifiable operating system that runs the Sinty Desktop
 desktop. The base system is shipped as a whole, signed image rather than a set of
 packages that drift as you use it: what you boot is exactly what was built and
 signed, and an update lands as a clean new state with automatic rollback if it

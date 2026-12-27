@@ -1,5 +1,5 @@
 ---
-title: Sinty on a watch
+title: Sinty Desktop on a watch
 description: The watch face, its ten built-in designs and their options, the apps grid and the quick settings shade, and how to write a watch face of your own.
 ---
 
@@ -26,7 +26,7 @@ Apps open full screen and take the watch layout of libsingularity.
 
 ## Watch faces
 
-Ten watch faces come with Sinty: **Meridian**, the default, **Portrait**,
+Ten watch faces come with Sinty Desktop: **Meridian**, the default, **Portrait**,
 **Chronograph**, **Event Horizon**, **Stack**, **Rings**, **Words**, **Aurora**,
 **Bauhaus** and **Pilot**.
 

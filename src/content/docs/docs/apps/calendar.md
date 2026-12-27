@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: The Sinty calendar.
+description: The Sinty Desktop calendar.
 ---
 
 Calendar keeps your schedule, with calendars you store on your machine and ones

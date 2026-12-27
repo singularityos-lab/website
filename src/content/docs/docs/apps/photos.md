@@ -1,6 +1,6 @@
 ---
 title: Photos
-description: The Sinty photo viewer.
+description: The Sinty Desktop photo viewer.
 ---
 
 Photos shows the images in your library and gives you a clean way to look through

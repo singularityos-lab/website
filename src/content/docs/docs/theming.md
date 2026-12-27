@@ -1,6 +1,6 @@
 ---
 title: Theming
-description: The CSS variables Sinty exposes, and how to write a theme.
+description: The CSS variables Sinty Desktop exposes, and how to write a theme.
 ---
 
 Sinty themes are CSS, driven by a set of named colors that the desktop keeps

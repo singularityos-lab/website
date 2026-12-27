@@ -10,8 +10,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const context = /Singularity\b/.test(post.data.title + ' ' + (post.body ?? ''))
-  ? 'Singularity, the Linux desktop in this post, is now called Sinty. Sinty OS is the operating system built around it.'
-  : 'Sinty is a desktop for Linux. Sinty OS is the operating system built around it.';
+  ? 'Singularity, the Linux desktop in this post, is now called Sinty Desktop. Sinty OS is a complete operating system, with Sinty Desktop inside.'
+  : 'Sinty Desktop is a desktop for Linux distributions. Sinty OS is a complete operating system, with Sinty Desktop inside.';
 const fmt = (d) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
 const url = new URL(`/news/${post.id}/`, Astro.site).href;

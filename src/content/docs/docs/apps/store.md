@@ -3,7 +3,7 @@ title: Store
 description: Find and install apps from Flathub and the Sinty collection.
 ---
 
-Store is where you find more apps for Sinty. It browses Flathub, the
+Store is where you find more apps for Sinty Desktop. It browses Flathub, the
 catalog the rest of the Linux desktop uses, and on Sinty OS it also lists the
 optional Sinty apps.
 

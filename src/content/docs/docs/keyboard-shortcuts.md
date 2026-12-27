@@ -3,7 +3,7 @@ title: Keyboard shortcuts
 description: The default shortcuts, and how to change them.
 ---
 
-Sinty is built to be driven from the keyboard. These are the defaults.
+Sinty Desktop is built to be driven from the keyboard. These are the defaults.
 
 ## Launching and finding
 
