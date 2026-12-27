@@ -16,7 +16,11 @@ const current = [
   { channel: 'canary', arch: 'x86_64', title: 'Canary for PC', text: 'New work arrives here first, bugs included.' },
   { channel: 'stable', arch: 'aarch64', title: 'Stable for ARM', text: 'Supported boards, Snapdragon laptops and virtual machines.' },
   { channel: 'canary', arch: 'aarch64', title: 'Canary for ARM', text: 'New work for ARM, before it reaches stable.' },
-].map((entry) => ({ ...entry, build: served(entry.channel, entry.arch) }));
+].map((entry) => {
+  const build = served(entry.channel, entry.arch);
+  const same = entry.channel === 'canary' && build === served('stable', entry.arch);
+  return { ...entry, build, text: same ? `${entry.text} Today it is the same build as stable.` : entry.text };
+});
 
 const months = [];
 for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))) {
@@ -29,7 +33,7 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
 <Base title="Builds - Sinty OS" description="Every Sinty OS build you can install, with its images and checksums.">
   <section class="hero">
     <h1>Every build you can install.</h1>
-    <p class="lede">If you are installing Sinty OS for the first time, take the stable build. The older ones are here to go back to when something breaks on your computer.</p>
+    <p class="lede"><a href="/os">Sinty OS</a> is a Linux operating system for PCs and ARM computers. If you are installing it for the first time, take the stable build. The older ones are here to go back to when something breaks on your computer.</p>
   </section>
 
   <section class="section" id="current">
@@ -38,9 +42,9 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
       {current.map(({ channel, arch, title, text, build }) => (
         <div class="cell">
           <span class="k">{title}</span>
-          <h3>{build.build}</h3>
+          <h3>Sinty OS {build.product}</h3>
           <p>{text}</p>
-          <p class="facts">Sinty OS {build.product}, {build.version}, {DAY.format(new Date(build.date))} {build.date.slice(0, 4)}</p>
+          <p class="facts">Build {build.build}, {DAY.format(new Date(build.date))} {build.date.slice(0, 4)}</p>
           <a class:list={['btn', { 'btn-solid': channel === 'stable' && arch === 'x86_64' }]} href={file(build, 'sinty-os')}>Image, {size(build.image)}</a>
         </div>
       ))}
@@ -53,6 +57,7 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
       <div class="row"><h3>Image</h3><p>Installs Sinty OS. Unpack it, write it to a USB stick with Drive Writer or dd, and start from the stick. The installer erases the disk you choose. <a href="/docs/os/install/">Installation guide</a></p></div>
       <div class="row"><h3>Portable</h3><p>Runs from the USB stick without installing. It can open the data of an installed system, which makes it the one to keep for repairs.</p></div>
       <div class="row"><h3>SHA-256</h3><p>The checksum of the image. Put it next to the download and run <code>sha256sum -c</code> on it.</p></div>
+      <div class="row"><h3>Build number</h3><p>In {served('stable', 'x86_64').build}, {served('stable', 'x86_64').product} is the version of Sinty OS and the rest counts its builds. The files of that build carry its short name, {served('stable', 'x86_64').version}.</p></div>
       <div class="row"><h3>Going back</h3><p>Installing an older build erases the disk like any installation. An installed system can return to its previous version on its own: see <a href="/docs/os/updates/">Updates and rollback</a>.</p></div>
     </div>
   </section>
@@ -109,8 +114,8 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
 </Base>
 
 <style>
-  .section a:not(.btn) { text-decoration: underline; text-decoration-color: var(--border-color); text-underline-offset: 4px; }
-  .section a:not(.btn):hover { color: var(--hi); text-decoration-color: var(--hi); }
+  .lede a, .section a:not(.btn) { text-decoration: underline; text-decoration-color: var(--border-color); text-underline-offset: 4px; }
+  .lede a:hover, .section a:not(.btn):hover { color: var(--hi); text-decoration-color: var(--hi); }
   .facts { color: var(--text-muted); font-size: 0.88rem; }
   .cell .facts { margin: 14px 0 22px; font-size: 0.88rem; }
   .row code { font-family: var(--font-mono); font-size: 0.92em; color: var(--text-main); }

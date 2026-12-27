@@ -3,6 +3,8 @@ name: Deploy site
 on:
   push:
     branches: [main, master, v2]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +26,10 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Read the current builds
+        run: node scripts/builds.mjs || echo "::warning::the builds page keeps the committed list"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Build static site
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
