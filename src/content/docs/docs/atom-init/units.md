@@ -3,7 +3,7 @@ title: Units and services
 description: The unit-file types atom understands, the kinds of service it runs, and the directives it supports.
 ---
 
-`atom` is configured with **unit files**, the same idea as systemd units. Each unit
+[atom](/docs/atom-init/about/), the init system of Sinty OS, is configured with **unit files**, the same idea as systemd units. Each unit
 describes one thing the system should manage, and units live in
 `/usr/lib/systemd/system` (shipped by packages) and
 `/etc/systemd/system` (local overrides and enablement).

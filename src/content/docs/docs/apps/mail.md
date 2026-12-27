@@ -3,7 +3,7 @@ title: Mail
 description: Read and write email from IMAP, Exchange and JMAP accounts.
 ---
 
-Mail, also called Lettere, reads and writes email.
+This is the mail app of Sinty: it reads and writes email. In the app list it is called Lettere, Italian for letters.
 
 - **Accounts**: IMAP, Exchange and JMAP, added in the app or from Settings, Online
   Accounts. **All Inboxes** shows every account together.

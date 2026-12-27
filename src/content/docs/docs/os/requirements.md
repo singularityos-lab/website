@@ -23,16 +23,17 @@ Sinty OS is also built for 64-bit ARM boards and laptops. See
 
 ## Security hardware (TPM)
 
-- A **TPM 2.0** is currently required. It is what seals your encryption key to the
-  machine so your data is bound to that specific device.
+- A **TPM 2.0** is recommended. This chip, found in most PCs made since 2016,
+  holds the key to your data and releases it only on that computer, so a short PIN
+  is enough to sign in.
+- **Without a TPM** you can still install Sinty OS. The installer asks for a
+  passphrase of at least 12 characters, and you type it to sign in.
 - The best experience is a **firmware TPM built into the CPU** (AMD Pluton on
   Ryzen 6000 and newer, recent Intel, or Qualcomm), which resists physical
   bus-sniffing attacks. A **discrete TPM 2.0** chip also works.
 
 :::note
-A machine with no TPM at all is meant, by design, to fall back to a PIN-only mode
-(no hardware sealing). That graceful fallback is not wired up in the current
-build, which requires a working TPM. See
+How the two compare is explained in
 [Hardware security and the TPM](/docs/os/hardware-security/).
 :::
 

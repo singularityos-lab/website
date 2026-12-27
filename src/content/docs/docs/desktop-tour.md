@@ -29,7 +29,7 @@ your files, and even the answer to a quick calculation. The launcher itself come
 in two styles, a fullscreen grid or a compact menu, so you can choose how much it
 takes over the screen.
 
-For launching by name without the overview, there is [Spotlight](/docs/spotlight/).
+To open an app by typing its name without leaving your windows, press Super and Tab: a search box called [Spotlight](/docs/spotlight/) opens in the center of the screen.
 Both the workspace overview and the launcher can be opened and closed with
 [four-finger touchpad gestures](/docs/touchpad-gestures/), with their content
 following the movement before it settles.

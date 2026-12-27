@@ -99,7 +99,7 @@ section of the system settings.
 - **Git** adds a Source Control panel with the changed files, reverting a change
   and committing everything with a message. For history and conflicts it opens the
   project in the Git app.
-- **Terminal** shows a terminal below the editor. It comes from Leafs, and can
+- **Terminal** shows a terminal below the editor. It comes from [Leafs](/docs/apps/leafs/), the terminal app, and can
   open the project in Leafs or in the developer shell.
 - **Agents** is installed but off by default. See below.
 

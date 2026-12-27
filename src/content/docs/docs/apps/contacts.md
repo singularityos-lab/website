@@ -14,4 +14,4 @@ addresses, birthdays, company, notes and a photo.
 - **Import** and **export** vCard files, or save a single contact as a vCard to
   share it.
 
-[QR Codes](/docs/apps/qr-codes/) fills a contact card code from Contacts.
+[QR Codes](/docs/apps/qr-codes/) is the app that makes codes to scan: it can turn one of your contacts into a code that a phone saves.

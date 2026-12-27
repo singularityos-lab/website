@@ -4,8 +4,7 @@ description: How atom groups the system into targets, the order it brings them u
 ---
 
 A **target** is a unit that groups other units, the way a runlevel groups
-services. Reaching a target means everything pulled into it is up. `atom` boots by
-picking one target as the goal and starting everything it depends on, in
+services. Reaching a target means everything pulled into it is up. [atom](/docs/atom-init/about/), the init system of Sinty OS, boots by picking one target as the goal and starting everything it depends on, in
 dependency order, in parallel where it can.
 
 ## The default target

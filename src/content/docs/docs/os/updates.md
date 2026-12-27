@@ -5,8 +5,7 @@ description: How Sinty OS updates itself, and what happens if an update goes wro
 
 Sinty OS updates itself as one safe transaction, not as a pile of package changes.
 You should never have to babysit an update, and you should never be left with a
-half-working system. This is handled by [Atom Loops](/docs/atom-loops/), the
-deployment engine underneath.
+half-working system. The part that does it is called [Atom Loops](/docs/atom-loops/), and that page explains how it works.
 
 ## What an update does
 

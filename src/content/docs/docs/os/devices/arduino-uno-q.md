@@ -8,7 +8,7 @@ description: Installing Sinty OS on the Arduino UNO Q, its quirks, and how to re
 | Board | Arduino UNO Q (Qualcomm QRB2210, codename imola) |
 | Profile | `arduino/uno-q` |
 | Install method | EDL package, with [Sinty Flash](/docs/os/sinty-flash/) and `qdl` |
-| Security level | 2, signed loader without a hardware seal (see [Supported devices](/docs/os/devices/#security-levels)) |
+| Security level | 2 of 3: signed loader, without a hardware seal (see [Supported devices](/docs/os/devices/#security-levels)) |
 | Way back | [Arduino's image update](https://docs.arduino.cc/tutorials/uno-q/update-image/) |
 
 :::caution[Early]

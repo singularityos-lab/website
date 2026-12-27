@@ -8,7 +8,7 @@ the built-in app, file, and math results, you can add your own. There are two
 ways: a script, for anything you can produce from a command, or an in-process
 provider in a plugin, for tighter integration.
 
-This feeds the overview search, not [Spotlight](/docs/spotlight/), which stays
+This feeds the overview search, not [Spotlight](/docs/spotlight/), the search box in the center of the screen, which stays
 focused on apps and commands.
 
 ## A script provider

@@ -4,12 +4,12 @@ date: 2026-06-03
 description: libsingularity is the shared foundation under the shell and every first-party app.
 ---
 
-The reason why Singularity apps are associated with us is because they are. The shell and every first birthday party app build on the same framework, [libsingularity](/docs/libsingularity/), the GTK4 library of UI primitives, an accent-aware styling tool, and a set of general contracts .
+Singularity apps look related because they are. The shell and all our apps are built on the same library, [libsingularity](/docs/libsingularity/). It sits on top of GTK4, the toolkit many Linux apps use, and holds the pieces of interface we share, the style that follows your accent colour, and the interfaces other programs can rely on.
 
-Primitive are the building blocks you see anywhere: rows that store names and subtitles, toggles and sliders, grouped lists, shortened placement tiles, status pages, and windows like proportions [the same bubble navigation](/docs/bubbles/), your app uses set there [a small UX perspective](/docs/ux-research/) because the eyes discovered the layout without looking and using it one crown.
+The pieces are the ones you see everywhere: rows with a title and a subtitle, switches and sliders, grouped lists, tiles, status pages, and windows with the same [bubble navigation](/docs/bubbles/), the small floating buttons at the top. Because every app uses them, once you have learned where things are in one app you find them in the others. The reasons behind the layout are in [our notes on UX](/docs/ux-research/).
 
-[The fashion system](/docs/theming/) helpfully lives there. Apps don’t color code; They learn variables, so the moment you change your accent or switch dark mode, every app except follows the line of its own theme.
+[The theme](/docs/theming/) lives there too. Apps do not contain colours of their own: they ask the library for them. When you change the accent or switch to dark mode, every app follows without a line of code.
 
-Contracts Strong Pages 0.33 Events have been created: a handful of D-Bus interfaces and extension factors. They are how plugins, widgets, and integrations plug in without reaching private internal locations.
+The last part is what we call [contracts](/docs/contracts/): a handful of D-Bus interfaces and extension points that we keep stable. Plugins, widgets and other programs use them to talk to the desktop without touching its private code.
 
-If you want to build Singularity, this is the gateway. The documents cover in detail primitive transactions, content and [contracts](/docs/contracts/).
+If you want to build an app for Singularity, start from this library. The documentation covers each piece and each contract.

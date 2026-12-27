@@ -10,7 +10,7 @@ you can see what went wrong.
 - **Your Apps**, **Services** and **System** group messages by where they come
   from. Pick a service to read only its messages.
 - The **kernel log** is protected; reading it needs authorization.
-- Earlier sessions are kept, back to the start of the computer.
+- The logs of earlier starts are kept too, so you can read what happened before the last restart.
 
 Filter by level, from errors only to everything including debug messages, search
 the text, and turn on **Follow New Messages** to watch them as they arrive. A

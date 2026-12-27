@@ -3,7 +3,7 @@ title: Printing
 description: Print and scan on Sinty OS with torchio, the print system that replaces CUPS.
 ---
 
-Printing on Sinty OS is handled by **torchio**. Apps print exactly as they would
+Printing on Sinty OS is handled by **torchio**, our print system. It replaces CUPS, the one most distributions use. Apps print exactly as they would
 with CUPS: print dialogs, browsers and the `lp` and `lpstat` commands all work,
 because torchio speaks the same protocol.
 

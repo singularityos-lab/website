@@ -4,8 +4,7 @@ description: Running Sinty OS on 64-bit ARM boards and laptops.
 ---
 
 Sinty OS is also built for 64-bit ARM (aarch64). It is the same system as on a
-PC: the same signed erofs root checked by dm-verity, the same A/B updates with
-rollback, the same encrypted data space, recovery and installer. One image
+PC: the same signed, read-only system that is checked while it runs, the same updates that go back by themselves when they fail, the same encrypted data space, recovery and installer. One image
 serves every supported board.
 
 :::caution[Early]
@@ -30,8 +29,7 @@ same way, and updates replace both together.
 - **Raspberry Pi**: Mesa with the V3D driver.
 - **Jetson Nano, TX1, TX2**: Mesa with the Nouveau driver.
 - **Jetson Orin**: the NVIDIA r36 graphics stack (EGL, OpenGL ES, Vulkan, GBM)
-  next to Mesa, chosen through libglvnd. Sinty Core encodes the
-  picture it sends to screens with the Orin hardware encoder.
+  next to Mesa, chosen through libglvnd. When the machine shows its desktop on other screens, it encodes the picture with the Orin hardware encoder.
 
 ## Without a TPM
 

@@ -9,7 +9,7 @@ your machine behaves.
 
 ## Quick settings
 
-Open it from the cluster on the right of the panel. At a glance you get the
+Open it by clicking the group of icons at the right end of the top bar. At a glance you get the
 things you reach for most:
 
 - Network, including Wi-Fi and VPN.

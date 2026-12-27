@@ -76,7 +76,7 @@ gdbus call --session --dest dev.sinty.desktop \
 
 ## Pausing work inside your app
 
-An app can offer its own pause for parts of its work, the way Leafs pauses a
+An app can offer its own pause for parts of its work, the way Leafs, the terminal, pauses a
 single terminal. Keep it consistent with the system pause:
 
 - Stop the work for real. For child processes, send `SIGSTOP` to every process

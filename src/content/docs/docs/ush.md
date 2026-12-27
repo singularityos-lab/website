@@ -3,7 +3,7 @@ title: ush, the application runtime
 description: How Sinty OS runs Linux applications in a locked-down runtime, without sudo or a traditional privilege elevator.
 ---
 
-`ush` is how Sinty OS runs Linux applications. It is a locked-down runtime that
+`ush` is how Sinty OS runs the Linux programs you install yourself. It is a locked-down runtime that
 lets you install and run desktop software without `sudo`, `pkexec`, or any other
 privilege elevator. Anything an app tries to do that crosses out of its sandbox
 goes through a broker that asks you first.

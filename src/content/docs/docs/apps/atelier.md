@@ -1,6 +1,6 @@
 ---
 title: Atelier
-description: Sketch garments, make patterns, grade sizes and prepare tech packs.
+description: Sketch garments, make patterns, grade sizes and prepare tech packs, the documents a factory needs to make the garment.
 ---
 
 Atelier is for fashion design: sketch garments, make patterns, grade sizes and

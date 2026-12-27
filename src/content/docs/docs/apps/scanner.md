@@ -14,4 +14,4 @@ connected to the computer and on the network.
   saving.
 
 Save as a **PDF**, or a page as PNG or JPEG. PDFs get searchable text: Scanner
-recognizes the text on each page, and you can also copy it or send it to Write.
+recognizes the text on each page, and you can also copy it or send it to [Write](/docs/apps/write/), the text editor.

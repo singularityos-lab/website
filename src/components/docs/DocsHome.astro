@@ -61,6 +61,7 @@ const topics = [
   <section class="dh-hero">
     <p class="dh-kicker">Sinty docs</p>
     <h2 class="dh-title">How can we help?</h2>
+    <p class="dh-lede">These are the guides to Sinty, a desktop for Linux, and to Sinty OS, the operating system built around it.</p>
     <form class="dh-search" role="search" action="#" data-dh-search>
       <svg class="dh-search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.43 1.41-1.41-4.43-4.43A6.5 6.5 0 0 0 10.5 4zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
       <input type="search" name="q" placeholder="Search guides, apps and settings" aria-label="Search the docs" autocomplete="off" />
@@ -155,6 +156,7 @@ const topics = [
   :global(.content-panel:has(h1#_top):has(+ .content-panel .docs-home)) { display: none; }
   :global(.content-panel:has(.docs-home)) { border-top: 0; padding-top: 0; }
 
+  .dh-lede { margin: 0.75rem auto 1.25rem; max-width: 40rem; color: var(--sl-color-gray-2); }
   .docs-home { --dh-line: color-mix(in srgb, var(--sl-color-white) 12%, transparent); }
 
   .dh-hero { position: relative; z-index: 1; text-align: center; padding: clamp(2.5rem, 7vw, 5rem) 0 0; }

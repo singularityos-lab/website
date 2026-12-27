@@ -3,7 +3,7 @@ title: App start-up plans
 description: Describe how your app starts as a plan of tasks and milestones, and let libsingularity schedule, measure and remember it.
 ---
 
-An app built on libsingularity starts through `Singularity.Startup`. Instead of
+An app built on libsingularity, the library Sinty apps are built with, starts through `Singularity.Startup`. Instead of
 doing everything in `activate()`, the app describes its start as a **plan**, and
 libsingularity runs it: in dependency order, with the work that shows the window
 first, the rest on worker threads or after the window is ready, and with a

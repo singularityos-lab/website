@@ -17,4 +17,4 @@ latest one, and it can be shared from the same place.
 
 When the camera sees a QR code, Camera recognizes it and offers what it holds: a
 web address, a Wi-Fi network, a contact card, a calendar event or a two-factor
-code. **Open in QR Codes** hands it over to [QR Codes](/docs/apps/qr-codes/).
+code. **Open in QR Codes** hands it over to [QR Codes](/docs/apps/qr-codes/), the app that reads and makes codes.

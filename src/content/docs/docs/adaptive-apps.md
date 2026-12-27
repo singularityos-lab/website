@@ -3,7 +3,7 @@ title: Adaptive apps
 description: Make a libsingularity app work on a desktop, a tablet, a phone and a TV, with one code base and no per-device branches.
 ---
 
-A libsingularity app already adapts without extra code. Every
+An app built with libsingularity, the library Sinty apps are built with, already adapts without extra code. Every
 `Singularity.Widgets.Window` follows the [form factor](/docs/screens/) of the
 screen it is on:
 

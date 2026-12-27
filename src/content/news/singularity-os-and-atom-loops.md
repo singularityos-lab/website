@@ -4,10 +4,10 @@ date: 2026-06-03
 description: "Where the desktop is heading: an immutable system that stays fresh on every update."
 ---
 
-The computer is still here today... 1/2 finished, let's say. It’s not a running machine, and before we describe it, let’s be clear about it.
+The desktop is here today, let's say half finished. The operating system is not, and I want to be clear about that before describing it.
 
-Singularity OS has a longer working arm: a machine built across the desktop as opposed to the surrounding alternative. The intention is for it to be immutable, where the base is reproducible and verifiable instead of something that drifts through your usage.
+Singularity OS is the longer project: a system built around the desktop, instead of a desktop added on top of a system. We want it to be immutable, which means that its files cannot be changed while you use it. The same version is then identical on every computer, and it can be checked.
 
-We call it Atom Loops, the idea is how it stays clean. Instead of mutating the machine in the field, each replacement lands as a smooth, familiar nation, so the gadget you boot the next day is as predictable as the one thing you boot today Less rot, fewer surprises, easier repair again if something goes wrong.
+The part that updates it is called Atom Loops. Instead of changing the installed system piece by piece, each update brings a complete new version. The computer you start tomorrow is then as predictable as the one you started today, and when something goes wrong it is easier to repair.
 
-None of this ships yet. OS is coming soon, and those comments are taken, not a release now. For now, the desktop is the only place you can run, and it's far from where you put your work.
+None of this can be installed yet. The OS is coming, and this post is an explanation, not a release. For now the desktop is the part you can run, and it is where the work goes.

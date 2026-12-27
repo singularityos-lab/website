@@ -32,7 +32,7 @@ the screen:
 - an HDMI screen of 32 inches or more is a **TV**;
 - everything else is a **desktop**.
 
-When a Sinty Core says which kind of machine it is, Laptop, Desktop or TV in
+A computer can also act as a Sinty Core, the machine whose desktop your other devices show on their screens. When it says which kind of machine it is, Laptop, Desktop or TV in
 **Settings, Sinty Core**, that choice wins over the measurement.
 
 ## Choosing for each screen

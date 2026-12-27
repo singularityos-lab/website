@@ -5,7 +5,7 @@ description: Turn a website into an app with its own window and dock icon, insta
 
 A web app is a website that runs as an app of its own: its own entry in the app
 list, its own window and dock icon, its own sign-ins, and no tabs or address bar.
-Web apps run on [fotone](/docs/os/web-engine/), the engine of Browser.
+Web apps run on [fotone](/docs/os/web-engine/), the web engine of Sinty OS, the same one Browser uses.
 
 ## From Store
 

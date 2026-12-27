@@ -3,15 +3,13 @@ title: Leafs
 description: The Sinty terminal.
 ---
 
-Leafs is the terminal. It is built on VTE, and it arranges your shells into panes
-you can split, move, and detach.
+Leafs is the terminal. You can keep several shells in one window, side by side, move them around, and take one out into a window of its own.
 
 ## Leaves and flowers
 
 Each shell is a leaf, and leaves stack in a window with thin separators between
 them. Add a leaf with <span class="kbd-keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>, drag a leaf to reorder it, or detach it
-into its own window, which Leafs calls a flower. Inside a leaf you can also open a
-bug: a smaller secondary terminal that shares the pane, handy for a quick command
+into its own window, which Leafs calls a flower. Inside a leaf you can also open a *bug*, which is a smaller second terminal that shares the pane, handy for a quick command
 without losing your place. A bug appears in the leaf's chip bar; drag that chip
 outside Leafs to turn the running terminal into a flower of its own. The process
 keeps running during the move.

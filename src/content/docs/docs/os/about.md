@@ -22,7 +22,7 @@ release, and some pieces noted below are not finished yet.
 - **Immutable and verified.** The system root is read-only and checked by
   dm-verity; it cannot silently change underneath you.
 - **Atomic updates.** Updates are one transaction with automatic rollback, powered
-  by [Atom Loops](/docs/atom-loops/).
+  by [Atom Loops](/docs/atom-loops/), our update system.
 - **Encrypted by default.** Your home and data are encrypted with a single PIN,
   backed by your machine's hardware security where available.
 - **Locked down.** No always-on root, no traditional login password, minimal

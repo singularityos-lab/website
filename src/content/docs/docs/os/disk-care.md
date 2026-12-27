@@ -25,12 +25,12 @@ Every request falls in one of three classes:
 |---|---|
 | interactive | the app in focus, the session, and filesystem metadata |
 | normal | the other open apps, and the delayed writes of the app in focus |
-| background | dsh with the VMs and builds running there, hidden apps when **Lighter Background Apps** is on, delayed writes of normal apps, discards, and anything at idle I/O priority |
+| background | [dsh](/docs/dsh/), the shell for developers, with the VMs and builds running there, hidden apps when **Lighter Background Apps** is on, delayed writes of normal apps, discards, and anything at idle I/O priority |
 
 Programs mark their own background work with the standard idle I/O priority, so
 it lands in the background class: file copies and archive extraction in Files,
 update checks and app updates in the Store, cache writes of the browser, and the
-background workers of every app built on [SIT](/docs/sit/). The same priority is
+background workers of the Sinty apps. The same priority is
 honoured by the stock Linux schedulers on other systems.
 
 The scheduler watches response times, not bandwidth:

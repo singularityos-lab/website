@@ -3,7 +3,7 @@ title: Managing services with atomctl
 description: The atomctl command for inspecting and controlling atom services, viewing logs, enabling units, and powering the system down.
 ---
 
-`atomctl` is how you talk to `atom`. It mirrors the verbs you already know from
+`atomctl` is the command that talks to [atom](/docs/atom-init/about/), the init system of Sinty OS: the program that starts the services and keeps them running. It mirrors the verbs you already know from
 `systemctl`, so most commands read the same way.
 
 ```bash

@@ -29,10 +29,9 @@ Not all TPMs are equal, and Sinty OS uses the best your machine offers:
   travels across an external chip's wires, this resists physical bus-sniffing
   attacks. It is the PC equivalent of a phone's secure enclave.
 - **Discrete TPM 2.0.** A separate TPM chip on the motherboard. Fully supported.
-- **No TPM (planned).** A machine with no TPM is meant to fall back to protecting
-  your key with the PIN alone (a strong password hash), without hardware sealing.
-  This graceful fallback is designed but not yet wired up; the current build
-  requires a working TPM.
+- **No TPM.** You protect the computer with a passphrase of at least 12
+  characters instead of a PIN. The key is computed from it, so nothing in the
+  hardware limits how many times somebody can try: that is why it has to be long.
 
 ## Updates do not lock you out
 

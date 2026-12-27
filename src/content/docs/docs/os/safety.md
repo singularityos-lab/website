@@ -5,7 +5,7 @@ description: Official warnings and earthquakes for where you are, the emergency 
 
 Sinty OS can follow the public alerts of the authorities of your country and two
 earthquake catalogues, and keeps an emergency screen one tap away. Set it up in
-**Settings, Safety**. The service behind it is Sinty Aegis; if it is not running,
+**Settings, Safety**. It is the work of a system service called Sinty Aegis; if it is not running,
 the page says so.
 
 ## Public alerts

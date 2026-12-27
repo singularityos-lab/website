@@ -3,7 +3,7 @@ title: Atom Loops
 description: The atomic, reproducible update model behind Sinty OS.
 ---
 
-Atom Loops is the update model planned for [Sinty OS](/docs/singularity-os/),
+Atom Loops is the part of [Sinty OS](/docs/singularity-os/) that updates the system,
 and a project in its own right: an open-source system for atomic and reproducible
 deployment of the operating system on Linux devices, from small boards to desktops
 and servers.
@@ -54,6 +54,4 @@ artifact.
 
 ## Status
 
-This describes where the [OS](/docs/singularity-os/) is going, not shipping
-software you can run today. The OS is coming soon; Atom Loops is the foundation it
-is being built on. Follow the [news](/news/) for what lands as it lands.
+Atom Loops is what updates every Sinty OS computer today. Sinty OS itself is still in testing: [Updates](/docs/os/updates/) shows what this looks like when you use it.

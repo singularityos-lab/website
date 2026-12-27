@@ -8,7 +8,7 @@ description: Installing Sinty OS on the Pixel 7 Pro, what works, and what to kno
 | Codename | cheetah (Google Tensor G2, gs201) |
 | Profile | `google/pixel-7-pro` |
 | Install method | fastboot, with [Sinty Flash](/docs/os/sinty-flash/) |
-| Security level | 3, Sinty Port (see [Supported devices](/docs/os/devices/#security-levels)) |
+| Security level | 3 of 3, the least strict: the phone keeps its own bootloader (see [Supported devices](/docs/os/devices/#security-levels)) |
 | Way back | the [factory image for cheetah](https://developers.google.com/android/images#cheetah) |
 
 :::caution[Early]

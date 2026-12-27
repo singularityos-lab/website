@@ -11,7 +11,7 @@ Sinty is built to be driven from the keyboard. These are the defaults.
 | --- | --- |
 | <span class="kbd-keys"><kbd>Super</kbd>+<kbd>Space</kbd></span> | Open the overview |
 | <span class="kbd-keys"><kbd>Super</kbd>+<kbd>W</kbd></span> | Workspace overview |
-| <span class="kbd-keys"><kbd>Super</kbd>+<kbd>Tab</kbd></span> | Spotlight |
+| <span class="kbd-keys"><kbd>Super</kbd>+<kbd>Tab</kbd></span> | [Spotlight](/docs/spotlight/), a search box to open apps and files |
 | <span class="kbd-keys"><kbd>Super</kbd>+<kbd>A</kbd></span> | Ask [Sinty AI](/docs/sinty-ai/) |
 | <span class="kbd-keys"><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></span> | Talk to [Sinty AI](/docs/sinty-ai/) by voice |
 | <span class="kbd-keys"><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F2</kbd></span> | Spotlight |
@@ -42,6 +42,6 @@ Volume and brightness changes show an on-screen indicator as you adjust them.
 
 You can add your own shortcuts from the keyboard settings. Custom shortcuts are
 applied to the compositor as well, so a binding you set works the same whether
-the shell or labwc handles it.
+the desktop or its compositor handles it.
 
 Touchpad actions are listed separately in [Touchpad gestures](/docs/touchpad-gestures/).

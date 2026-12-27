@@ -1,24 +1,29 @@
 ---
 title: Sinty OS
-description: The operating system the desktop is heading toward.
+description: The operating system built around the Sinty desktop, and where to read about it.
 ---
 
-The desktop runs today. The operating system does not yet, and this page is a
-signpost rather than a release.
+Sinty OS is a Linux operating system with Sinty as its desktop. You install it on
+a computer from a USB stick, and it brings the desktop, the apps and the updates
+with it.
 
-Sinty OS is the longer arm of the project: a system built around the
-desktop rather than the other way around. The plan is for it to be immutable,
-with a base that is reproducible and verifiable instead of one that drifts as you
-use it.
+It is in testing. You can [download it](/download/) today and install it on a
+spare computer or in a virtual machine; the first stable release is Sinty OS 27
+Event Horizon.
 
-## Atom Loops
+## What is different from other distributions
 
-The idea that keeps the system fresh is [Atom Loops](/docs/atom-loops/). Rather
-than mutating the system in place, each update lands as a clean, known state, so
-the machine you boot tomorrow is as predictable as the one you booted today.
+The system files are read-only and signed. An update replaces the whole system
+instead of changing its packages one by one, and keeps the previous version: if
+the new one does not start, the computer goes back on its own. The part that does
+this is [Atom Loops](/docs/atom-loops/).
 
-## Status
+## Where to go from here
 
-None of this ships yet. The OS is coming soon. For now, the thing you can run is
-the desktop, and that is where the work is. Follow the [news](/news/) for what
-lands as it lands.
+- [About Sinty OS](/docs/os/about/) explains how it is built.
+- [Requirements](/docs/os/requirements/) and [Supported devices](/docs/os/devices/)
+  say whether it runs on your computer.
+- [Installing Sinty OS](/docs/os/install/) takes you from the download to the
+  first start.
+- If you want only the desktop, [install Sinty](/docs/install/) on the Linux you
+  already use.

@@ -9,8 +9,7 @@ ends up unable to start normally, recovery can **repair** it or **reinstall** a
 fresh Sinty OS, and it can do so **over wifi**, with no second computer and no
 network cable.
 
-Recovery lives in its own slot on the boot partition, separate from the system it
-repairs, and system updates keep it up to date.
+Recovery is a second, small system kept apart from the one it repairs, so it starts even when that one does not. System updates keep it up to date.
 
 ## When it starts
 

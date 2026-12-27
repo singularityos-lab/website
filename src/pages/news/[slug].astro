@@ -9,6 +9,9 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const context = /Singularity\b/.test(post.data.title + ' ' + (post.body ?? ''))
+  ? 'Singularity, the Linux desktop in this post, is now called Sinty. Sinty OS is the operating system built around it.'
+  : 'Sinty is a desktop for Linux. Sinty OS is the operating system built around it.';
 const fmt = (d) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
 const url = new URL(`/news/${post.id}/`, Astro.site).href;
@@ -24,6 +27,7 @@ const tg = `https://t.me/share/url?url=${enc(url)}&text=${enc(post.data.title)}`
       <a class="post-back" href="/news">Back to news</a>
       <div class="post-date">{fmt(post.data.date)}</div>
       <h1 class="post-title">{post.data.title}</h1>
+      <p class="post-context">{context}</p>
     </div>
   </header>
   <article class="post">
@@ -47,6 +51,7 @@ const tg = `https://t.me/share/url?url=${enc(url)}&text=${enc(post.data.title)}`
   </article>
 
   <style>
+    .post-context { margin: 1rem auto 0; text-align: center; max-width: 46rem; font-size: 0.95rem; line-height: 1.5; opacity: 0.7; }
     article.post { max-width: 1220px !important; padding-left: 0 !important; padding-right: 0 !important; }
     .post-cover .post-cover-inner { max-width: 840px !important; }
     .post-cover .post-title,

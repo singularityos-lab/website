@@ -4,12 +4,12 @@ date: 2026-05-19
 description: Not a protest, not a fork. A desktop built around how we actually want to work.
 ---
 
-There is no shortage of computer systems, so it is far from fair to suggest why a larger one should be built. The honest answer is that none of them felt like home. Some are efficient and busy. Some are simple and inflexible. Most will just ask you to accept a default set set to someone else.
+Linux has plenty of desktops, so it is fair to ask why I am making one more. The honest answer is that none of them felt like home. Some are powerful and crowded. Some are simple, and stop you as soon as you want something different. Most start from defaults chosen for somebody else.
 
-The uniqueness begins offevolved from a smaller concept: a laptop should be quiet by means of the default, small under the arms, to form and you. Nothing flashes interest. There is no distance measurement. The bottom stays out of it until you ask it to.
+Mine starts from a small idea: a desktop should be quiet when you are not using it. Nothing flashes to get your attention, and the panel and the dock stay out of the way until you need them.
 
-It’s native, not an in-window browser right now. Shell and every first birthday celebration app is built on GTK4 and a common framework that makes them look and behave like a tool instead of a collection of aliens. When you select accent or switch to dark mode, the entire laptop follows, down to the window border.
+It is made of native programs, not of web pages inside a window. The shell and all our apps are built on GTK4, the toolkit many Linux apps use, and on a library they share, so they look and behave alike. When you pick an accent colour or switch to dark mode, everything follows, down to the borders of the windows.
 
-It is also short on motivation. A handful of curated apps include the common: files, a couple of editors, a terminal, music, photos. They are brothers, no longer a market.
+It is also small on purpose. It comes with a few apps for the things you do every day: a file manager, a couple of editors, a terminal, music, photos. They are made together, and there is one for each job.
 
-It's early, and we're talking clearly. But the form is right here, and the online relaxation of this website can make you feel engaged sooner than ever.
+It is early, and I would rather say it now. But you can already see the shape it is taking, and the demos on this site let you touch some of it before you can install it.

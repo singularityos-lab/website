@@ -10,18 +10,18 @@ const GITHUB_ORG = 'https://github.com/singularityos-lab';
   <section class="hero cinematic">
     <div class="hero-planet os-bg" aria-hidden="true"></div>
     <div class="hero-inner">
-      <h1>An OS built around Sinty.</h1>
-      <p class="lede">We are building the operating system Sinty deserves. Damn lightweight, portable and compatible, and above all secure and locked down like never before. The first stable release, Sinty OS 27 Event Horizon, is near.</p>
+      <h1>A Linux system with Sinty inside.</h1>
+      <p class="lede">Sinty is our desktop for Linux. Sinty OS is the whole operating system we are building around it: you install it on a computer and find the desktop, the apps and the updates already in place. It is still in testing, and the first stable release, Sinty OS 27 Event Horizon, is near.</p>
       <div class="cta">
         <button class="btn btn-solid" type="button" data-modal-open="osModal">Download</button>
-        <a class="btn" href="/get-started#install">Run the desktop now</a>
+        <a class="btn" href="/get-started#install">Only the desktop, on your Linux</a>
       </div>
     </div>
   </section>
 
   <section class="feature" style="margin-top: 20px">
     <h2>Light, portable, compatible</h2>
-    <p>A system that gets out of the way. Small on disk, quick to boot, and happy to run on the hardware you already own. It speaks the standards the Linux world already knows, so your tools and your files come along without a fight.</p>
+    <p>It is Linux, so your files open as they are, and besides our Store you can install apps from Flathub, the catalogue many distributions use. The images are for PCs and for a few ARM boards and laptops.</p>
   </section>
 
   <section class="feature wide os-secure">
@@ -30,14 +30,14 @@ const GITHUB_ORG = 'https://github.com/singularityos-lab';
     </figure>
     <div class="os-secure-text">
       <h2>Secure, and sealed shut</h2>
-      <p>The core is immutable and locked down by design. What ships is exactly what runs, nothing can quietly rewrite the system underneath you. Apps stay sandboxed and the base stays untouchable, so the machine you trust today is the machine you trust tomorrow.</p>
+      <p>The files of the system are read-only and signed, and the computer checks them every time it starts. A program cannot quietly change them, and if someone does it from outside, the computer refuses to start that copy. The apps from our Store are signed and read-only too.</p>
     </div>
   </section>
 
   <section class="feature wide os-atom">
     <div class="os-atom-text">
-      <h2>Powered by Atom Loops</h2>
-      <p>Atom Loops is the technology at the heart of the system. Every update rebuilds a clean, known-good state, so the machine feels exactly as fresh as the day you first installed it. No drift, no rot, no slow decay over the months. Just a system that stays new.</p>
+      <h2>Updates you can undo</h2>
+      <p>An update replaces the whole system with a new copy and keeps the previous one. If the new one does not start, the computer goes back to the old one by itself, and your files are not involved. The part that does this is called Atom Loops, and we wrote it.</p>
     </div>
     <figure class="atom-logo">
       <img src="/atom-loops.svg" alt="Atom Loops" />

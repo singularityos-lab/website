@@ -22,7 +22,7 @@ Click the button to resume the app.
 
 ## Pausing a terminal in Leafs
 
-Leafs can pause a single terminal instead of the whole app. Hover the terminal
+Leafs, the terminal app, can pause a single terminal instead of the whole app. Hover the terminal
 and click the pause button, or right click it and choose **Pause Leaf**. The
 terminal turns black and white and everything running in it stops. Click the
 play button in the middle to resume it.
@@ -66,7 +66,7 @@ timers fire, only more slowly.
 - A paused app does not receive messages, play audio or finish downloads until
   you resume it. A call or a download in progress stops while it is paused.
 - Its memory is kept. Because a paused app stops touching it, that memory turns
-  cold, and [memory tiering](/docs/os/memory-tiering/) can move it out of RAM to
+  cold, and [memory tiering](/docs/os/memory-tiering/), which moves memory nobody is using to slower storage, can move it out of RAM to
   give the rest of the system more room.
 
 Apps can react to being paused, or offer a pause of their own. See

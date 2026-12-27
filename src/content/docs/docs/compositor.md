@@ -3,9 +3,8 @@ title: The compositor
 description: How Sinty drives its Wayland compositor, and the protocols it speaks.
 ---
 
-`sinty-compositor` is the Wayland compositor of Sinty. It is a fork of
-**labwc**, a lightweight stacking compositor based on wlroots, with the window
-materials, animations, tiling and previews the desktop needs added on top. The
+The compositor is the program that puts the windows on the screen. The one of Sinty is `sinty-compositor`, a fork of
+**labwc**, a lightweight stacking compositor based on wlroots, to which we added what the desktop needs: blur and glass behind windows, animations, tiling and window previews. The
 source lives in the `singularity` branch of the
 [labwc fork](https://github.com/singularityos-lab/labwc).
 

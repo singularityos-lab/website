@@ -23,7 +23,7 @@ device belongs to.
 ### What the organization can do
 
 - **See** whether the device is up to date, its version and update channel,
-  whether the data is encrypted with its keys sealed in the TPM, whether the
+  whether the data is encrypted with its keys sealed in the TPM (the security chip of the computer), whether the
   firewall is on, and how much space is free.
 - **Apply settings** to the groups of devices it manages, such as the update
   channel or how soon the screen locks.
@@ -57,7 +57,7 @@ is not, choose **Deny**, and the sign-in fails.
 The key that confirms sign-ins is created in the TPM of the computer and never
 leaves it. A new computer has to be trusted first: it shows **Confirm This
 Device**, and a computer you already use shows **Trust ...?**. Allow it only if
-you are setting up the new one at that moment. A [Sinty Key](/docs/os/sinty-key/)
+you are setting up the new one at that moment. A [Sinty Key](/docs/os/sinty-key/), the USB drive that holds your encrypted files,
 can confirm sign-ins too.
 
 ## Organization accounts in apps

@@ -3,7 +3,7 @@ title: Sinty Compute for developers
 description: Reuse the results of expensive work in your app with libsintycompute, and let the kernel tell you when they are stale.
 ---
 
-[Sinty Compute](/docs/os/sinty-compute/) keeps the result of a computation and
+[Sinty Compute](/docs/os/sinty-compute/) is a service of Sinty OS for apps. It keeps the result of a computation and
 hands it back the next time the same computation is asked for, as long as the
 memory it read has not changed. The kernel module watches that memory; your app
 only describes the computation.

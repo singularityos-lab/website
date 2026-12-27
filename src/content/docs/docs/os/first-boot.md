@@ -14,7 +14,7 @@ single PIN is what unlocks the machine. It does three jobs, all from the one cod
 
 - it decrypts your files when you log in,
 - it confirms destructive actions (like a wipe or reinstall from recovery),
-- it is the key to unlocking the machine's protected settings.
+- it opens the settings that are protected, such as developer mode.
 
 Choose a PIN you will remember. Because it is also your decryption key, there is
 no separate "reset password" that a support person can do for you: if the PIN is

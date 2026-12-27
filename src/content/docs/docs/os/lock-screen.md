@@ -11,7 +11,7 @@ else waits behind the PIN.
 ## Your PIN
 
 On Sinty OS the lock screen asks for the same PIN you sign in with. The PIN is
-checked by the TPM, which counts wrong tries: after too many the lock screen
+checked by the TPM, a security chip in the computer, which counts wrong tries: after too many the lock screen
 tells you how long to wait before the next try. On devices without a TPM the
 lock screen asks for your passphrase instead. See
 [PIN, password and encryption](/docs/os/pin-and-encryption/).
@@ -45,7 +45,7 @@ someone may have seen your pattern.
 
 You can ask for a FIDO2 security key together with the PIN. Add the key in
 **Settings, Users**, on your account, under **Security Keys**. The lock screen
-then asks you to touch the key after the PIN. A Sinty Key can carry its own
+then asks you to touch the key after the PIN. A [Sinty Key](/docs/os/sinty-key/), a USB drive that holds your encrypted files, can carry its own
 security key in the same way.
 
 ## Fingerprints

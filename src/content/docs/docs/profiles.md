@@ -36,7 +36,7 @@ quiet.
 
 - **Turn On Now** keeps the profile on until you turn it off or pick another.
 - **Turn On Automatically** adds rules: a time, a Wi-Fi network, a screen, a
-  device, a game, a Sinty Key, or the battery.
+  device, a game, a [Sinty Key](/docs/os/sinty-key/), which is a USB drive with your files on it, or the battery.
 
 When more than one profile could turn on, the one with the most specific rule
 wins. **Tell Me When It Changes** sends a notification saying which profile

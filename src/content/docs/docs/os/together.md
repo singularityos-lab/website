@@ -43,7 +43,7 @@ animations, to check that it arrived exactly as it was.
 ## Showing the desktop on a paired screen
 
 A computer can show its desktop on a TV or a monitor and take keyboard and
-pointer input from it, as a Sinty Core. Open **Settings**, **Connected Devices**,
+pointer input from it. The computer that sends its desktop is called a Sinty Core. Open **Settings**, **Connected Devices**,
 **Screens**.
 
 1. Start Sinty Screen on the TV or the monitor. It shows a six digit code.

@@ -4,7 +4,7 @@ description: Game Mode, the game overlay, MangoHud, tearing and the faster graph
 ---
 
 Sinty OS runs games from Steam, from Wine and from the Store. 32 bit apps work,
-Wine and Proton use the kernel's NT synchronization driver, and the system makes
+Wine and Proton use a driver of the kernel made for them, which saves processor time in games with many threads, and the system makes
 room for a game while it is in full screen.
 
 The settings are in **Settings**, **Performance**, **Games**.

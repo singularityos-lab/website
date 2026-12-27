@@ -4,8 +4,7 @@ description: How Fotone renders web content on Sinty OS, how an app embeds it, a
 ---
 
 Every web page on Sinty OS, in Browser or inside any other app, is drawn by
-**Fotone**. Fotone follows WPE WebKit upstream at a pinned release and replaces
-the toolkit port with the Sinty platform: pages render into GPU buffers that the
+**Fotone**, our web engine. It follows WPE WebKit upstream at a pinned release, and replaces the part that talks to the system with one made for Sinty: pages render into GPU buffers that the
 toolkit composites directly, and input, theme, keyring, media and sandboxing come
 from the desktop.
 

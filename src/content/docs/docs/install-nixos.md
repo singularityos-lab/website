@@ -4,9 +4,7 @@ description: Run Sinty on NixOS through the community flake.
 ---
 
 The community-maintained
-[singularity-flake](https://github.com/mateoalfaro/singularity-flake) packages the
-desktop and exposes a small NixOS module, so you can enable it with a single
-option. It builds the full desktop from source, updating on a daily basis.
+[singularity-flake](https://github.com/mateoalfaro/singularity-flake) installs the Sinty desktop on NixOS (Singularity is its old name). It is a small NixOS module, so you enable the desktop with a single option. It builds the full desktop from source, updating on a daily basis.
 
 :::danger[Pre-release: install at your own risk]
 Sinty is in active development. Building and installing it touches your system and carries real risk: it has been tested on several machines, but there is no guarantee it will not break something, or, worse, leave the device unable to boot. In any case you might need to roll back to a previous generation if your setup is impacted negatively and wait for an update

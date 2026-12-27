@@ -6,8 +6,7 @@ description: How to set up a development environment on an immutable OS, using F
 Sinty OS keeps its base system read-only, so you do not install compilers,
 language runtimes, or editors into the system the way you would on a traditional
 distribution. Instead you develop in two places that sit on top of the immutable
-base: **Flatpak apps** for editors and graphical tools, and the **dsh developer
-profile** for shells, containers, and toolchains. Both leave the base untouched,
+base: **Flatpak apps** for editors and graphical tools, and **dsh, the shell for developers**, for shells, containers, and toolchains. Both leave the base untouched,
 so nothing you install can break the system.
 
 ## Editors and tools as Flatpaks
@@ -41,7 +40,7 @@ would expect on a normal machine. A few things to keep in mind:
 ## Real toolchains with dsh
 
 When you need compilers, package managers, `podman`, or `distrobox`, use the
-[dsh developer profile](/docs/dsh/). It is the same shell as [ush](/docs/ush/) on
+[dsh developer profile](/docs/dsh/). It is the same program as [ush](/docs/ush/), the sandboxed shell of Sinty OS, on
 a profile that allows nested rootless containers and FUSE, so a full development
 environment works inside it without touching the host:
 

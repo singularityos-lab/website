@@ -9,6 +9,7 @@ export default defineConfig({
       favicon: '/icon.svg',
       description: 'Sinty OS - A new operating system.',
       logo: { src: './src/assets/logo.svg', alt: 'Sinty OS', replacesTitle: true },
+      components: { PageTitle: './src/components/docs/PageTitle.astro' },
       customCss: ['@fontsource-variable/montserrat', './src/styles/tokens.css', './src/styles/starlight-skins.css'],
       sidebar: [
         {

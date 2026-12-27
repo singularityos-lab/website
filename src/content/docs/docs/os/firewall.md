@@ -33,7 +33,7 @@ to open ports yourself: give the rule a **Name**, write the **Ports** like
 Networks** if it should stay open there too. Remove a rule to close its ports
 again.
 
-System services that receive connections, such as Sinty Core, declare their
+System services that receive connections, such as the one that shows this desktop on your other devices, declare their
 ports themselves and are listed too.
 
 ### From the terminal

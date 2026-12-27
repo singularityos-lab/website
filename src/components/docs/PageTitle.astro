@@ -1,0 +1,32 @@
+---
+const { id, entry } = Astro.locals.starlightRoute;
+const section = /^docs\/(os\/|atom-|singularity-os)/.test(id)
+  ? 'Sinty OS is an operating system based on Linux. Its desktop, Sinty, can also be installed on other distributions.'
+  : id.startsWith('docs/apps/')
+  ? 'One of the apps of Sinty, a desktop for Linux. Sinty OS is the operating system built around it.'
+  : id.startsWith('docs/')
+    ? 'Sinty is a desktop for Linux, and Sinty OS is the operating system built around it. Commands and files still use the old name, singularity.'
+    : '';
+---
+
+{section && <p class="page-context">{section}</p>}
+<h1 id="_top" class:list={{ first: !section }}>{entry.data.title}</h1>
+
+<style>
+  .page-context {
+    margin: 1rem 0 0;
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+  h1 {
+    margin-top: 0.25rem;
+    font-size: var(--sl-text-h1);
+    line-height: var(--sl-line-height-headings);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  h1.first {
+    margin-top: 1rem;
+  }
+</style>

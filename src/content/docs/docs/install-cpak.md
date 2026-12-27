@@ -3,8 +3,7 @@ title: Install with cpak
 description: Install the Sinty package and add it to the login screen.
 ---
 
-cpak runs Sinty as a complete Wayland session on another distribution. The
-package holds the desktop, its apps and the libraries they need; the host keeps
+[cpak](https://cpak.it) is a program that installs apps in packages kept apart from the rest of the system. This package holds Sinty as a whole desktop, so you can choose it at the login screen of any distribution where cpak runs. It contains the desktop, its apps and the libraries they need; the host keeps
 providing the kernel and the login screen. The image is built from the published
 [packages](/docs/install/), and follows them.
 

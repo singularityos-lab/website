@@ -4,8 +4,7 @@ description: Which machines run Sinty OS, how well each class is protected, and 
 ---
 
 Sinty OS runs on PCs, on 64-bit ARM boards and laptops, and on a first set of
-phones and single-board computers. Every device gets the same system: the signed
-read-only root checked by dm-verity, updates with rollback, encrypted data and
+phones and single-board computers. Every device gets the same system: a signed, read-only system that is checked while it runs, updates with rollback, encrypted data and
 recovery. What changes from one device to another is how much of the boot chain
 Sinty OS controls, and so how strongly it can protect the system.
 

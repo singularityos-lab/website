@@ -25,7 +25,7 @@ Sinty OS has WireGuard built in. Nothing extra to install.
 Turn the VPN on and off from the network menu. While it is on, the top bar shows a
 VPN indicator with the connection name.
 
-The settings also accept OpenVPN files. On Sinty OS only WireGuard connections can
+The settings also accept OpenVPN files, because the same desktop runs on other distributions. On Sinty OS only WireGuard connections can
 be used. The desktop on other distributions uses whatever its NetworkManager
 supports.
 

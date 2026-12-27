@@ -3,9 +3,7 @@ title: Browser
 description: Browse with tiles, tabs and bubbles, install web apps, sign in with passkeys, and drive the browser from other programs.
 ---
 
-Browser is the web browser of Sinty. On Sinty OS it is installed from the
-Store as an [SXI app](/docs/os/sxi-apps/), and its pages are drawn by
-[Fotone](/docs/os/web-engine/).
+Browser is the web browser of Sinty. On Sinty OS you install it from the Store. Its pages are drawn by [Fotone](/docs/os/web-engine/), the web engine of Sinty OS.
 
 ## Tiles and tabs
 

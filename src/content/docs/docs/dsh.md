@@ -3,7 +3,7 @@ title: dsh, the developer profile
 description: The developer profile of ush, which trades sandbox isolation for the power to run nested containers and developer tooling.
 ---
 
-`dsh` is the developer profile of [ush](/docs/ush/). It is the same shell and the
+On Sinty OS the system is read-only, so you install command line programs inside [ush](/docs/ush/), a sandboxed shell with its own packages. `dsh` is its developer profile. It is the same shell and the
 same layer-based package system, but on a profile that trades isolation for
 power, so the tools developers need actually work inside it.
 
@@ -99,7 +99,7 @@ just added.
 ## A shell on the host
 
 Some tasks need the real system instead of the developer shell. Hold **Shift**
-and right click Leafs in the dock to open a **Host Shell**, a terminal running
+and right click Leafs, the terminal, in the dock to open a **Host Shell**, a terminal running
 directly on the computer, outside `dsh`.
 
 ## When to use which

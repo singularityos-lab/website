@@ -36,4 +36,4 @@ can also be started from the tile.
 Clock exports its timers on the session bus as `dev.sinty.Clock.Timers` on
 `dev.sinty.clock`, so widgets and other apps can show and control them. The
 interface is described in the
-[singularity-clock repository](https://github.com/singularityos-lab/singularity-clock).
+[Clock repository](https://github.com/singularityos-lab/singularity-clock).

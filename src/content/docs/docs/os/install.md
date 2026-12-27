@@ -5,7 +5,7 @@ description: Putting Sinty OS on a machine.
 
 Sinty OS is installed from a bootable image onto a machine that meets the
 [requirements](/docs/os/requirements/). The installer lays down the full system:
-the signed boot loader, the verified system slots, and an encrypted data area.
+the signed boot loader, room for two copies of the system so an update can be undone, and an encrypted area for your files.
 
 :::danger[The target disk is erased]
 Installing Sinty OS writes a fresh partition layout to the target disk. Everything
@@ -16,7 +16,7 @@ or a virtual machine while Sinty OS is pre-release.
 ## What you need
 
 - A machine that meets the [requirements](/docs/os/requirements/): UEFI with Secure
-  Boot, an x86-64-v2 CPU, and a TPM 2.0.
+  Boot, an x86-64-v2 CPU, and preferably a TPM 2.0, the security chip of most recent PCs.
 - The [installer image](/download), written to a USB stick (or attached to a virtual
   machine). Older images are on the [builds page](/builds).
 

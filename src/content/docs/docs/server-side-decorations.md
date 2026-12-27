@@ -14,7 +14,7 @@ the titlebars instead, the server-side way.
 
 ## What the compositor draws
 
-When server-side decorations are on, labwc draws the titlebar around each window.
+When server-side decorations are on, the compositor of Sinty (a fork of labwc) draws the titlebar around each window.
 The shell themes those titlebars to match the rest of the desktop, tinting them
 lightly with your accent color, so a server-drawn bar still looks like
 Sinty rather than a generic frame.

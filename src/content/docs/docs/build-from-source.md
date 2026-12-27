@@ -24,7 +24,7 @@ sudo make install
 ```
 
 `make` fetches the submodules, prepares a container with the
-[Foundation](https://github.com/mirkobrombin/foundation-lang) compiler and every
+compiler of [Foundation](https://github.com/mirkobrombin/foundation-lang), the language Sinty is written in, and every
 build dependency, and leaves the result in `build/root`. `make install` copies it
 to the system; set `DESTDIR` to copy it elsewhere. Log out and choose Sinty
 in the login screen.

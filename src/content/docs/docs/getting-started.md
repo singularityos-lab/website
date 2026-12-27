@@ -3,8 +3,7 @@ title: Getting Started
 description: The ways to run Sinty, from a whole computer to a single window.
 ---
 
-Sinty is a Wayland desktop with its own shell, compositor and applications,
-written in [Foundation](https://github.com/mirkobrombin/foundation-lang). The
+Sinty is a desktop for Linux: a panel, a dock, settings and its own apps, in place of GNOME or KDE. You can run it on its own computer, next to the desktop you use now, or in a window to have a look. The
 [Get started](/get-started) page shows every way to run it, with the commands
 ready to copy.
 

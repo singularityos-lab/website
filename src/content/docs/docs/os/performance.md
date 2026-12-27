@@ -8,8 +8,7 @@ how long it lasts.
 
 ## Games
 
-- **Game Mode** puts the computer in performance mode and lowers every hidden
-  app while it is on. **Auto Game Mode** turns it on when a full screen game is
+- **Game Mode** puts the computer in performance mode and gives less processor time to every hidden app while it is on. **Auto Game Mode** turns it on when a full screen game is
   detected; **Game Mode Active** turns it on by hand.
 - **Allow Tearing** lowers input lag for full screen games that ask for it.
 - **MangoHud** shows frame rate and load over games; **Auto MangoHud** adds it to
@@ -65,7 +64,7 @@ computer slows down a little instead of freezing.
 ## Sinty Compute
 
 Lets programs reuse results whose memory has not changed instead of computing
-them again. See [Sinty Compute](/docs/os/sinty-compute/).
+them again. This service is called [Sinty Compute](/docs/os/sinty-compute/).
 
 ## Fans
 
