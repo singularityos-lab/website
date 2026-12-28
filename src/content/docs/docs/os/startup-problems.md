@@ -67,6 +67,10 @@ plugged in, and to the boot partition as `EFI/atom/state/SINTYRESCUE.txt`. The
 reason and every automatic repair are also kept in the computer's sealed log,
 which cannot be edited afterwards.
 
+If the computer still does not start, [open an issue](https://github.com/singularityos-lab/os/issues/new/choose),
+choose the installation form and attach that file. Read it first and remove what
+you do not want to publish.
+
 ## Disk health
 
 On NVMe drives the report includes the drive's own health data: critical

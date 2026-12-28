@@ -143,7 +143,15 @@ grep "retrying with software rendering" \
 
 If the line is there, the real problem is recorded just above it.
 
-## Getting help
+## Report a bug
 
-The project talks in the open. The [news](/news/) covers what is landing, and
-the repositories are where to file what you find.
+Bugs and requests are collected on GitHub, in two places:
+
+- [Sinty OS](https://github.com/singularityos-lab/os/issues/new/choose),
+  if you installed the complete system from its own image.
+- [Sinty Desktop](https://github.com/singularityos-lab/singularity-desktop/issues/new/choose),
+  if you added the desktop to another distribution, such as Arch or Ubuntu.
+
+Each page asks for the version, the computer and the steps, because without them
+a bug can rarely be found. For a question, ask on
+[Discord](https://discord.gg/Bj638UXffN).
