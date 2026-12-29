@@ -60,6 +60,11 @@ const changelogs = {
   os: (await folder('sinty-updates', 'changelogs')).sort((a, b) => number(b) - number(a)),
   desktop: (await folder('singularity-desktop', 'releases')).sort((a, b) => number(b) - number(a)),
 };
+const packages = await json('https://api.github.com/repos/singularityos-lab/packaging/releases/tags/deb', { headers });
+const [, packaged] = packages.assets.map((asset) => /^singularity-shell_(.+)_amd64\.deb$/.exec(asset.name)).find(Boolean) ?? [];
+const online = changelogs.desktop.findIndex((release) => release.version === packaged || `${release.version}-1` === packaged);
+if (online < 0) throw new Error(`the packages are at ${packaged}, which has no changelog`);
+changelogs.desktop.splice(0, online);
 for (const release of changelogs.os) {
   for (const version of release.desktop ?? []) {
     if (!changelogs.desktop.some((other) => other.version === version)) throw new Error(`${release.version} names the unknown desktop ${version}`);
