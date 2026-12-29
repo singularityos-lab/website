@@ -1,0 +1,31 @@
+.month { border-bottom: 1px solid var(--border-faint); }
+.month summary, .release summary { cursor: pointer; list-style: none; }
+.month summary::-webkit-details-marker, .release summary::-webkit-details-marker { display: none; }
+.month summary:hover, .release summary:hover .name { color: var(--hi); }
+.month summary:focus-visible, .release summary:focus-visible { outline: 2px solid var(--hi); outline-offset: 4px; }
+.month > summary { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; font-size: 1.2rem; }
+.month .count { color: var(--text-muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.month > .release:last-child { margin-bottom: 18px; }
+
+.release { border-top: 1px solid var(--border-faint); scroll-margin-top: 90px; }
+.release[hidden] { display: none; }
+.release > summary { display: grid; grid-template-columns: 180px 70px 1fr auto 16px; gap: 24px; align-items: baseline; padding: 15px 0; }
+.release > summary::after { content: ''; align-self: center; width: 7px; height: 7px; border-right: 1px solid var(--text-muted); border-bottom: 1px solid var(--text-muted); transform: rotate(45deg); }
+.release[open] > summary::after { transform: rotate(225deg); }
+.release .name, .release time { font-variant-numeric: tabular-nums; }
+.release .facts, .release time { color: var(--text-muted); font-size: 0.88rem; }
+.release .serves { color: var(--text-main); }
+.release .body { padding: 12px 0 34px; }
+.release .part { margin-top: 32px; }
+.release .part h3 { margin: 0 0 16px; font-size: 1.05rem; font-weight: 400; }
+.release .files { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 8px 0; font-size: 0.92rem; }
+.release .files span { width: 156px; color: var(--text-muted); }
+
+@media (max-width: 760px) {
+  .release > summary { grid-template-columns: 1fr auto 16px; gap: 4px 16px; }
+  .release > summary .facts { grid-row: 2; }
+  .release > summary .serves { grid-column: 1; grid-row: 3; }
+  .release > summary .serves:empty { display: none; }
+  .release .files span { width: 100%; }
+  .release .files a { padding: 6px 0; }
+}

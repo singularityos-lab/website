@@ -1,15 +1,85 @@
 {
  "channels": {
   "stable": {
-   "x86_64": "v401",
+   "x86_64": "v408",
    "aarch64": "v377"
   },
   "canary": {
-   "x86_64": "v401",
+   "x86_64": "v408",
    "aarch64": "v378"
   }
  },
  "builds": [
+  {
+   "tag": "v408",
+   "version": "v408",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A240",
+   "date": "2026-12-29",
+   "image": 1532507000,
+   "portable": 1532506072
+  },
+  {
+   "tag": "v407",
+   "version": "v407",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A239",
+   "date": "2026-12-28",
+   "image": 1532401244,
+   "portable": 1532401332
+  },
+  {
+   "tag": "v406",
+   "version": "v406",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A238",
+   "date": "2026-12-28",
+   "image": 1531633364,
+   "portable": 1531634868
+  },
+  {
+   "tag": "v405",
+   "version": "v405",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A237",
+   "date": "2026-12-28",
+   "image": 1532796492,
+   "portable": 1532795796
+  },
+  {
+   "tag": "v404",
+   "version": "v404",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A236",
+   "date": "2026-12-28",
+   "image": 1532654596,
+   "portable": 1532654376
+  },
+  {
+   "tag": "v403",
+   "version": "v403",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A235",
+   "date": "2026-12-27",
+   "image": 1532592428,
+   "portable": 1532590348
+  },
+  {
+   "tag": "v402",
+   "version": "v402",
+   "arch": "x86_64",
+   "product": "27",
+   "build": "27A234",
+   "date": "2026-12-27",
+   "image": 1529768996,
+   "portable": 1529769452
+  },
   {
    "tag": "v401",
    "version": "v401",

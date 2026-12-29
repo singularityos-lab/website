@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import Changelog from '../../components/Changelog.astro';
+import changelogs from '../../data/changelogs.json';
+import '../../styles/releases.css';
+
+const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const MONTH = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const [latest] = changelogs.desktop;
+
+const months = [];
+for (const release of changelogs.desktop) {
+  const name = MONTH.format(new Date(release.date));
+  if (months.at(-1)?.name !== name) months.push({ name, releases: [] });
+  months.at(-1).releases.push(release);
+}
+const systems = (version) => changelogs.os.filter((os) => os.desktop?.includes(version));
+---
+
+<Base title="Releases - Sinty Desktop" description="Every release of Sinty Desktop and its apps, with what changed.">
+  <section class="hero">
+    <h1>What changed in Sinty Desktop.</h1>
+    <p class="lede">Sinty Desktop is a desktop for Linux distributions, with its own apps. The latest release is <strong>{latest.version}</strong>, and it reaches you with the updates of your system. If you do not have it yet, <a href="/get-started#install">install it</a>. The same desktop is part of <a href="/builds">Sinty OS</a>.</p>
+  </section>
+
+  <section class="section" id="releases">
+    <h2 class="section-title">Releases</h2>
+    {months.map((month) => (
+      <details class="month" open>
+        <summary><span>{month.name}</span><span class="count">{month.releases.length}</span></summary>
+        {month.releases.map((release) => (
+          <details class="release" id={release.version} open={release === latest}>
+            <summary>
+              <span class="name">{release.version}</span>
+              <span class="facts"></span>
+              <span class="facts serves">{release === latest && 'Latest'}</span>
+              <time datetime={release.date}>{DAY.format(new Date(release.date))}</time>
+            </summary>
+            <div class="body">
+              <Changelog changes={release.changes} />
+              {systems(release.version).map((os) => (
+                <p class="facts os">Also in Sinty OS <a href={`/builds/#${os.version}`}>{os.build}</a></p>
+              ))}
+            </div>
+          </details>
+        ))}
+      </details>
+    ))}
+    <p class="note">If a release breaks something, <a href="https://github.com/singularityos-lab/singularity-desktop/issues/new/choose">report it</a> with its number.</p>
+  </section>
+
+  <script src="../../scripts/releases.ts"></script>
+</Base>
+
+<style>
+  .lede strong { color: var(--text-main); font-weight: 400; }
+  .lede a, .section a { text-decoration: underline; text-decoration-color: var(--border-color); text-underline-offset: 4px; }
+  .lede a:hover, .section a:hover { color: var(--hi); text-decoration-color: var(--hi); }
+  .os { margin: 28px 0 0; }
+  .note { color: var(--text-muted); font-size: 0.95rem; margin-top: 28px; }
+</style>

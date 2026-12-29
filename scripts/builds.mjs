@@ -1,4 +1,4 @@
-// Writes src/data/builds.json from the releases of the update feed: node scripts/builds.mjs
+// Writes src/data/builds.json and src/data/changelogs.json from the update feed and the desktop: node scripts/builds.mjs
 import { writeFile } from 'node:fs/promises';
 
 const FEED = 'https://api.github.com/repos/singularityos-lab/sinty-updates/releases?per_page=100';
@@ -49,5 +49,23 @@ for (const channel of ['stable', 'canary']) {
   }
 }
 
+async function folder(repo, path) {
+  const files = await json(`https://api.github.com/repos/singularityos-lab/${repo}/contents/${path}`, { headers });
+  const names = files.filter((file) => file.name.endsWith('.json'));
+  return Promise.all(names.map((file) => json(file.download_url)));
+}
+
+const number = (release) => Number(release.version.split(/[v.-]/).at(-1));
+const changelogs = {
+  os: (await folder('sinty-updates', 'changelogs')).sort((a, b) => number(b) - number(a)),
+  desktop: (await folder('singularity-desktop', 'releases')).sort((a, b) => number(b) - number(a)),
+};
+for (const release of changelogs.os) {
+  for (const version of release.desktop ?? []) {
+    if (!changelogs.desktop.some((other) => other.version === version)) throw new Error(`${release.version} names the unknown desktop ${version}`);
+  }
+}
+
+await writeFile(new URL('../src/data/changelogs.json', import.meta.url), `${JSON.stringify(changelogs, null, 1)}\n`);
 await writeFile(new URL('../src/data/builds.json', import.meta.url), `${JSON.stringify({ channels, builds }, null, 1)}\n`);
-console.log(builds.length, 'builds', JSON.stringify(channels));
+console.log(builds.length, 'builds', changelogs.os.length, 'and', changelogs.desktop.length, 'changelogs', JSON.stringify(channels));

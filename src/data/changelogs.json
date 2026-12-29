@@ -1,0 +1,2330 @@
+{
+ "os": [
+  {
+   "version": "v408",
+   "product": "27",
+   "build": "27A240",
+   "date": "2026-12-29",
+   "desktop": [
+    "2026.12.28-49"
+   ],
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Memory",
+     "text": "When memory runs out the largest app is paused, and the desktop, the compositor and the other apps stay responsive. v407 gave the session too much protected memory and stopped it as a whole."
+    },
+    {
+     "kind": "fixed",
+     "area": "Session",
+     "text": "\"Reopen your windows?\" shows the icons of the apps. On slow computers some were still missing."
+    }
+   ]
+  },
+  {
+   "version": "v407",
+   "product": "27",
+   "build": "27A239",
+   "date": "2026-12-28",
+   "desktop": [
+    "2026.12.28-48"
+   ],
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Memory",
+     "text": "The desktop has priority over the apps started from it."
+    },
+    {
+     "kind": "fixed",
+     "area": "Battery",
+     "text": "The power service leaves out remaining times that cannot be true."
+    }
+   ]
+  },
+  {
+   "version": "v406",
+   "product": "27",
+   "build": "27A238",
+   "date": "2026-12-28",
+   "desktop": [
+    "2026.12.28-47"
+   ],
+   "changes": [
+    {
+     "kind": "added",
+     "area": "X11 apps",
+     "text": "Programs that need X11, such as KeePassXC, open on Sinty OS."
+    },
+    {
+     "kind": "added",
+     "area": "Linux shell",
+     "text": "Programs installed in the shell can open X11 windows."
+    }
+   ]
+  },
+  {
+   "version": "v405",
+   "product": "27",
+   "build": "27A237",
+   "date": "2026-12-28",
+   "desktop": [
+    "2026.12.28-46"
+   ],
+   "changes": [
+    {
+     "kind": "added",
+     "area": "AppImage",
+     "text": "Old AppImages that need FUSE 2 run through libfuse2-compat on FUSE 3."
+    },
+    {
+     "kind": "fixed",
+     "area": "Android",
+     "text": "Android starts as a phone, and its home screen no longer keeps crashing."
+    },
+    {
+     "kind": "fixed",
+     "area": "Android",
+     "text": "Apps older than Android 17 no longer crash when they share a picture."
+    }
+   ]
+  },
+  {
+   "version": "v404",
+   "product": "27",
+   "build": "27A236",
+   "date": "2026-12-28",
+   "desktop": [
+    "2026.12.27-45"
+   ],
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Android",
+     "text": "The Android machine has a network card, so its apps reach the Internet."
+    },
+    {
+     "kind": "fixed",
+     "area": "Android",
+     "text": "Android starts without a script and without its own title bars over the windows."
+    },
+    {
+     "kind": "fixed",
+     "area": "Android",
+     "text": "The graphics driver frees the buffers of closed programs, and the virtual machine holds as many as a full Android needs."
+    },
+    {
+     "kind": "fixed",
+     "area": "Android",
+     "text": "A program that closes its graphics connection early no longer stops the virtual machine."
+    },
+    {
+     "kind": "fixed",
+     "area": "Wi-Fi",
+     "text": "Firmware for Intel cards from 2008 to 2012 is included."
+    }
+   ]
+  },
+  {
+   "version": "v403",
+   "product": "27",
+   "build": "27A235",
+   "date": "2026-12-27",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Kernel",
+     "text": "Linux 7.3.11."
+    },
+    {
+     "kind": "added",
+     "area": "Wi-Fi",
+     "text": "Support for MediaTek MT7922 and more wireless drivers."
+    },
+    {
+     "kind": "fixed",
+     "area": "Wi-Fi",
+     "text": "The switch works on radios that appear late, and your choice is restored."
+    }
+   ]
+  },
+  {
+   "version": "v402",
+   "product": "27",
+   "build": "27A234",
+   "date": "2026-12-27",
+   "desktop": [
+    "2026.12.27-43",
+    "2026.12.27-42"
+   ],
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Images",
+     "text": "Every stable release has an installer image."
+    }
+   ]
+  },
+  {
+   "version": "v401",
+   "product": "27",
+   "build": "27A233",
+   "date": "2026-12-27",
+   "desktop": [
+    "2026.12.27-41",
+    "2026.12.27-35",
+    "2026.12.27-34"
+   ],
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Displays",
+     "text": "The compositor applies ICC color profiles, and the colors of a display are forgotten when its session ends."
+    },
+    {
+     "kind": "added",
+     "area": "Virtual machines",
+     "text": "The pointer follows the one of the host, and the clock is taken from the host."
+    },
+    {
+     "kind": "added",
+     "area": "Devices",
+     "text": "First support for Google Pixel 9 and OnePlus Nord N10 5G. Not yet tried on the devices."
+    },
+    {
+     "kind": "fixed",
+     "area": "Trial",
+     "text": "The trial desktop opens again when its session ends."
+    }
+   ]
+  },
+  {
+   "version": "v400",
+   "product": "27",
+   "build": "27A232",
+   "date": "2026-12-26",
+   "desktop": [
+    "2026.12.26-33",
+    "2026.12.26-32",
+    "2026.12.26-31",
+    "2026.12.26-30",
+    "2026.12.26-27",
+    "2026.12.26-26",
+    "2026.12.26-21",
+    "2026.12.26-20",
+    "2026.12.26-18",
+    "2026.12.26-17",
+    "2026.12.26-16",
+    "2026.12.25-13",
+    "2026.12.25-11"
+   ],
+   "changes": [
+    {
+     "kind": "added",
+     "area": "System",
+     "text": "This is Sinty OS 27. Every system component and app is built with Foundation 1.7.1."
+    },
+    {
+     "kind": "added",
+     "area": "Accessibility",
+     "text": "Screen reader, with names for windows and controls. It starts from Settings, Accessibility."
+    },
+    {
+     "kind": "added",
+     "area": "Accessibility",
+     "text": "The login and lock screens have accessibility options and full keyboard control."
+    },
+    {
+     "kind": "added",
+     "area": "Hand control",
+     "text": "The camera can be chosen."
+    },
+    {
+     "kind": "added",
+     "area": "App Installer",
+     "text": "Debian packages and AppImages install from Files."
+    },
+    {
+     "kind": "added",
+     "area": "Online media",
+     "text": "Plugins for Spotify, YouTube and other sources."
+    },
+    {
+     "kind": "added",
+     "area": "Trial",
+     "text": "A desktop to try before installing."
+    },
+    {
+     "kind": "added",
+     "area": "Edit",
+     "text": "It can start the project of an app and package it for the Store."
+    },
+    {
+     "kind": "added",
+     "area": "Keyring",
+     "text": "It opens with the password of the login."
+    },
+    {
+     "kind": "added",
+     "area": "Photos",
+     "text": "Camera link, video cuts and slideshow export."
+    },
+    {
+     "kind": "added",
+     "area": "Compositor",
+     "text": "It is now called sinty-compositor."
+    },
+    {
+     "kind": "added",
+     "area": "Build profiles",
+     "text": "Smaller systems for devices with little storage."
+    },
+    {
+     "kind": "added",
+     "area": "Devices",
+     "text": "First support for Fairphone 5, Fairphone 6 and Surface Pro 12-inch. Not yet tried on the devices."
+    },
+    {
+     "kind": "added",
+     "area": "Machines",
+     "text": "Virtual machines have a network card, with a router inside the monitor."
+    },
+    {
+     "kind": "improved",
+     "area": "Apps",
+     "text": "The larger creative and office apps, such as Montage, Wave, Vector, Draw, Database, Spreadsheet, Notes and Photos, run on the new toolkit."
+    },
+    {
+     "kind": "improved",
+     "area": "Terminal",
+     "text": "The touchpad scrolls as fast as in the other views, with inertia."
+    },
+    {
+     "kind": "improved",
+     "area": "Terminal",
+     "text": "Only recent lines are read for snapshots, less often."
+    },
+    {
+     "kind": "improved",
+     "area": "Edit",
+     "text": "Panes and file trees load when they are needed, and the visible text is highlighted first."
+    },
+    {
+     "kind": "improved",
+     "area": "Screenshots",
+     "text": "The flash is fainter."
+    },
+    {
+     "kind": "fixed",
+     "area": "Keyboard",
+     "text": "Typing no longer stops when an input method lets go of the keyboard."
+    },
+    {
+     "kind": "fixed",
+     "area": "Settings",
+     "text": "Search works before its index is ready and Enter opens the first result."
+    },
+    {
+     "kind": "fixed",
+     "area": "Settings",
+     "text": "The network time switch changes only when you touch it."
+    },
+    {
+     "kind": "fixed",
+     "area": "Store",
+     "text": "Results are ranked by name, and installed apps open from their card."
+    },
+    {
+     "kind": "fixed",
+     "area": "Session",
+     "text": "The apps of a session close when it ends."
+    },
+    {
+     "kind": "fixed",
+     "area": "Picture in picture",
+     "text": "It is offered again on a desktop attached after login."
+    },
+    {
+     "kind": "fixed",
+     "area": "Windows",
+     "text": "A window without a title is named after its app."
+    }
+   ]
+  },
+  {
+   "version": "v399",
+   "product": "26",
+   "build": "26A231",
+   "date": "2026-12-25",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Android",
+     "text": "Android apps open in windows of the desktop, drawn on the graphics card of the computer, at the density of the screen."
+    },
+    {
+     "kind": "added",
+     "area": "Windows",
+     "text": "They move between workspaces from the keyboard and by dragging."
+    },
+    {
+     "kind": "added",
+     "area": "Windows",
+     "text": "Light and shadow that follow the wallpaper, with matching corners."
+    },
+    {
+     "kind": "added",
+     "area": "Widgets",
+     "text": "World clock, weather forecast, system usage and calendar events in the overview."
+    },
+    {
+     "kind": "improved",
+     "area": "Android",
+     "text": "The machine gives memory back while it rests."
+    },
+    {
+     "kind": "improved",
+     "area": "Settings",
+     "text": "Search reads one index, built while the computer is idle."
+    },
+    {
+     "kind": "improved",
+     "area": "Apps",
+     "text": "Backups, Calendar, Characters, Clock, Color Picker, Disks, Edit, Files, Fonts, Help, Logs, Nearby, Printers, QR Codes, Scanner, Store, Tour, Usage and Weather are rewritten in Foundation and share one toolkit."
+    },
+    {
+     "kind": "improved",
+     "area": "Installer",
+     "text": "It uses the same toolkit as the apps."
+    },
+    {
+     "kind": "improved",
+     "area": "Services",
+     "text": "The printer service ends after thirty idle seconds."
+    },
+    {
+     "kind": "fixed",
+     "area": "Files",
+     "text": "Names with spaces, percent signs and links open correctly. The used and free space of a disk are shown."
+    },
+    {
+     "kind": "fixed",
+     "area": "Overview",
+     "text": "It opens with its apps and without a dark cover."
+    },
+    {
+     "kind": "fixed",
+     "area": "Screenshots",
+     "text": "Named with the local time, with their thumbnail."
+    },
+    {
+     "kind": "fixed",
+     "area": "Windows",
+     "text": "Shadows start from the visible card of a dialog, and desktop menus stay above the dock."
+    },
+    {
+     "kind": "fixed",
+     "area": "Keyboard",
+     "text": "Held keys stay pressed when an input method ends."
+    },
+    {
+     "kind": "fixed",
+     "area": "Privacy",
+     "text": "Terminal state, Nearby keys and history, the weather cache and the cloud index are readable only by you."
+    },
+    {
+     "kind": "fixed",
+     "area": "Installer",
+     "text": "The disk page opens when no disk is chosen yet."
+    },
+    {
+     "kind": "fixed",
+     "area": "Linux shell",
+     "text": "The package programs that the image did not ship are back."
+    }
+   ]
+  },
+  {
+   "version": "v398",
+   "product": "26",
+   "build": "26A230",
+   "date": "2026-12-24",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Services",
+     "text": "Idle services wake less often."
+    },
+    {
+     "kind": "fixed",
+     "area": "Permissions",
+     "text": "Each row says how long a permission lasts and when it was used."
+    },
+    {
+     "kind": "fixed",
+     "area": "Settings",
+     "text": "The spacing of the wallpaper, background app and credential groups is restored, and texts use the right plural."
+    },
+    {
+     "kind": "fixed",
+     "area": "Shell",
+     "text": "Widgets and pictures that the panels no longer show are given back."
+    }
+   ]
+  },
+  {
+   "version": "v397",
+   "product": "26",
+   "build": "26A229",
+   "date": "2026-12-24",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Linux shell",
+     "text": "It opens bash, survives a pause, rests while idle, and ends with the status of the command it ran."
+    },
+    {
+     "kind": "fixed",
+     "area": "Linux shell",
+     "text": "Installed packages are configured after the system folders are ready. Remove, inspect and burn work on the right database."
+    },
+    {
+     "kind": "fixed",
+     "area": "Linux shell",
+     "text": "dsh opens when it is started directly."
+    },
+    {
+     "kind": "fixed",
+     "area": "Shell",
+     "text": "The crop watcher of the screen recorder no longer wakes itself."
+    }
+   ]
+  },
+  {
+   "version": "v396",
+   "product": "26",
+   "build": "26A228",
+   "date": "2026-12-23",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Shell",
+     "text": "The whole desktop shell is rewritten in Foundation, with its Settings pages, plugins and phone, tablet, TV, car, watch and smart display forms."
+    },
+    {
+     "kind": "added",
+     "area": "Leafs",
+     "text": "The terminal is rewritten in Foundation. It keeps SSH passwords in the keychain, picks its font from a list and shows the folder and title of the prompt."
+    },
+    {
+     "kind": "added",
+     "area": "Calculator and Contacts",
+     "text": "Rewritten in Foundation."
+    },
+    {
+     "kind": "added",
+     "area": "Portal",
+     "text": "Apps can read the look of the desktop."
+    },
+    {
+     "kind": "fixed",
+     "area": "Portal",
+     "text": "The region of a screenshot is chosen without a shell script."
+    },
+    {
+     "kind": "fixed",
+     "area": "Lock screen",
+     "text": "An app that holds the pointer lets it go when the session locks."
+    },
+    {
+     "kind": "fixed",
+     "area": "Installer",
+     "text": "The progress bar follows the real installation."
+    },
+    {
+     "kind": "fixed",
+     "area": "Setup",
+     "text": "On an installed system the first setup starts instead of the installer."
+    },
+    {
+     "kind": "fixed",
+     "area": "Linux shell",
+     "text": "Its package tools are part of the image, so its first start needs no download."
+    }
+   ]
+  },
+  {
+   "version": "v394",
+   "product": "26",
+   "build": "26A226",
+   "date": "2026-12-10",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Session",
+     "text": "A login reaches the desktop. The session program was missing from v393."
+    },
+    {
+     "kind": "fixed",
+     "area": "Updates",
+     "text": "The health check of a boot fails when the desktop session program is missing."
+    }
+   ]
+  },
+  {
+   "version": "v393",
+   "product": "26",
+   "build": "26A225",
+   "date": "2026-12-10",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Toolkit",
+     "text": "The desktop and its apps move from GTK 4 to SIT, our own toolkit. GTK 4 stays for third-party apps."
+    },
+    {
+     "kind": "added",
+     "area": "Linux shell",
+     "text": "ush is rewritten in Foundation, with a permission broker, a guard on deletions, its own network and environments for Android and iOS development."
+    },
+    {
+     "kind": "added",
+     "area": "System",
+     "text": "No shell scripts are left in the boot, the services and the recovery. The system shell is fnsh."
+    },
+    {
+     "kind": "added",
+     "area": "Browser",
+     "text": "Extensions and developer tools run in its own engine, which also shows mail in Lettere and previews in Edit and Write."
+    },
+    {
+     "kind": "added",
+     "area": "Session",
+     "text": "One program starts every desktop session."
+    },
+    {
+     "kind": "added",
+     "area": "System",
+     "text": "Our own coreutils replace the script based commands."
+    },
+    {
+     "kind": "added",
+     "area": "Shell",
+     "text": "Fold and rotation lock settings. Window previews when the pointer is over the dock are on by default."
+    },
+    {
+     "kind": "improved",
+     "area": "Texts",
+     "text": "The strings of the desktop, the installer and the apps are rewritten."
+    },
+    {
+     "kind": "improved",
+     "area": "Calculator",
+     "text": "Its engine and unit conversion are rewritten in Foundation."
+    },
+    {
+     "kind": "fixed",
+     "area": "Android",
+     "text": "Its tasks start only once Android has finished booting."
+    },
+    {
+     "kind": "removed",
+     "area": "Image",
+     "text": "bash and sinty-sh are removed."
+    }
+   ]
+  },
+  {
+   "version": "v392",
+   "product": "26",
+   "build": "26A224",
+   "date": "2026-12-08",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Updates",
+     "text": "The system returns to the last good release when an update fails its health check."
+    },
+    {
+     "kind": "added",
+     "area": "Updates",
+     "text": "They download without a session open."
+    },
+    {
+     "kind": "added",
+     "area": "Recovery",
+     "text": "It reaches the network by cable."
+    }
+   ]
+  },
+  {
+   "version": "v391",
+   "product": "26",
+   "build": "26A223",
+   "date": "2026-12-08",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Session",
+     "text": "The desktop, the first boot and the installer start from the login service."
+    },
+    {
+     "kind": "added",
+     "area": "Developers",
+     "text": "fnsh and the Foundation SDK on the image are version 1.4.0."
+    },
+    {
+     "kind": "fixed",
+     "area": "Updates",
+     "text": "An update is confirmed only after the login screen has come up, and the checks can take longer than 30 seconds."
+    },
+    {
+     "kind": "fixed",
+     "area": "Login",
+     "text": "Updated installs still sign in when the login command changes."
+    }
+   ]
+  },
+  {
+   "version": "v390",
+   "product": "26",
+   "build": "26A222",
+   "date": "2026-12-08",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Developers",
+     "text": "The Foundation SDK and the fnsh shell are part of the image."
+    },
+    {
+     "kind": "added",
+     "area": "Apps",
+     "text": "Icons, theme, accent and light or dark style reach sandboxed and Flatpak apps while they run."
+    },
+    {
+     "kind": "added",
+     "area": "Appearance",
+     "text": "Translucent windows are blurred, and GTK apps get a translucent theme."
+    },
+    {
+     "kind": "added",
+     "area": "System",
+     "text": "The boot, the compositor, the login screen and the bus services start without shell scripts."
+    },
+    {
+     "kind": "added",
+     "area": "Gestures",
+     "text": "Shapes drawn with Super held reach the shell."
+    },
+    {
+     "kind": "fixed",
+     "area": "Apps",
+     "text": "Custom accent icons are kept."
+    }
+   ]
+  },
+  {
+   "version": "v389",
+   "product": "26",
+   "build": "26A221",
+   "date": "2026-12-07",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Nearby",
+     "text": "Send to and receive from LocalSend and Quick Share devices."
+    },
+    {
+     "kind": "added",
+     "area": "Nearby",
+     "text": "Choose who can see this device, and share an encrypted clipboard between your own devices."
+    },
+    {
+     "kind": "added",
+     "area": "Pulse",
+     "text": "Gestures drawn with Super and the touchpad."
+    },
+    {
+     "kind": "added",
+     "area": "Sound",
+     "text": "A mixer for each app."
+    },
+    {
+     "kind": "added",
+     "area": "Privacy",
+     "text": "An access log, an indicator, and a limit on how long an app may use the camera, the microphone and the location."
+    },
+    {
+     "kind": "added",
+     "area": "Notifications",
+     "text": "Summaries."
+    },
+    {
+     "kind": "added",
+     "area": "TV",
+     "text": "The arrows move by position on the home."
+    },
+    {
+     "kind": "added",
+     "area": "Assistant",
+     "text": "Sinty AI appears as a collaborator in apps and shared sessions."
+    },
+    {
+     "kind": "added",
+     "area": "Appearance",
+     "text": "GTK apps follow the theme and the accent of the system."
+    },
+    {
+     "kind": "added",
+     "area": "Prompts",
+     "text": "Permission, Wi-Fi and sign-in requests share one compact dialog."
+    },
+    {
+     "kind": "added",
+     "area": "Android",
+     "text": "The install window opens at once while Android starts, and shows the version and the permissions of a package."
+    },
+    {
+     "kind": "added",
+     "area": "Store",
+     "text": "It shows the updates that wait for a newer Sinty OS."
+    },
+    {
+     "kind": "added",
+     "area": "cpak",
+     "text": "The network of a container can be limited to chosen domains."
+    },
+    {
+     "kind": "added",
+     "area": "Edit",
+     "text": "Foundation sources are highlighted."
+    },
+    {
+     "kind": "fixed",
+     "area": "Lock screen",
+     "text": "Keys released while the screen is locked no longer stay pressed."
+    },
+    {
+     "kind": "fixed",
+     "area": "Theme",
+     "text": "Entries, menus and default buttons use the text color of the theme, and dropdowns show their arrow."
+    }
+   ]
+  },
+  {
+   "version": "v388",
+   "product": "26",
+   "build": "26A220",
+   "date": "2026-12-07",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Screens",
+     "text": "The desktop can be shown on a TV, a Cast device, a Wi-Fi Display receiver or in a browser on the network."
+    },
+    {
+     "kind": "added",
+     "area": "Collaboration",
+     "text": "Invite people with a link, also over the Internet through a relay."
+    },
+    {
+     "kind": "added",
+     "area": "Collaboration",
+     "text": "Browse pages, read a PDF, plan a trip, write mail, share contacts and folders, and watch videos or listen to music in sync with others."
+    },
+    {
+     "kind": "added",
+     "area": "Nearby",
+     "text": "Apps can be sent to another device from the dock, the overview or a menu."
+    },
+    {
+     "kind": "added",
+     "area": "Nearby",
+     "text": "A glass bubble shows where the pointer leaves toward another device, and the pointer of that device has its own color."
+    },
+    {
+     "kind": "added",
+     "area": "Foldables",
+     "text": "The desktop follows folds, tent and tabletop mode, screen orientation and the hinge angle."
+    },
+    {
+     "kind": "added",
+     "area": "Wi-Fi",
+     "text": "Wi-Fi Direct, and the band, frequency and speed of the connection in its details."
+    },
+    {
+     "kind": "improved",
+     "area": "Screens",
+     "text": "The desktop is encoded on the graphics card."
+    },
+    {
+     "kind": "fixed",
+     "area": "Updates",
+     "text": "An old kernel image is dropped before the next one is prepared."
+    }
+   ]
+  },
+  {
+   "version": "v387",
+   "product": "26",
+   "build": "26A219",
+   "date": "2026-12-05",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Android",
+     "text": "Android is an app of the Store. It starts when an app needs it and turns off after five minutes without one."
+    },
+    {
+     "kind": "added",
+     "area": "Machines",
+     "text": "Guests can shut down from the inside and from the host."
+    },
+    {
+     "kind": "fixed",
+     "area": "cpak",
+     "text": "Downloaded layers are verified before they are kept."
+    },
+    {
+     "kind": "fixed",
+     "area": "cpak",
+     "text": "Flatpak apps can show tray icons, and the working folder is kept."
+    },
+    {
+     "kind": "fixed",
+     "area": "Parental controls",
+     "text": "The service no longer grows in memory."
+    }
+   ]
+  },
+  {
+   "version": "v386",
+   "product": "26",
+   "build": "26A218",
+   "date": "2026-12-05",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Android",
+     "text": "The guest follows the theme of the computer."
+    },
+    {
+     "kind": "added",
+     "area": "Virtual machines",
+     "text": "A guest that shows only app windows has a main screen of the right size."
+    },
+    {
+     "kind": "improved",
+     "area": "Services",
+     "text": "The scheduler and the video helper of screen sharing no longer use C code."
+    },
+    {
+     "kind": "fixed",
+     "area": "Displays",
+     "text": "The D-Ink row has its icon."
+    }
+   ]
+  },
+  {
+   "version": "v385",
+   "product": "26",
+   "build": "26A217",
+   "date": "2026-12-05",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Services",
+     "text": "Login, power and device services read hardware directly in Foundation, without C code."
+    }
+   ]
+  },
+  {
+   "version": "v384",
+   "product": "26",
+   "build": "26A216",
+   "date": "2026-12-05",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "D-Ink",
+     "text": "A mode for paper-like screens, without motion and translucency, in the quick settings and in Displays."
+    },
+    {
+     "kind": "added",
+     "area": "Android",
+     "text": "Android apps can run in windows of the desktop."
+    },
+    {
+     "kind": "added",
+     "area": "Virtual machines",
+     "text": "Our own monitor, with display, sound and input made for app windows."
+    },
+    {
+     "kind": "added",
+     "area": "Touchpad",
+     "text": "It can be ignored while typing or with a mouse connected."
+    },
+    {
+     "kind": "added",
+     "area": "Windows",
+     "text": "They can be moved from any point while a chosen key is held."
+    },
+    {
+     "kind": "added",
+     "area": "Screen keyboard",
+     "text": "A key splits it in two."
+    },
+    {
+     "kind": "added",
+     "area": "Bluetooth",
+     "text": "Devices can be searched in Settings."
+    },
+    {
+     "kind": "added",
+     "area": "Phones",
+     "text": "The computer is announced to phones over Bluetooth, and shares network and disk over USB."
+    },
+    {
+     "kind": "added",
+     "area": "Files",
+     "text": "A warning appears in system folders."
+    },
+    {
+     "kind": "improved",
+     "area": "System",
+     "text": "Init, recovery, login, power, devices, keys, time, language, device name, Sinty Core, the assistant and other services are rewritten in Foundation."
+    },
+    {
+     "kind": "fixed",
+     "area": "Keyboard",
+     "text": "A click while a key is held no longer triggers its shortcut."
+    },
+    {
+     "kind": "fixed",
+     "area": "Shell",
+     "text": "The panel and the dock are freed when they are rebuilt."
+    }
+   ]
+  },
+  {
+   "version": "v383",
+   "product": "26",
+   "build": "26A215",
+   "date": "2026-11-30",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Parental controls",
+     "text": "The service is rewritten in Foundation, the first of the system."
+    }
+   ]
+  },
+  {
+   "version": "v382",
+   "product": "26",
+   "build": "26A214",
+   "date": "2026-11-30",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "SIX",
+     "text": "Preparing a kernel trial waits for the TPM to answer."
+    }
+   ]
+  },
+  {
+   "version": "v381",
+   "product": "26",
+   "build": "26A213",
+   "date": "2026-11-29",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "SIX",
+     "text": "The reason why a kernel trial could not be prepared is kept."
+    }
+   ]
+  },
+  {
+   "version": "v380",
+   "product": "26",
+   "build": "26A212",
+   "date": "2026-11-29",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "SIX",
+     "text": "A signed SIX kernel can be prepared and tried at the next start."
+    },
+    {
+     "kind": "added",
+     "area": "Graphics",
+     "text": "The NVIDIA driver is delivered through updates."
+    },
+    {
+     "kind": "fixed",
+     "area": "Updates",
+     "text": "Downloads survive a change of network."
+    }
+   ]
+  },
+  {
+   "version": "v379",
+   "product": "26",
+   "build": "26A211",
+   "date": "2026-11-29",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Car",
+     "text": "Android Auto over USB and wireless, a car home, Bluetooth audio and hands-free calls."
+    },
+    {
+     "kind": "added",
+     "area": "Smart home",
+     "text": "Bridges, doorbell notifications, unlocking a door and a page in Settings."
+    },
+    {
+     "kind": "added",
+     "area": "Smart display",
+     "text": "A panel for screens in the house."
+    },
+    {
+     "kind": "added",
+     "area": "Displays",
+     "text": "A projected screen has its own touch and keys."
+    },
+    {
+     "kind": "fixed",
+     "area": "Wi-Fi",
+     "text": "A network that has just appeared is searched before giving up."
+    }
+   ]
+  },
+  {
+   "version": "v378",
+   "product": "26",
+   "build": "26A210",
+   "date": "2026-11-28",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Animations",
+     "text": "They keep running on a screen where nothing else moves."
+    }
+   ]
+  },
+  {
+   "version": "v377",
+   "product": "26",
+   "build": "26A209",
+   "date": "2026-11-28",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Performance",
+     "text": "A screen where nothing moves stays idle under a frame rate limit."
+    },
+    {
+     "kind": "fixed",
+     "area": "Logs",
+     "text": "They are written in groups instead of at every line."
+    },
+    {
+     "kind": "fixed",
+     "area": "Compositor",
+     "text": "It stops asking for effect buffers at every frame after a failure."
+    }
+   ]
+  },
+  {
+   "version": "v376",
+   "product": "26",
+   "build": "26A208",
+   "date": "2026-11-28",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Memory",
+     "text": "When memory runs out the session that is using it up is stopped, instead of the whole computer freezing."
+    }
+   ]
+  },
+  {
+   "version": "v375",
+   "product": "26",
+   "build": "26A207",
+   "date": "2026-11-28",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Organizations",
+     "text": "Managed policy, a kiosk mode with one app, a sign-in notice, lock limits, a rule for removable storage, and held updates with a maintenance window."
+    },
+    {
+     "kind": "added",
+     "area": "TV",
+     "text": "Widgets on the home."
+    },
+    {
+     "kind": "improved",
+     "area": "TV",
+     "text": "The cover behind the song that is playing is blurred once instead of at every frame."
+    },
+    {
+     "kind": "improved",
+     "area": "Wi-Fi",
+     "text": "Networks are searched only while someone looks at the list."
+    },
+    {
+     "kind": "fixed",
+     "area": "TV",
+     "text": "Pressing a key no longer redraws the whole home."
+    },
+    {
+     "kind": "fixed",
+     "area": "Services",
+     "text": "A second copy of a service waits for the first one instead of failing."
+    }
+   ]
+  },
+  {
+   "version": "v374",
+   "product": "26",
+   "build": "26A206",
+   "date": "2026-11-27",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "TV",
+     "text": "The home shows what is playing."
+    }
+   ]
+  },
+  {
+   "version": "v373",
+   "product": "26",
+   "build": "26A205",
+   "date": "2026-11-27",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Assistant",
+     "text": "It shows each step while it works."
+    },
+    {
+     "kind": "fixed",
+     "area": "Displays",
+     "text": "A change of screen applies at once, and the last screen is never turned off."
+    },
+    {
+     "kind": "fixed",
+     "area": "Assistant",
+     "text": "The contents of its bar are centered at any scale and font size."
+    },
+    {
+     "kind": "fixed",
+     "area": "Sound",
+     "text": "The audio codec stays awake while speakers are plugged in."
+    }
+   ]
+  },
+  {
+   "version": "v372",
+   "product": "26",
+   "build": "26A204",
+   "date": "2026-11-27",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Assistant",
+     "text": "The contents of its bar are centered at any scale and font size."
+    }
+   ]
+  },
+  {
+   "version": "v371",
+   "product": "26",
+   "build": "26A203",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Assistant",
+     "text": "It can run, browse and restore backups, and place and answer calls."
+    },
+    {
+     "kind": "added",
+     "area": "Assistant",
+     "text": "It presses controls on the screen that offer no click action."
+    },
+    {
+     "kind": "fixed",
+     "area": "Assistant",
+     "text": "Long goals survive restarts and stops."
+    }
+   ]
+  },
+  {
+   "version": "v370",
+   "product": "26",
+   "build": "26A202",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Assistant",
+     "text": "It reaches the web, the clipboard, the devices and the user guide, and follows long goals."
+    }
+   ]
+  },
+  {
+   "version": "v369",
+   "product": "26",
+   "build": "26A201",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Build",
+     "text": "ARM build of v368, with every change since v362."
+    }
+   ]
+  },
+  {
+   "version": "v368",
+   "product": "26",
+   "build": "26A200",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Build",
+     "text": "The desktop data is downloaded again at every build, so an old copy cannot ship."
+    }
+   ]
+  },
+  {
+   "version": "v367",
+   "product": "26",
+   "build": "26A199",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Battery",
+     "text": "Services for power, disks and keys wake up only for real events instead of polling."
+    },
+    {
+     "kind": "fixed",
+     "area": "Settings",
+     "text": "The definitions of the settings come from the installed packages and not from old copies."
+    }
+   ]
+  },
+  {
+   "version": "v366",
+   "product": "26",
+   "build": "26A198",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Sound",
+     "text": "The audio session manager no longer stops at exit."
+    }
+   ]
+  },
+  {
+   "version": "v365",
+   "product": "26",
+   "build": "26A197",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Performance",
+     "text": "Background work gives way to apps when both use the disk."
+    },
+    {
+     "kind": "fixed",
+     "area": "Network",
+     "text": "A cable that is plugged in again gets its address."
+    }
+   ]
+  },
+  {
+   "version": "v364",
+   "product": "26",
+   "build": "26A196",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Apps",
+     "text": "They start by reading the style sheet once."
+    },
+    {
+     "kind": "improved",
+     "area": "Login and lock screens",
+     "text": "They sleep until there is something to do."
+    },
+    {
+     "kind": "improved",
+     "area": "Shell",
+     "text": "The history of notifications and of the clipboard is saved without stalls."
+    },
+    {
+     "kind": "fixed",
+     "area": "Network",
+     "text": "Damaged connection files no longer stop the network service."
+    },
+    {
+     "kind": "fixed",
+     "area": "Compositor",
+     "text": "Margins requested by programs are limited."
+    }
+   ]
+  },
+  {
+   "version": "v363",
+   "product": "26",
+   "build": "26A195",
+   "date": "2026-11-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Performance",
+     "text": "Background services run in their own group with lower priority, and the compositor with a higher one."
+    },
+    {
+     "kind": "added",
+     "area": "Reliability",
+     "text": "A compositor or shell that hangs is restarted. Crash and kernel logs are kept on disk with a size limit."
+    },
+    {
+     "kind": "added",
+     "area": "cpak",
+     "text": "Flatpak remotes, isolated tray icons and shared fonts."
+    },
+    {
+     "kind": "improved",
+     "area": "Battery",
+     "text": "The shell, the camera and the media players react to events instead of polling. Disks and audio save power on mains power too."
+    },
+    {
+     "kind": "fixed",
+     "area": "Security",
+     "text": "Network names and search domains can no longer write into network files, and debugging connections have stricter limits."
+    }
+   ]
+  },
+  {
+   "version": "v362",
+   "product": "26",
+   "build": "26A194",
+   "date": "2026-11-25",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Sign-in",
+     "text": "Sinty sign-ins can be confirmed with a key of this device, kept in the TPM."
+    },
+    {
+     "kind": "added",
+     "area": "Organizations",
+     "text": "A device can be enrolled from Settings, and removed with a signed request."
+    },
+    {
+     "kind": "fixed",
+     "area": "Icons",
+     "text": "The icon theme stays when the desktop settings do not name one."
+    }
+   ]
+  },
+  {
+   "version": "v361",
+   "product": "26",
+   "build": "26A193",
+   "date": "2026-11-25",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Firewall",
+     "text": "Nearby and Sinty Core declare the ports they use."
+    },
+    {
+     "kind": "fixed",
+     "area": "Nearby",
+     "text": "A paired device is followed to its new address, and dead links end within a minute."
+    }
+   ]
+  },
+  {
+   "version": "v360",
+   "product": "26",
+   "build": "26A192",
+   "date": "2026-11-25",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Updates",
+     "text": "The free space is checked before downloading."
+    },
+    {
+     "kind": "fixed",
+     "area": "Fonts",
+     "text": "Inter is preferred for sans-serif text."
+    }
+   ]
+  },
+  {
+   "version": "v359",
+   "product": "26",
+   "build": "26A191",
+   "date": "2026-11-25",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Authentication",
+     "text": "Password dialogs appear again. The session file did not carry the name of the login session."
+    }
+   ]
+  },
+  {
+   "version": "v358",
+   "product": "26",
+   "build": "26A190",
+   "date": "2026-11-25",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Nearby",
+     "text": "It asks only once for a screen that is already waiting for an answer."
+    },
+    {
+     "kind": "fixed",
+     "area": "Search",
+     "text": "Network Type is found and opens on the current connection."
+    }
+   ]
+  },
+  {
+   "version": "v357",
+   "product": "26",
+   "build": "26A189",
+   "date": "2026-11-25",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Search",
+     "text": "Each result of Settings is listed once."
+    }
+   ]
+  },
+  {
+   "version": "v356",
+   "product": "26",
+   "build": "26A188",
+   "date": "2026-11-24",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Devices",
+     "text": "This build takes the current Sinty Core, the service that connects your devices."
+    }
+   ]
+  }
+ ],
+ "desktop": [
+  {
+   "version": "2026.12.28-49",
+   "date": "2026-12-28",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Appearance",
+     "text": "Changing transparency, tint or theme costs between a third and a half less processor time in the shell."
+    },
+    {
+     "kind": "improved",
+     "area": "Appearance",
+     "text": "Switching between light and dark keeps the loaded icon folders instead of reading them again."
+    },
+    {
+     "kind": "fixed",
+     "area": "Settings",
+     "text": "Opening and closing pages no longer grows the memory of the shell."
+    },
+    {
+     "kind": "fixed",
+     "area": "Machines, Notes, Podcasts, Printers, Usage and Voice",
+     "text": "Lists free their rows when they are rebuilt."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.28-48",
+   "date": "2026-12-28",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Liquid glass",
+     "text": "A wide lens, light on both sides and a blur that follows the size of the surface."
+    },
+    {
+     "kind": "added",
+     "area": "Shell",
+     "text": "A notification says when an app was paused because memory ran out."
+    },
+    {
+     "kind": "improved",
+     "area": "Shell",
+     "text": "Settings are written without waiting for the disk, and the list of apps is kept instead of being read again."
+    },
+    {
+     "kind": "improved",
+     "area": "Files",
+     "text": "A folder is listed in one go. The last folder is saved a moment later instead of at every click."
+    },
+    {
+     "kind": "improved",
+     "area": "Search",
+     "text": "Results arrive in stages, so typing stays responsive."
+    },
+    {
+     "kind": "improved",
+     "area": "Assistant",
+     "text": "The orb rests when nothing is happening instead of drawing every frame."
+    },
+    {
+     "kind": "improved",
+     "area": "Draw, Publish and Slides",
+     "text": "The window opens first and the template previews are drawn after it."
+    },
+    {
+     "kind": "fixed",
+     "area": "Shell",
+     "text": "Moving the pointer over the maximize button while its panel closes no longer crashes the desktop."
+    },
+    {
+     "kind": "fixed",
+     "area": "Battery",
+     "text": "Remaining times that cannot be true, such as 188 hours, are not shown."
+    },
+    {
+     "kind": "fixed",
+     "area": "Session",
+     "text": "On a busy computer the shell gets more time to answer before it is restarted."
+    },
+    {
+     "kind": "fixed",
+     "area": "Sharing",
+     "text": "Shared folders carry the name Sinty."
+    },
+    {
+     "kind": "fixed",
+     "area": "Store",
+     "text": "The official apps name Sinty as their developer."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.28-47",
+   "date": "2026-12-28",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "App Installer",
+     "text": "AppImages started by a script run in the Linux shell of Sinty OS."
+    },
+    {
+     "kind": "improved",
+     "area": "Shell",
+     "text": "Opening twenty notifications takes 10 MB of memory instead of 500, and the notifications of a stack are built when it opens."
+    },
+    {
+     "kind": "improved",
+     "area": "Photos",
+     "text": "Pictures are decoded in turns, and the ones scrolled past are dropped."
+    },
+    {
+     "kind": "improved",
+     "area": "Shell",
+     "text": "XWayland and its settings start only with the first X11 app."
+    },
+    {
+     "kind": "improved",
+     "area": "Animations",
+     "text": "Panels stop drawing as soon as their movement can no longer be seen."
+    },
+    {
+     "kind": "improved",
+     "area": "Emoji",
+     "text": "The emoji chooser is filled when it is first opened."
+    },
+    {
+     "kind": "fixed",
+     "area": "Shell",
+     "text": "Menus, lists and widgets are given back when they are replaced. The shell could grow past 1 GB in a day."
+    },
+    {
+     "kind": "fixed",
+     "area": "Text and icons",
+     "text": "Sharp at fractional scales and on high density screens."
+    },
+    {
+     "kind": "fixed",
+     "area": "Menus",
+     "text": "Context menus open beside the pointer instead of under it, and icons are visible in light menus."
+    },
+    {
+     "kind": "fixed",
+     "area": "Settings",
+     "text": "The close button of the Settings window works."
+    },
+    {
+     "kind": "fixed",
+     "area": "App Installer",
+     "text": "When an install is refused it names the missing packages."
+    },
+    {
+     "kind": "fixed",
+     "area": "Notifications",
+     "text": "A three digit count fits in its stack."
+    },
+    {
+     "kind": "fixed",
+     "area": "Apps",
+     "text": "Sixteen apps give back the widgets that a refreshed list replaces."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.28-46",
+   "date": "2026-12-28",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Files",
+     "text": "File choosers show only the kinds of file an app asks for."
+    },
+    {
+     "kind": "improved",
+     "area": "Files",
+     "text": "Only the rows of the view on screen are built, and thumbnails are made a few at a time."
+    },
+    {
+     "kind": "fixed",
+     "area": "Files",
+     "text": "Files open again with a double click."
+    },
+    {
+     "kind": "fixed",
+     "area": "App Installer",
+     "text": "It opens the file you pick and has its window buttons."
+    },
+    {
+     "kind": "fixed",
+     "area": "Music",
+     "text": "The music folder you choose is used."
+    },
+    {
+     "kind": "fixed",
+     "area": "Search",
+     "text": "An app found by its whole name comes before the settings."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.27-45",
+   "date": "2026-12-27",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Machines",
+     "text": "A virtual machine gets a network card when it asks for one."
+    },
+    {
+     "kind": "fixed",
+     "area": "Search",
+     "text": "About and the network pages are found even before Settings has been read."
+    },
+    {
+     "kind": "fixed",
+     "area": "Updates",
+     "text": "The Updates page follows a download that is already running instead of saying that it failed."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.27-44",
+   "date": "2026-12-27",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Shell",
+     "text": "Settings are looked up one at a time in dconf instead of reading the whole database, which caused processor spikes outside Sinty OS."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.27-43",
+   "date": "2026-12-27",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Drawing",
+     "text": "Only the text that changed is drawn again, which lowers the processor time of terminals and of the idle desktop."
+    },
+    {
+     "kind": "improved",
+     "area": "Appearance",
+     "text": "The wallpaper light on windows is off by default."
+    },
+    {
+     "kind": "fixed",
+     "area": "Lists",
+     "text": "The pinned header of a list no longer covers the next one."
+    },
+    {
+     "kind": "fixed",
+     "area": "Database",
+     "text": "The connection closes when a sign-in fails."
+    },
+    {
+     "kind": "fixed",
+     "area": "Shell",
+     "text": "Reports and tools call the desktop Sinty."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.27-42",
+   "date": "2026-12-27",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Graphics",
+     "text": "The desktop draws on graphics cards whose driver stops at Vulkan 1.2, such as older Intel ones. They fell back to the processor."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.27-41",
+   "date": "2026-12-27",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Shell",
+     "text": "A notice says when the graphics card is not drawing the desktop."
+    },
+    {
+     "kind": "improved",
+     "area": "Graphics",
+     "text": "A real graphics card is always chosen before the processor."
+    },
+    {
+     "kind": "improved",
+     "area": "Search",
+     "text": "Typing no longer waits for the Settings pages."
+    },
+    {
+     "kind": "fixed",
+     "area": "Packages",
+     "text": "Arch, Void and openSUSE install the Vulkan drivers of every graphics card."
+    },
+    {
+     "kind": "fixed",
+     "area": "Windows",
+     "text": "The memory of every window preview is freed."
+    },
+    {
+     "kind": "fixed",
+     "area": "Notifications",
+     "text": "The processor warning comes after five full minutes of load, and needless wakeups are gone."
+    },
+    {
+     "kind": "fixed",
+     "area": "Settings",
+     "text": "Opening a row scrolls to what it shows."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.27-35",
+   "date": "2026-12-27",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Files",
+     "text": "An account picture is decoded once for a whole list."
+    },
+    {
+     "kind": "fixed",
+     "area": "Launcher",
+     "text": "App names and the top bar are readable on a light theme."
+    },
+    {
+     "kind": "fixed",
+     "area": "Lettere",
+     "text": "Mail arrives over IMAP and POP3, and closed connections are let go."
+    },
+    {
+     "kind": "fixed",
+     "area": "Displays",
+     "text": "A color profile leaves the screen as soon as it is removed."
+    },
+    {
+     "kind": "fixed",
+     "area": "Spreadsheet",
+     "text": "LET frees its names once it has its value."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.27-34",
+   "date": "2026-12-27",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Displays",
+     "text": "ICC color profiles apply to the whole screen."
+    },
+    {
+     "kind": "added",
+     "area": "Permissions",
+     "text": "The apps that use the camera and the microphone are listed."
+    },
+    {
+     "kind": "added",
+     "area": "Watch",
+     "text": "Watch faces can come from other packages."
+    },
+    {
+     "kind": "improved",
+     "area": "Search",
+     "text": "The Settings index is built in small steps, and apps that are already running answer first."
+    },
+    {
+     "kind": "improved",
+     "area": "Drawing",
+     "text": "Only the part of a window that changed is drawn, and opening a panel leaves the other windows alone."
+    },
+    {
+     "kind": "fixed",
+     "area": "Files",
+     "text": "The file chooser that apps ask for opens and answers."
+    },
+    {
+     "kind": "fixed",
+     "area": "Shell",
+     "text": "The desktop stays responsive while plugins and cameras are read."
+    },
+    {
+     "kind": "fixed",
+     "area": "Displays",
+     "text": "A screen without a gamma table is dimmed instead of freezing."
+    },
+    {
+     "kind": "fixed",
+     "area": "Windows",
+     "text": "Windows opened before a screen was ready are placed correctly."
+    },
+    {
+     "kind": "fixed",
+     "area": "Login",
+     "text": "The reason of a failed sign-in stays on the screen."
+    },
+    {
+     "kind": "fixed",
+     "area": "Session",
+     "text": "On a slow computer the compositor has three minutes to start."
+    },
+    {
+     "kind": "fixed",
+     "area": "Nearby",
+     "text": "A second copy of the service leaves when one already runs."
+    },
+    {
+     "kind": "fixed",
+     "area": "Windows",
+     "text": "The shadow of the snap picker stays inside its window."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-33",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "fixed",
+     "area": "Windows",
+     "text": "Apps no longer close when the pointer reaches the maximize button."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-32",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Packages",
+     "text": "The installer says that the desktop is a release candidate and asks before it goes on."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-31",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Name",
+     "text": "The desktop is called Sinty Desktop."
+    },
+    {
+     "kind": "added",
+     "area": "Plugins",
+     "text": "Apps and packages can add plugins and widgets to the shell. Safe Mode keeps them out."
+    },
+    {
+     "kind": "fixed",
+     "area": "Plugins",
+     "text": "Modules built for another version of the toolkit are refused instead of crashing."
+    },
+    {
+     "kind": "fixed",
+     "area": "cpak",
+     "text": "The session starts with its own bus and portal, with and without systemd."
+    },
+    {
+     "kind": "fixed",
+     "area": "Draw, Publish, Spreadsheet, Database, Keyframe and Montage",
+     "text": "Memory is freed when windows and panels close."
+    },
+    {
+     "kind": "fixed",
+     "area": "Notes",
+     "text": "Notes with empty fields open without a crash."
+    },
+    {
+     "kind": "fixed",
+     "area": "Tour",
+     "text": "The tour names the system it runs on."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-30",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "About",
+     "text": "Inside a cpak it shows the cpak logo and the system of the host."
+    },
+    {
+     "kind": "improved",
+     "area": "Atelier",
+     "text": "Only the parts of the body that are needed are measured."
+    },
+    {
+     "kind": "fixed",
+     "area": "Portal",
+     "text": "The service files start the desktop portal on distributions with systemd."
+    },
+    {
+     "kind": "fixed",
+     "area": "Nearby and Reader",
+     "text": "An empty text and a closed document no longer stop them."
+    },
+    {
+     "kind": "fixed",
+     "area": "Session",
+     "text": "An empty display variable is not taken for a display."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-27",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Void Linux",
+     "text": "The device name, the clock and the language can be set from Settings."
+    },
+    {
+     "kind": "fixed",
+     "area": "Search",
+     "text": "The first result opens only once the Settings entries are ready."
+    },
+    {
+     "kind": "fixed",
+     "area": "Edit",
+     "text": "Closed documents are released."
+    },
+    {
+     "kind": "fixed",
+     "area": "Reader and PDF",
+     "text": "The boxes of form fields and signatures are read correctly."
+    },
+    {
+     "kind": "fixed",
+     "area": "Sharing",
+     "text": "File sharing starts only in a Sinty session."
+    },
+    {
+     "kind": "fixed",
+     "area": "Apps",
+     "text": "Eight apps no longer stop on an empty text."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-26",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Void Linux",
+     "text": "First packages."
+    },
+    {
+     "kind": "fixed",
+     "area": "Vanilla OS",
+     "text": "The first setup runs before the login screen."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-21",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Photos",
+     "text": "Pictures with 16 bits per channel are read and saved without losing any of them."
+    },
+    {
+     "kind": "added",
+     "area": "Icons",
+     "text": "The symbolic icons that came from the theme of the distribution are drawn by us."
+    },
+    {
+     "kind": "fixed",
+     "area": "About",
+     "text": "The logo of the distribution is always installed."
+    },
+    {
+     "kind": "fixed",
+     "area": "Firewall",
+     "text": "Opening its page no longer asks for a password."
+    },
+    {
+     "kind": "fixed",
+     "area": "Search",
+     "text": "The rows of Settings are found right after the first login."
+    },
+    {
+     "kind": "fixed",
+     "area": "PDF",
+     "text": "Forms that contain other forms are drawn."
+    },
+    {
+     "kind": "fixed",
+     "area": "Slides",
+     "text": "Every pixel of an animated GIF is written."
+    },
+    {
+     "kind": "fixed",
+     "area": "Keyframe and Montage",
+     "text": "Projects and export queues are released when they close."
+    },
+    {
+     "kind": "fixed",
+     "area": "Apps",
+     "text": "Sixteen apps and libraries accept a callback that is reached again while it runs."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-20",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Photos",
+     "text": "Two or more people can edit photos together."
+    },
+    {
+     "kind": "added",
+     "area": "Photos",
+     "text": "The effects, fills and mixes of PSD layers are drawn."
+    },
+    {
+     "kind": "fixed",
+     "area": "About",
+     "text": "The logo is found under the names each distribution uses."
+    },
+    {
+     "kind": "fixed",
+     "area": "Notes",
+     "text": "Handwriting is recognised from the drawn ink."
+    },
+    {
+     "kind": "fixed",
+     "area": "Media plugins",
+     "text": "The sound pipe of Spotify is created at the path it is given."
+    },
+    {
+     "kind": "fixed",
+     "area": "Text",
+     "text": "Characters are placed and lines are justified correctly."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-18",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Vector",
+     "text": "PDF and Illustrator files keep their color spaces, functions and hidden layers."
+    },
+    {
+     "kind": "added",
+     "area": "Printing",
+     "text": "A print profile is installed for the apps that work in CMYK."
+    },
+    {
+     "kind": "fixed",
+     "area": "Vector",
+     "text": "Lab colors behind an ICC profile are read."
+    },
+    {
+     "kind": "fixed",
+     "area": "Publish",
+     "text": "A loop that is left before it starts ends correctly."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-17",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Packages",
+     "text": "The shell plugins and the online media libraries have their own packages."
+    },
+    {
+     "kind": "added",
+     "area": "Vector",
+     "text": "SVG view boxes, patterns, symbols, masks and clips are read."
+    },
+    {
+     "kind": "improved",
+     "area": "News, Scanner, Slides, Usage and Wave",
+     "text": "Rows, menus and pictures that are no longer shown are freed."
+    },
+    {
+     "kind": "fixed",
+     "area": "News",
+     "text": "A saved article is undone when one of its pictures cannot be written."
+    },
+    {
+     "kind": "fixed",
+     "area": "Notes",
+     "text": "A file that cannot be read counts as missing in sync, locks and history."
+    },
+    {
+     "kind": "fixed",
+     "area": "Smart home",
+     "text": "A refused change is explained in words."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.26-16",
+   "date": "2026-12-26",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Vanilla OS",
+     "text": "An image with the desktop is published."
+    },
+    {
+     "kind": "added",
+     "area": "Collaboration",
+     "text": "Atelier, Keyframe, Montage, Vector and Wave files can be edited together with other people."
+    },
+    {
+     "kind": "added",
+     "area": "Photos",
+     "text": "More PSD files open, with their adjustments and groups. The curves of a layer match Photoshop."
+    },
+    {
+     "kind": "added",
+     "area": "Keyring",
+     "text": "The keyring service can live beside another one."
+    },
+    {
+     "kind": "improved",
+     "area": "Write, Publish, Formula, Notes, Draw, Database and Keyframe",
+     "text": "Long files and formulas are read without copying them at every step."
+    },
+    {
+     "kind": "fixed",
+     "area": "Wave",
+     "text": "Missing sounds come back, and a project keeps the clips whose sound is missing."
+    },
+    {
+     "kind": "fixed",
+     "area": "Atelier",
+     "text": "Damaged glTF files are refused instead of crashing."
+    },
+    {
+     "kind": "fixed",
+     "area": "Authentication",
+     "text": "Password requests work in every session of a user."
+    },
+    {
+     "kind": "fixed",
+     "area": "Packages",
+     "text": "On Debian our login screen is used. The one of Solus is left alone."
+    },
+    {
+     "kind": "fixed",
+     "area": "openSUSE",
+     "text": "zypper finds the packages."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.25-13",
+   "date": "2026-12-25",
+   "changes": [
+    {
+     "kind": "improved",
+     "area": "Packages",
+     "text": "The libraries that a distribution already has are used instead of carrying copies."
+    }
+   ]
+  },
+  {
+   "version": "2026.12.25-11",
+   "date": "2026-12-25",
+   "changes": [
+    {
+     "kind": "added",
+     "area": "Packages",
+     "text": "First release of Sinty Desktop as packages, for Debian and Ubuntu, Fedora, openSUSE, Arch Linux and Solus. The whole desktop installs with one package, singularity-desktop, and each app has its own."
+    }
+   ]
+  }
+ ]
+}

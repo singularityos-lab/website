@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import Changelog from '../components/Changelog.astro';
 import feed from '../data/builds.json';
+import changelogs from '../data/changelogs.json';
+import '../styles/releases.css';
 
 const FEED = 'https://github.com/singularityos-lab/sinty-updates/releases';
 const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -22,18 +25,34 @@ const current = [
   return { ...entry, build, text: same ? `${entry.text} Today it is the same build as stable.` : entry.text };
 });
 
+const releases = new Map();
+for (const log of changelogs.os) {
+  const desktop = (log.desktop ?? []).map((version) => changelogs.desktop.find((release) => release.version === version));
+  releases.set(log.version, {
+    ...log,
+    desktop: desktop[0]?.version,
+    desktopChanges: desktop.flatMap((release) => release.changes),
+    builds: [],
+  });
+}
+for (const build of feed.builds) {
+  if (!releases.has(build.version)) releases.set(build.version, { ...build, builds: [] });
+  releases.get(build.version).builds.push(build);
+}
+const channelsOf = (version) => current.filter((entry) => entry.build.version === version).map((entry) => entry.title);
+
 const months = [];
-for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))) {
-  const name = MONTH.format(new Date(build.date));
-  if (months.at(-1)?.name !== name) months.push({ name, builds: [] });
-  months.at(-1).builds.push(build);
+for (const release of [...releases.values()].sort((a, b) => Number(b.version.slice(1)) - Number(a.version.slice(1)))) {
+  const name = MONTH.format(new Date(release.date));
+  if (months.at(-1)?.name !== name) months.push({ name, releases: [] });
+  months.at(-1).releases.push(release);
 }
 ---
 
-<Base title="Builds - Sinty OS" description="Every Sinty OS build you can install, with its images and checksums.">
+<Base title="Builds - Sinty OS" description="Every Sinty OS build, with what changed, its images and checksums.">
   <section class="hero">
     <h1>Every build you can install.</h1>
-    <p class="lede"><a href="/os">Sinty OS</a> is a Linux operating system for PCs and ARM computers. If you are installing it for the first time, take the stable build. The older ones are here to go back to when something breaks on your computer.</p>
+    <p class="lede"><a href="/os">Sinty OS</a> is a Linux operating system for PCs and ARM computers. If you are installing it for the first time, take the stable build. Each one says what changed, and the older ones are here to go back to when something breaks on your computer.</p>
   </section>
 
   <section class="section" id="current">
@@ -64,7 +83,7 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
 
   <section class="section" id="archive">
     <div class="archive-head">
-      <h2>Archive</h2>
+      <h2>All builds</h2>
       <div class="filter" role="group" aria-label="Computer">
         <button type="button" data-arch="all" aria-pressed="true">All</button>
         <button type="button" data-arch="x86_64" aria-pressed="false">PC</button>
@@ -73,25 +92,42 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
     </div>
     {months.map((month, index) => (
       <details class="month" open={index === 0}>
-        <summary><span>{month.name}</span><span class="count">{month.builds.length}</span></summary>
-        <ul>
-          {month.builds.map((build) => (
-            <li data-arch={build.arch}>
-              <span class="name">{build.build}</span>
-              <span class="facts">{build.version}, {COMPUTERS[build.arch]}</span>
-              <time datetime={build.date}>{DAY.format(new Date(build.date))}</time>
-              <span class="files">
-                <a href={file(build, 'sinty-os')} aria-label={`Image of ${build.build} for ${COMPUTERS[build.arch]}`}>Image</a>
-                {build.portable > 0 && <a href={file(build, 'sinty-os-portable')} aria-label={`Portable image of ${build.build} for ${COMPUTERS[build.arch]}`}>Portable</a>}
-                <a href={`${file(build, 'sinty-os')}.sha256`} aria-label={`Checksum of ${build.build} for ${COMPUTERS[build.arch]}`}>SHA-256</a>
-                <a href={`${FEED}/tag/${build.tag}`} aria-label={`All files of ${build.build} for ${COMPUTERS[build.arch]}`}>All files</a>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <summary><span>{month.name}</span><span class="count">{month.releases.length}</span></summary>
+        {month.releases.map((release) => (
+          <details class="release" id={release.version} data-arch={release.builds.map((build) => build.arch).join(' ')}>
+            <summary>
+              <span class="name">{release.build}</span>
+              <span class="facts">{release.version}</span>
+              <span class="facts serves">{channelsOf(release.version).join(', ')}</span>
+              <time datetime={release.date}>{DAY.format(new Date(release.date))}</time>
+            </summary>
+            <div class="body">
+              {release.changes ? <Changelog changes={release.changes} /> : <p class="facts">The changelog of this build is not written yet.</p>}
+              {release.desktopChanges?.length > 0 && (
+                <div class="part">
+                  <h3>In <a href={`/desktop/releases/#${release.desktop}`}>Sinty Desktop {release.desktop}</a></h3>
+                  <Changelog changes={release.desktopChanges} />
+                </div>
+              )}
+              <div class="part">
+                <h3>Files</h3>
+                {release.builds.length === 0 && <p class="facts">This build went out only as an update. <a href={`${FEED}/tag/${release.version}`}>Update files</a></p>}
+                {release.builds.map((build) => (
+                  <p class="files" data-arch={build.arch}>
+                    <span>{COMPUTERS[build.arch]}</span>
+                    <a href={file(build, 'sinty-os')} aria-label={`Image of ${build.build} for ${COMPUTERS[build.arch]}`}>Image, {size(build.image)}</a>
+                    {build.portable > 0 && <a href={file(build, 'sinty-os-portable')} aria-label={`Portable image of ${build.build} for ${COMPUTERS[build.arch]}`}>Portable</a>}
+                    <a href={`${file(build, 'sinty-os')}.sha256`} aria-label={`Checksum of ${build.build} for ${COMPUTERS[build.arch]}`}>SHA-256</a>
+                    <a href={`${FEED}/tag/${build.tag}`} aria-label={`All files of ${build.build} for ${COMPUTERS[build.arch]}`}>All files</a>
+                  </p>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))}
       </details>
     ))}
-    <p class="note">Builds that went out only as updates have no image. They are on <a href={FEED}>GitHub</a> with the rest. If a build breaks something, <a href="https://github.com/singularityos-lab/os/issues/new/choose">report it</a> with its number.</p>
+    <p class="note">Open a build to read what changed and to download it. Older builds and their files are on <a href={FEED}>GitHub</a>. If a build breaks something, <a href="https://github.com/singularityos-lab/os/issues/new/choose">report it</a> with its number.</p>
   </section>
 
   <script>
@@ -102,8 +138,8 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
       buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
       months.forEach((month) => {
         let shown = 0;
-        month.querySelectorAll<HTMLElement>('li').forEach((row) => {
-          row.hidden = arch !== 'all' && row.dataset.arch !== arch;
+        month.querySelectorAll<HTMLElement>('.release').forEach((row) => {
+          row.hidden = arch !== 'all' && !row.dataset.arch!.split(' ').includes(arch!);
           if (!row.hidden) shown += 1;
         });
         month.hidden = shown === 0;
@@ -111,6 +147,7 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
       });
     }));
   </script>
+  <script src="../scripts/releases.ts"></script>
 </Base>
 
 <style>
@@ -126,26 +163,12 @@ for (const build of feed.builds.toSorted((a, b) => b.date.localeCompare(a.date))
   .filter button { background: none; border: 0; padding: 6px 0; cursor: pointer; font: inherit; font-size: 0.78rem; text-transform: uppercase; letter-spacing: var(--track-tight); color: var(--text-muted); border-bottom: 1px solid transparent; }
   .filter button:hover { color: var(--hi); }
   .filter button[aria-pressed="true"] { color: var(--hi); border-bottom-color: var(--hi); }
-  .filter button:focus-visible, summary:focus-visible { outline: 2px solid var(--hi); outline-offset: 4px; }
+  .filter button:focus-visible { outline: 2px solid var(--hi); outline-offset: 4px; }
 
-  .month { border-bottom: 1px solid var(--border-faint); }
-  .month summary { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; cursor: pointer; font-size: 1.2rem; list-style: none; }
-  .month summary::-webkit-details-marker { display: none; }
-  .month summary:hover { color: var(--hi); }
-  .month .count { color: var(--text-muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-  .month ul { list-style: none; margin: 0; padding: 0 0 18px; }
-  .month li { display: grid; grid-template-columns: 100px 120px 80px 1fr; gap: 20px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--border-faint); }
-  .month li[hidden] { display: none; }
-  .month .name, .month time { font-variant-numeric: tabular-nums; }
-  .month time { color: var(--text-muted); font-size: 0.88rem; }
-  .files { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 22px; font-size: 0.88rem; }
   .note { color: var(--text-muted); font-size: 0.95rem; margin-top: 28px; }
 
   @media (max-width: 760px) {
     .grid { grid-template-columns: 1fr; }
     .row { grid-template-columns: 1fr; gap: 8px; }
-    .month li { grid-template-columns: 1fr auto auto; gap: 8px 16px; }
-    .files { grid-column: 1 / -1; justify-content: flex-start; }
-    .files a { padding: 6px 0; }
   }
 </style>

@@ -1,0 +1,32 @@
+---
+const KINDS = { added: 'New', improved: 'Improved', fixed: 'Fixed', removed: 'Removed' };
+const { changes } = Astro.props;
+const groups = Object.entries(KINDS)
+  .map(([kind, title]) => ({ title, changes: changes.filter((change) => change.kind === kind) }))
+  .filter((group) => group.changes.length > 0);
+---
+
+<div class="changelog">
+  {groups.map((group) => (
+    <div class="group">
+      <h4>{group.title}</h4>
+      <dl>
+        {group.changes.map((change) => (
+          <div><dt>{change.area}</dt><dd>{change.text}</dd></div>
+        ))}
+      </dl>
+    </div>
+  ))}
+</div>
+
+<style>
+  .group + .group { margin-top: 26px; }
+  h4 { margin: 0 0 6px; font-size: 0.78rem; font-weight: 400; text-transform: uppercase; letter-spacing: var(--track-tight); color: var(--text-muted); }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 10px 0; }
+  dt { color: var(--text-main); }
+  dd { margin: 0; max-width: 68ch; color: var(--text-muted); line-height: 1.55; }
+  @media (max-width: 760px) {
+    dl > div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
