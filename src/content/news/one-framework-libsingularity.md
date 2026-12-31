@@ -2,6 +2,7 @@
 title: One framework, many apps
 date: 2026-06-03
 description: libsingularity is the shared foundation under the shell and every first-party app.
+tags: [developer]
 ---
 
 Singularity apps look related because they are. The shell and all our apps are built on the same library, [libsingularity](/docs/libsingularity/). It sits on top of GTK4, the toolkit many Linux apps use, and holds the pieces of interface we share, the style that follows your accent colour, and the interfaces other programs can rely on.

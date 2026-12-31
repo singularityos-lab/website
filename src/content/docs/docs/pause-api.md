@@ -53,17 +53,14 @@ yours and `paused` is `false`. You will not see the `paused = true` signal for
 yourself, because by then your process is frozen. It stays queued and arrives
 together with the resume.
 
-```vala
-var bus = Bus.get_sync (BusType.SESSION);
-bus.signal_subscribe ("dev.sinty.desktop", "dev.sinty.Shell.AppPause", "Changed",
-    "/dev/sinty/Shell/AppPause", null, DBusSignalFlags.NONE,
-    (conn, sender, path, iface, name, args) => {
-        string app_id;
-        bool paused;
-        args.get ("(sb)", out app_id, out paused);
-        if (app_id == "dev.sinty.example" && !paused)
-            reconnect ();
-    });
+```foundation
+const bus = sinty.SessionBus() else { return }
+discard bus.Subscribe("dev.sinty.desktop", "dev.sinty.Shell.AppPause", "Changed",
+    "/dev/sinty/Shell/AppPause", "", fn(sender String, values sinty.Variant) void {
+        const app = values.At(0).Text()
+        const paused = values.At(1).Bool()
+        if app == "dev.sinty.example" && !paused { reconnect() }
+    })
 ```
 
 From a shell:

@@ -1,0 +1,72 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Sign-ins" lede="The Sinty accounts that open this developer account, and the codes that get you back in if you lose them all." current="signin">
+</AccountPage>
+
+<script>
+  import { start, api, h, form, field, table, report, when, day, button, organizationForm } from '../../../scripts/account.js';
+
+  const root = document.getElementById('acct-root');
+  start(root, async (content, me) => {
+    const signins = me.signins ?? [];
+    const lasting = signins.filter((s) => !Number(s.ends)).length;
+    const add = h('div', {});
+    content.append(h('section', { class: 'acct-section' },
+      h('h2', {}, 'Accounts that open this one'),
+      table(['Account', 'Added', 'Last used', ''], signins.map((s) => [
+        s.current ? `${s.label} (in use now)` : s.label,
+        when(s.since),
+        when(s.last),
+        Number(s.ends) ? `Ends on ${day(s.ends)}` : lasting > 1 ? button('Remove', async () => {
+          const done = await api('DELETE', `/v1/me/signins/${s.id}`);
+          report(content, done, `${s.label} is being removed.`);
+          if (done.ok) setTimeout(() => location.reload(), 1200);
+        }) : '',
+      ]), 'No sign-ins.'),
+      lasting < 2 ? h('p', { class: 'acct-hint' }, 'Only one account opens this one. If its organization closes or you leave it, you need a recovery code. Add a second account, for example a personal one.') : null,
+      me.enrolled ? add : null));
+    add.append(button('Add another account', async () => {
+      const done = await api('POST', '/v1/me/signins');
+      if (!done.ok) {
+        report(content, done, '');
+        return;
+      }
+      add.replaceChildren(organizationForm('Add another account', 'Sign in with it', { link: done.data.link }));
+      add.querySelector('input')?.focus();
+    }));
+
+    if (me.enrolled) {
+      const left = Number(me.recovery_codes);
+      const codes = h('div', {});
+      content.append(h('section', { class: 'acct-section' },
+        h('h2', {}, 'Recovery codes'),
+        h('p', { class: 'acct-empty' }, left ? `${left} of 8 codes left. Keep them on paper or in a password manager.` : 'You have no recovery codes. Make them now and keep them on paper or in a password manager.'),
+        codes));
+      codes.append(button(left ? 'Replace the codes' : 'Make recovery codes', async () => {
+        const done = await api('POST', '/v1/me/recovery-codes');
+        if (!done.ok) {
+          report(content, done, '');
+          return;
+        }
+        const text = done.data.codes.join('\n');
+        codes.replaceChildren(
+          h('p', { class: 'acct-result acct-ok', role: 'status' }, 'Save these codes now. They are not shown again, and each one works once.'),
+          h('pre', { class: 'acct-codes' }, text),
+          h('div', { class: 'acct-actions' }, h('a', { class: 'btn btn-solid', download: 'sinty-developer-recovery-codes.txt', href: URL.createObjectURL(new Blob([`${text}\n`], { type: 'text/plain' })) }, 'Save as a file')));
+      }, !left));
+    } else {
+      content.append(h('section', { class: 'acct-section', id: 'recover' },
+        h('h2', {}, 'Get back into another account'),
+        form('', [field('Recovery code', h('input', { name: 'code', required: true, autocomplete: 'off', spellcheck: 'false' }),
+          'One of the codes you saved from the account you lost. Its owners are told by mail and can refuse, so it opens after a few days.')],
+        'Recover', async (data, node) => {
+          const done = await api('POST', '/v1/me/recover', { code: data.get('code').trim() });
+          report(node, done, 'The code is right.');
+          if (done.ok) location.reload();
+        }),
+        h('p', { class: 'acct-hint' }, 'No codes left? ', h('a', { href: '/developer/support/contact/' }, 'Write to support'), '.')));
+    }
+  });
+</script>

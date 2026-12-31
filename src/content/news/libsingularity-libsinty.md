@@ -2,6 +2,7 @@
 title: "libsingularity, soon libsinty: what's new"
 date: 2026-11-21
 description: "What libsingularity provides today: the application framework, the async layer on top of SIT, the native system core, the integration with Sinty Compute, the contracts with the shell and the system, and the widget set. It will be renamed libsinty."
+tags: [developer]
 ---
 
 libsingularity started as the shared widget library of the Singularity apps. Today it is the platform layer that every first-party application, the shell, Settings and the portals are built on. The name no longer describes it, so in an upcoming release it will be renamed **libsinty**.

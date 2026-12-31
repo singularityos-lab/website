@@ -351,7 +351,11 @@ async function setupNeon() {
   }
 }
 
-setupNeon();
-setupIcons();
-setupLab();
-document.querySelectorAll('[data-cursor]').forEach(setupCursor);
+export { openIcon, paint };
+
+if (document.querySelector('.ir')) {
+  setupNeon();
+  setupIcons();
+  setupLab();
+  document.querySelectorAll('[data-cursor]').forEach(setupCursor);
+}

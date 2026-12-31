@@ -2,6 +2,7 @@
 title: "A boot chain for apps"
 date: 2026-11-26
 description: "Sinty OS knows every step between the power button and the desktop. Apps had one function that did everything. libsingularity now starts every app from a plan, with milestones, a critical path, a memory of past launches and a trace of where the time went."
+tags: [developer]
 ---
 
 Every step between the power button and the desktop of Sinty OS is mine: the loader, the early boot, the init, the loading screen. Each one knows what the previous one did, how long it took and what to do when it fails. When a step is slow I can point at it.

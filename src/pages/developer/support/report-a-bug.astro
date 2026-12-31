@@ -1,0 +1,22 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Report a bug" lede="Use the issue tracker of the project concerned. No feedback form is open on this page." section="support" nav={false}>
+  <div class="acct-notice acct-warn" role="note">
+    <h2>Feedback through this page is not open</h2>
+    <p>The developer service has no feedback endpoint. Use the project tracker for Store bugs and feature requests. No feedback form for this website is open.</p>
+  </div>
+  <section class="acct-section">
+    <h2>Project issue trackers</h2>
+    <div class="rows">
+      <a class="row dev-row" href="https://github.com/singularityos-lab/singularity-desktop/issues"><h3>Sinty Desktop, libsinty and Store</h3><p>The issue tracker named by the libsinty and Store documentation. Sign in to GitHub to open an issue.</p></a>
+      <a class="row dev-row" href="https://github.com/singularityos-lab/sit/issues"><h3>SIT</h3><p>Public bug reports and feature requests for the Sinty Interface Toolkit.</p></a>
+      <a class="row dev-row" href="/developer/support/security/"><h3>Security reports</h3><p>Use a private security channel, never a public issue, for a vulnerability.</p></a>
+    </div>
+  </section>
+  <section class="acct-section">
+    <h2>What to include</h2>
+    <p>Give a specific title, the component and version, what happened, the steps to reproduce it and what you expected. For SIT, a crash report needs a backtrace with debug symbols and a rendering report needs a screenshot.</p>
+  </section>
+</AccountPage>

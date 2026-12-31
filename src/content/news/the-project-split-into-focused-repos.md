@@ -2,6 +2,7 @@
 title: Each component got its repo
 date: 2026-06-01
 description: The shell, session, apps, themes, plugins and widgets now live in their own repositories.
+tags: [developer]
 ---
 
 The shell, the session, the compositor integration, the apps, the themes, the wallpapers, the plugins and the widgets now each live in their own repository, orchestrated by a lean meta repo that wires them together with submodules and a single build. Cleaner to build, easier to contribute to: each piece has its own history, issues and release cadence, so if you only care about theming you clone the themes repo and you are productive in minutes, without pulling the entire desktop.

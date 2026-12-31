@@ -2,6 +2,7 @@
 title: "torchio: printing without CUPS"
 date: 2026-10-26
 description: "Sinty OS now prints through torchio, a small print service that speaks the CUPS protocol to your apps, IPP to your printers, and runs every file conversion in a sandbox."
+tags: [developer]
 ---
 
 Printing on Linux has meant CUPS for twenty years. It works, mostly, but it is a large system daemon running as root, it still carries a filter and driver model built for printers that are long gone, and the conversion programs it runs are some of the most exposed code on a desktop: they parse whatever file you throw at them, with privileges.

@@ -17,7 +17,7 @@ buildable with a single command. See [Build from source](/docs/build-from-source
 
 - **singularity-shell** is the desktop shell: panel, dock, overview, sidebar,
   notifications, lock screen, and the compositor integration.
-- **libsingularity** is the shared application framework: the UI primitives, the
+- **libsinty** is the shared application framework: the UI primitives, the
   style system, and the public [contracts](/docs/contracts/).
 - **singularity-session** holds the session launchers and the `labwc`
   configuration.

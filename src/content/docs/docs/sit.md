@@ -1,120 +1,106 @@
 ---
-title: SIT and Liquid Glass
-description: SIT, the GTK 4 fork Sinty apps run on, what it adds, and how Liquid Glass is drawn.
+title: How sit works
+description: sit, the toolkit under every Sinty app, from the tree of widgets to the pixels on the screen, with live drawings of layout, frames, redrawing and glass.
 ---
 
-Sinty apps run on **SIT**, a fork of GTK 4. It ships as `libgtk-4.so.1`,
-with the same library name and binary interface as GTK, so any GTK 4 app runs on
-it unchanged. A check on every change fails if an exported symbol differs from
-upstream.
+<link rel="stylesheet" href="/news/sinty-os-27/sui/sintyui.css">
+<link rel="stylesheet" href="/developer/demos.css">
+<script src="/developer/demos.js" defer></script>
+<script src="/developer/demos-more.js" defer></script>
 
-![Where SIT sits between apps, the renderer and the compositor](/blog/sit-stack.svg)
+sit is the toolkit of Sinty Desktop, the part every app uses to put something on the screen. It draws the windows and widgets, reads the pointer,
+touch and the keyboard, and talks to the compositor. It started as a fork of
+GTK 4, in C. Since version 1.0 it is written in [Foundation](https://lang.foundation), a compiled programming language, without GObject, and
+draws with Vulkan on Wayland.
 
-## What SIT adds
+Most apps do not call it much: [libsinty](https://github.com/singularityos-lab/libsinty)
+builds the [components](/developer/design/components/) on top of it. Use sit when
+you make a widget of your own.
 
-The additions sit behind their own header and pkg-config name, `sit-1.0`, so an
-app uses them only on purpose:
-
-- **Transform, opacity and clip on any widget**, applied at draw time without
-  touching layout. Slides, scaling on press and fades work the same in every app.
-- **A real window border**, drawn by the toolkit at the right radius and scale.
-- **Frame statistics**: how long each frame took to lay out, render and present.
-- **Background work**: a task engine that runs work off the main thread and
-  hands results back between frames.
-- **Glass**: a widget and a drawing call that refract and blur what is behind
-  them.
-- **The web view**: the widget that shows web pages, drawn by
-  [Fotone](/docs/os/web-engine/).
-
-To use them, link `sit-1.0` next to `gtk4` and include `sit.h`. Where SIT is not
-installed the app does not link, so you always know which toolkit you have.
-
-## Background work
-
-SIT runs slow work on its own worker threads so the window keeps drawing while
-it happens. GTK itself uses them to decode large PNG and JPEG images, load icons
-and themes, sort long lists, list folders, and search folders in the file chooser.
-Apps get the same engine through `sit.h`.
-
-Work is queued by class of service:
-
-| Class | For | Threads |
-|---|---|---|
-| `SIT_QOS_INTERACTIVE` | what the user is waiting for right now | one per core, taken first |
-| `SIT_QOS_USER` | work the user started | the same threads, after interactive work |
-| `SIT_QOS_UTILITY` | long jobs with visible progress | the same threads, at most half of them, after user work |
-| `SIT_QOS_BACKGROUND` | prefetching, indexing, cleanup | its own threads, a quarter of the cores, at idle CPU priority |
-
-Results come back on the main thread after the frame is drawn, in batches,
-interactive results first, at most 2 ms of delivery per main loop iteration. A
-burst of finished work therefore cannot make a frame late.
-
-Every piece of work belongs to a scope. `sit_widget_get_scope()` returns a scope
-that is cancelled when the widget is destroyed, so a result never reaches a
-widget that is gone. Scopes nest: cancelling one cancels the scopes made from it
-with `sit_scope_new()`.
-
-The C interface has three shapes:
-
-- `sit_task_run()`: one piece of work, one result.
-- `SitFuture`: a result you can wait on later, give a timeout, or combine with
-  others through `sit_future_all()`, `sit_future_any()` and `sit_future_race()`.
-- `SitStream`: a producer on a worker thread pushes items, and the main thread
-  reads everything pushed since its last read in one batch.
-
-### From Vala
-
-[libsingularity](/docs/libsingularity/) wraps the engine in `Singularity.Async`.
-Without SIT the same calls run on the GLib thread pool, and
-`Singularity.Async.accelerated()` tells you which one you have.
-
-```vala
-var text = yield Singularity.Async.run<string> ((c) => {
-    uint8[] data;
-    file.load_contents (c, out data, null);
-    return (string) (owned) data;
-}, Singularity.Async.Qos.USER, Singularity.Async.scope_of (this));
-buffer.text = text;
+```text title="foundation.package"
+dependency sit ^1.0.6 registry foundation
 ```
 
-The work function must not touch widgets: it returns data, and the code after
-`yield` applies it. For many results, `Singularity.Async.Feed.spawn()` runs a
-producer and `yield feed.next()` returns each batch, or null once the producer
-has finished.
+Two articles tell its beginnings:
+[Why I forked GTK](/news/why-sit/) and
+[sit, a month later](/news/sit-a-month-later/).
 
-## Liquid Glass
+## A window is a tree
 
-![The dock as liquid glass over the wallpaper](/blog/liquid-glass-dock.png)
+Everything on screen is a widget inside another one. The window holds a box, the
+box holds a label and a button. Point at a name to see its part.
 
-Glass is drawn live, every frame, from what really sits behind it, and it bends
-near the edges like a thick piece of glass. It is drawn in two places.
+<div data-demo="sit-tree"></div>
 
-**In the compositor**, for the dock, the top bar, menus and notifications. These
-surfaces ask for glass through the compositor's blur protocol, with the region
-and corner radius. The compositor reads what is behind, blurs it and lifts the
-saturation, shifts pixels inward near the curved edge, adds a faint tint and a
-highlight on the rim, and then the app draws on top. The bend is zero in the
-middle and grows quickly at the rim, following the real outline of the surface.
+```foundation
+const row = sit.NewBox(.Horizontal, 8)
+row.Append(sit.NewLabel("3 notes"))
+row.Append(add)
+window.SetChild(row)
+```
 
-![The layers of a glass surface](/blog/liquid-glass-layers.svg)
+The tree decides more than the look. Style, visibility and input go through it:
+hide the box and its label and button go too.
+
+## Layout asks, then decides
+
+Each widget says the least it needs and what it would like. Its parent then
+shares out the space there is. Nobody writes coordinates, so the same code fits a
+watch and a television. Move the slider, and turn **Hexpand** on.
+
+<div data-demo="sit-box"></div>
+
+A widget with `SetHexpand(true)` takes the space that is left. `SetHalign` says
+where a widget goes when it gets more than it asked for.
+
+## From a change to the screen
+
+You change a value. sit does the rest, once per frame:
+
+<div data-demo="sit-frame"></div>
+
+- Layout and snapshot run on the UI thread, where your code runs. The snapshot is
+  a list of what to paint, not the pixels.
+- Every window has a render thread of its own. It turns that list into Vulkan
+  commands, so a slow frame in one window does not stop another.
+- All windows of an app share one Vulkan device and its pipelines. A second
+  window opens faster than the first.
+
+Slow work on the UI thread still stops the window. Put it in a Foundation task
+and bring back the result.
+
+## Only what changed
+
+A window where nothing moves draws nothing. That is why an idle app uses no
+processor time.
+
+<div data-demo="sit-dirty"></div>
+
+`QueueDraw()` paints a widget again in the same place. `QueueResize()` says its
+size may have changed, so the widget and what holds it are measured again. The
+widgets of sit call them for you; a widget you draw yourself has to.
+
+## Glass
+
+<div data-demo="material"></div>
+
+Glass is drawn every frame from what is really behind it. For the dock, the top
+bar and menus the compositor does it. For switches and other controls inside a
+window sit does it, while they move; at rest they go back to a solid color.
 
 ![Light passing through a glass pill, and how far each pixel is pulled](/blog/liquid-glass-lens.svg)
 
-**Inside a window**, for switches, segmented controls and selection pills while
-they move. SIT renders what is beneath the widget and draws it back through a
-displacement map that says which way and how far each point bends. At rest the
-controls go back to a solid colour.
+On a machine without a graphics card, glass becomes a translucent fill with the
+same shape, so the layout stays the same. Text, lists and documents always stay
+on solid backgrounds. The whole story is in
+[How Liquid Glass works](/news/how-liquid-glass-works/).
 
-![A switch and a segmented control in motion, from left to right](/blog/liquid-glass-lens-motion.png)
+## The C library
 
-Glass is only for things that float. Text, lists and documents always stay on
-solid backgrounds.
+The earlier toolkit, `libsit-1`, is still in the
+[same repository](https://github.com/singularityos-lab/sit) for apps written in C
+or Vala. New apps use the Foundation packages. To move an app, follow the
+[porting guide](/developer/develop/porting-guide/).
 
-![A sidebar over the desktop, glass on the left and solid on the right](/blog/liquid-glass-window.png)
-
-### Without a GPU
-
-On a machine without hardware acceleration, glass becomes a plain translucent
-fill with the same shape and border. The layout does not change.
-
-![The same controls with GPU glass on the left and the fallback on the right](/blog/liquid-glass-fallback.png)
+The full list of types and functions is in the
+[sit reference](/developer/reference/sit/).

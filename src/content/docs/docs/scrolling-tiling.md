@@ -7,6 +7,9 @@ Scrolling tiling arranges windows in columns that continue past the sides of the
 screen. The focused column stays readable instead of shrinking every window to
 fit the current work area.
 
+How it was built is told in
+[The tiling finally moves with you](/news/the-tiling-finally-moves-with-you/).
+
 ## Turn it on
 
 Open **Settings**, go to **Desktop**, then find **Window Management**. Turn on

@@ -9,35 +9,32 @@ app ends up with a menu even if it was never built for this desktop.
 
 ## The native path
 
-A Sinty app is a GTK4 app, and that is all it needs to be. It builds a
+An app that draws its windows with [sit](/docs/sit/), the toolkit of Sinty Desktop, needs nothing special. It builds a
 `GLib.Menu` as its menubar and registers its actions on the application and the
 window:
 
-```vala
-var menubar = new GLib.Menu ();
-var file = new GLib.Menu ();
-file.append ("New", "app.new");
-file.append ("Open", "app.open");
-menubar.append_submenu ("File", file);
+```foundation
+const file = sit.NewMenu()
+file.Append(.Some("New"), .Some("app.new"))
+file.Append(.Some("Open"), .Some("app.open"))
+const bar = sit.NewMenu()
+bar.AppendSubmenu(.Some("File"), file)
+application.SetMenubar(bar)
 
-var app = (Gtk.Application) GLib.Application.get_default ();
-app.menubar = menubar;
-
-var act = new GLib.SimpleAction ("new", null);
-act.activate.connect (() => { /* ... */ });
-app.add_action (act);
+const create = application.AddAction("new", newDocument())
+application.SetAccels("app.new", ["<Control>n"])
 ```
 
-GTK4 exports the menu over `org.gtk.Menus` and the actions over `org.gtk.Actions`
+sit exports the menu over `org.gtk.Menus` and the actions over `org.gtk.Actions`
 automatically. When the app gains focus, the shell reads its menu model from the
 standard `/menus/menubar` object and binds the `app.` and `win.` action groups, so
 clicking an item runs the action back in the app. The panel's `GlobalMenuBar`
-(from libsingularity) renders the model into buttons and dispatches the actions.
+(from libsinty) renders the model into buttons and dispatches the actions.
 That is the whole of it: provide a menubar and actions, and the menu appears.
 
 ## The fallback chain
 
-When the focused app does not offer a GTK4 menubar, the shell tries other ways, in
+When the focused app does not offer a menubar, the shell tries other ways, in
 order, and uses the first that yields a menu:
 
 1. **GTK menu model** (`org.gtk.Menus`), the native path above.
@@ -64,6 +61,6 @@ their enormous trees would stall the scan.
 Every fallback is a best effort at reconstructing a menu the app never meant to
 share. The native path is the only one where you control exactly what appears and
 how it is grouped, and it is the cheapest for the shell to read. If you are
-building an app for Sinty Desktop, expose a real GTK4 menubar and actions, and let
+building an app for Sinty Desktop, expose a real menubar and actions, and let
 the fallbacks serve everyone else. These interfaces are part of the public
 [contracts](/docs/contracts/).

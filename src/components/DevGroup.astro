@@ -1,0 +1,21 @@
+---
+import { status } from '../data/developer.js';
+
+const { group } = Astro.props;
+---
+
+<section class="section dev-group">
+  <h2 class="section-title">{group.title}</h2>
+  <div class="grid dev-grid">
+    {group.items.map((i) => {
+      const Tag = i.href ? 'a' : 'div';
+      return (
+        <Tag class="cell" href={i.href}>
+          {i.s !== 'live' && <span class={`k dev-s dev-s-${i.s}`}>{status[i.s]}</span>}
+          <h3>{i.t}</h3>
+          <p>{i.d}</p>
+        </Tag>
+      );
+    })}
+  </div>
+</section>

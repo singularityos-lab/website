@@ -33,7 +33,7 @@ running exactly what was signed, and roll back safely when an update goes wrong.
 
 ## What "rooting" means on Sinty OS
 
-Because there is no supported way to simply "become root", rooting means
+Because there is no supported way to "become root", rooting means
 deliberately stepping **outside** the verified system: putting the device into an
 unverified, developer state so you can run a root shell and change things the
 sealed system would otherwise refuse.

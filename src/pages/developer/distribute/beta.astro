@@ -1,0 +1,31 @@
+---
+import Developer from '../../../layouts/Developer.astro';
+---
+
+<Developer title="Beta testing - Sinty OS Developer" current="distribute">
+  <section class="hero">
+    <h1>Beta testing</h1>
+    <p class="lede">Give an uploaded build to invited testers and paired devices before stable review. The developer account is not open.</p>
+  </section>
+  <div class="acct">
+    <div class="acct-notice acct-warn" role="note">
+      <h2>Beta groups are not publicly available yet</h2>
+      <p>The service source implements the flow below, but public enrolment, support and the publication date have not been announced.</p>
+    </div>
+    <section class="acct-section">
+      <h2>How the service implements it</h2>
+      <ol class="acct-steps">
+        <li><div><h3>Create a beta group</h3><p>A team member with develop permission names the group. The service creates a random invitation code and collection token. Each group has its own collection, signed with the Store index key.</p></div></li>
+        <li><div><h3>Give it a build</h3><p>A publisher can assign any build except Rejected or Withdrawn, including Draft. The team release key signed the bundle, and upload verification and packing already happened. Assignment checks the state but does not verify the bundle again.</p></div></li>
+        <li><div><h3>Invite testers</h3><p>A signed-in Sinty account joins with the code and receives the collection address. Add that source on each device. Joining does not install the app automatically.</p></div></li>
+        <li><div><h3>Pair test devices</h3><p>A device signs a five-minute challenge with its SDB Ed25519 identity key. A later request signed with a timestamp within five minutes returns every beta group of the apps belonging to teams paired with that device.</p></div></li>
+      </ol>
+    </section>
+    <section class="acct-section">
+      <h2>Limits of the current flow</h2>
+      <p>Rejecting or withdrawing a build does not refresh an existing beta collection. Assign a replacement build to update a group. Removing a tester or withdrawing a build does not remove copies already downloaded.</p>
+      <p>The assignment route checks publish permission and build state. It does not repeat upload verification or the strong sign-in check used for stable release.</p>
+      <p class="dev-note">Manage groups and devices in <a href="/developer/account/testers/">Testers and devices</a> when access opens. Stable release goes through review: see <a href="/developer/distribute/submit/">Submit an app</a>.</p>
+    </section>
+  </div>
+</Developer>

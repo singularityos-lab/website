@@ -1,0 +1,57 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Crashes and statistics" lede="Crash reports and install counts from people who chose to share them. Reports carry no identifier of the person or the device, only totals are shown, and a group appears only once enough reports share it." current="crashes">
+</AccountPage>
+
+<script>
+  import { start, api, h, table, list, param, teamPicker, notice, field } from '../../../scripts/account.js';
+
+  const day = (n) => new Date(Number(n) * 86400000).toLocaleDateString('en-GB', { dateStyle: 'medium' });
+  const metric = { crashes: 'Crashes', installs: 'Installs', updates: 'Updates', launchs: 'Launches' };
+  const root = document.getElementById('acct-root');
+  start(root, async (content) => {
+    const teams = list((await api('GET', '/v1/teams')).data, 'teams');
+    if (!teams.length) {
+      content.append(h('p', { class: 'acct-empty' }, 'Reports belong to a team. ', h('a', { href: '/developer/account/team/' }, 'Create or join a team'), ' first.'));
+      return;
+    }
+    const chosen = param('team') || teams[0].id;
+    const days = ['7', '30', '90'].includes(param('days')) ? param('days') : '7';
+    const range = h('select', {}, ['7', '30', '90'].map((d) => h('option', { value: d, selected: d === days ? '' : undefined }, `Last ${d} days`)));
+    range.addEventListener('change', () => location.assign(`/developer/account/crashes/?team=${encodeURIComponent(chosen)}&days=${range.value}`));
+    content.append(teamPicker(teams, chosen, (id) => location.assign(`/developer/account/crashes/?team=${encodeURIComponent(id)}&days=${days}`)),
+      field('Period', range));
+    const apps = list((await api('GET', `/v1/teams/${encodeURIComponent(chosen)}/apps`)).data, 'apps');
+    if (!apps.length) {
+      content.append(h('p', { class: 'acct-empty' }, 'No apps yet.'));
+      return;
+    }
+    for (const app of apps) {
+      const result = await api('GET', `/v1/apps/${encodeURIComponent(app.id)}/telemetry?days=${days}`);
+      const section = h('section', { class: 'acct-section' }, h('h2', {}, app.name || app.id));
+      content.append(section);
+      if (result.status === 404) {
+        section.append(notice('info', 'No telemetry record', 'The service has no telemetry record for this app.'));
+        continue;
+      }
+      if (!result.ok) {
+        section.append(notice('error', 'Reports unavailable', `The service answered ${result.status}.`));
+        continue;
+      }
+      const data = result.data;
+      section.append(h('p', { class: 'acct-hint' },
+        `Counts from people who chose to send reports. A group appears once ${data.minimum} reports share it; ${data.hidden} ${data.hidden === 1 ? 'report sits' : 'reports sit'} in smaller groups and ${data.hidden === 1 ? 'is' : 'are'} not shown.`));
+      section.append(h('h3', { class: 'acct-sub' }, 'By day'),
+        table(['Day', 'Measure', 'Count'], list(data, 'totals').slice().sort((a, b) => b.day - a.day || a.metric.localeCompare(b.metric))
+          .map((t) => [day(t.day), metric[t.metric] ?? t.metric, String(t.count)]), 'Nothing reported in this period.'));
+      section.append(h('h3', { class: 'acct-sub' }, 'Crashes'),
+        table(['Signature', 'Version', 'System', 'Processor', 'Reports'], list(data, 'crashes').slice().sort((a, b) => b.count - a.count)
+          .map((c) => [h('code', {}, c.signature), c.version, c.os_build || '', c.arch, String(c.count)]), 'No crash group is large enough to show.'));
+      section.append(h('h3', { class: 'acct-sub' }, 'Installs, updates and launches'),
+        table(['Event', 'Version', 'System', 'Count'], list(data, 'usage').slice().sort((a, b) => b.count - a.count)
+          .map((u) => [u.event, u.version, u.os_build || '', String(u.count)]), 'No usage group is large enough to show.'));
+    }
+  }, { enrolled: true });
+</script>

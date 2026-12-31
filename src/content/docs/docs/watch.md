@@ -22,7 +22,7 @@ face instead of a desktop or a home screen.
 | Pull down from the face | open the quick settings shade |
 | Escape | go back one step, to the face |
 
-Apps open full screen and take the watch layout of libsingularity.
+Apps open full screen and take the watch layout of libsinty, the library they are built with.
 
 ## Watch faces
 
@@ -39,43 +39,39 @@ Your choices are kept in `~/.config/singularity/watch-faces.ini`.
 
 ## Writing a watch face
 
-A watch face is a shared module that returns a `Singularity.WatchFaceProvider`.
-The provider names the face, lists its options, says how often it must be
-redrawn, and draws it with Cairo:
+A watch face is a `WatchFaceProvider`, which names the face and lists its options,
+with two functions: one says how often to draw it, the other draws it on a sit
+`Canvas`.
 
-```vala
-public class OrbitFace : Singularity.WatchFaceProvider {
-    public override string id { get { return "org.example.watch.orbit"; } }
-    public override string name { get { return "Orbit"; } }
-
-    public override Singularity.WatchFaceOption[] get_options () {
-        return {
-            Singularity.WatchFaceOption.colors ("accent", "Accent",
-                { "#ff6a2b", "#4aa3ff" }, { "Orange", "Blue" }, "#ff6a2b"),
-            Singularity.WatchFaceOption.toggle ("seconds", "Seconds", true)
-        };
-    }
-
-    public override Singularity.WatchFaceRefresh get_refresh (Singularity.WatchFaceFrame frame) {
-        return frame.get_flag ("seconds", true) ? Singularity.WatchFaceRefresh.SECOND
-                                                : Singularity.WatchFaceRefresh.MINUTE;
-    }
-
-    public override void draw (Cairo.Context cr, Singularity.WatchFaceFrame frame) {
-        var accent = frame.get_color ("accent", "#ff6a2b");
-    }
+```foundation
+var options = col.NewVec<sinty.WatchFaceOption>()
+options.Push(sinty.WatchFaceOption {
+    Key = "seconds" Label = "Seconds" Kind = "toggle" DefaultValue = "true"
+    Values = texts.NewList() Labels = texts.NewList()
+})
+const face = sinty.WatchFaceProvider {
+    Id = "org.example.watch.orbit" Name = "Orbit" Options = $options External = true
 }
-
-public Object orbit_face_new () {
-    return new OrbitFace ();
-}
+discard sinty.RegisterWatchFace($face, fn(frame sinty.WatchFaceFrame) sinty.WatchFaceRefresh {
+    if frame.Flag("seconds", true) return .Second
+    .Minute
+}, drawOrbit)
 ```
 
 The frame gives the size, the time, the battery level and charging state, the
 number of waiting notifications, the wallpaper, and the values of the options.
 Options are a **choice** among labelled values, a set of **colors**, or a
-**toggle**. Refresh is per **MINUTE**, per **SECOND**, or **CONTINUOUS** for faces
+**toggle**. Refresh is per `Minute`, per `Second`, or `Continuous` for faces
 that animate.
+
+Put that code in a [shared module](/docs/plugins/#build-it), in a function that takes
+and returns nothing:
+
+```foundation
+extern c fn ModuleAbi() u32 as sinty_module_abi { 1 }
+
+extern c fn Register() void as orbit_face_register { registerOrbit() }
+```
 
 Install the module with a `.watchface` manifest in
 `~/.local/share/singularity/watchfaces/` or `/usr/share/singularity/watchfaces/`:
@@ -83,7 +79,7 @@ Install the module with a `.watchface` manifest in
 ```ini
 [Watch Face]
 Module=liborbit-face.so
-ModuleSymbol=orbit_face_new
+ModuleSymbol=orbit_face_register
 ```
 
 `Module` is looked up next to the manifest, then in

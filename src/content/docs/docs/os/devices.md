@@ -89,4 +89,4 @@ says:
 The installer embeds the catalog it was built with. Sinty Flash downloads the
 current catalog when it runs, so a newly merged device works without a new
 version of the tool. To add a device, see
-[Contributing](/docs/contributing/#adding-a-device).
+[the steps in sinty-devices](https://github.com/singularityos-lab/sinty-devices#adding-a-device).

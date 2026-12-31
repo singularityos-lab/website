@@ -1,0 +1,118 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Keys and delegations" lede="Register the release keys that sign your builds. The Store countersigns a delegation for each one; your private key never leaves your computer." current="keys">
+  <section class="acct-section" slot="before">
+    <h2>Before you start</h2>
+    <ol class="acct-steps">
+      <li><div><h3>Make a key on your computer</h3><p>Run <code>sxi keygen -o release</code>. It writes <code>release.key</code>, which stays with you, and <code>release.pub</code>.</p></div></li>
+      <li><div><h3>Prove you hold it</h3><p>The page asks the service for a challenge and signs it in your browser with the key file you pick. The file is read on this page only and is never uploaded.</p></div></li>
+      <li><div><h3>Save the delegation</h3><p>Download <code>release.certs</code> and <code>store-root.pub</code>, and pass them to <code>sxi build</code> as <code>-certs</code> and <code>-root</code>.</p></div></li>
+    </ol>
+  </section>
+</AccountPage>
+
+<script>
+  import { start, api, h, field, form, table, report, list, when, param, teamPicker, button } from '../../../scripts/account.js';
+
+  const root = document.getElementById('acct-root');
+  const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  const unb64 = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  const download = (name, bytes) => {
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
+    return h('a', { class: 'btn', href: url, download: name }, `Download ${name}`);
+  };
+
+  async function signWith(file, message) {
+    const raw = new Uint8Array(await file.arrayBuffer());
+    if (raw.length !== 64 && raw.length !== 32) throw new Error('This is not a key written by sxi keygen: it must be 64 bytes.');
+    const prefix = Uint8Array.from([0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20]);
+    const pkcs8 = new Uint8Array(48);
+    pkcs8.set(prefix);
+    pkcs8.set(raw.slice(0, 32), 16);
+    let key;
+    try {
+      key = await crypto.subtle.importKey('pkcs8', pkcs8, { name: 'Ed25519' }, false, ['sign']);
+    } catch {
+      throw new Error('This browser cannot sign with Ed25519. Use a current Chrome, Firefox or Safari.');
+    }
+    raw.fill(0);
+    pkcs8.fill(0);
+    return b64(await crypto.subtle.sign({ name: 'Ed25519' }, key, new TextEncoder().encode(message)));
+  }
+
+  start(root, async (content, me) => {
+    const teams = list((await api('GET', '/v1/teams')).data, 'teams');
+    if (!teams.length) {
+      content.append(h('p', { class: 'acct-empty' }, 'Keys belong to a team. ', h('a', { href: '/developer/account/team/' }, 'Create or join a team'), ' first.'));
+      return;
+    }
+    const chosen = param('team') || teams[0].id;
+    const path = `/v1/teams/${encodeURIComponent(chosen)}/keys`;
+    content.append(teamPicker(teams, chosen, (id) => location.assign(`/developer/account/keys/?team=${encodeURIComponent(id)}`)));
+    if (!me.strong) {
+      content.append(h('p', { class: 'acct-hint' }, 'Registering and revoking keys needs a sign-in confirmed on a Sinty device. You will be asked when you do it.'));
+    }
+
+    const keysBox = h('div', {});
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Release keys'), keysBox));
+    async function showKeys() {
+      const keys = list((await api('GET', path)).data, 'keys');
+      keysBox.replaceChildren(table(['Name', 'Key ID', 'State', 'Valid until', ''], keys.map((k) => [
+        k.name,
+        h('code', { class: 'acct-id' }, k.id),
+        h('span', { class: `acct-state ${k.state === 'active' ? 'acct-state-ok' : 'acct-state-bad'}` }, k.state),
+        when(k.not_after),
+        k.state === 'active' ? h('span', { class: 'acct-actions' },
+          button('Delegation', async () => {
+            const full = await api('GET', `${path}/${encodeURIComponent(k.id)}`);
+            report(content, full, `Delegation of ${k.name} ready.`);
+            if (full.ok) content.querySelector('.acct-result')?.append(h('span', { class: 'acct-downloads' }, download('release.certs', unb64(full.data.delegation)), download('store-root.pub', unb64(full.data.root_public))));
+          }),
+          button('Revoke', async () => {
+            if (!confirm(`Revoke ${k.name}? New uploads signed with it will be refused. Later review transitions do not all repeat the check.`)) return;
+            const done = await api('POST', `${path}/${encodeURIComponent(k.id)}/revoke`);
+            report(content, done, `${k.name} revoked. New uploads require another key and the new revocation epoch.`);
+            if (done.ok) setTimeout(() => location.reload(), 1500);
+          })) : (k.revoked ? `revoked ${when(k.revoked)}` : ''),
+      ]), 'No keys yet.'));
+    }
+    await showKeys();
+
+    const register = form('Register a release key', [
+      field('Name', h('input', { name: 'name', required: true, placeholder: 'laptop' }), 'For you and your team, such as the computer that holds it.'),
+      field('Public key, release.pub', h('input', { name: 'pub', type: 'file', required: true })),
+      field('Private key, release.key', h('input', { name: 'key', type: 'file', required: true }), 'Read here to sign the challenge, never uploaded.'),
+    ], 'Register', async (data, node) => {
+      const pub = new Uint8Array(await data.get('pub').arrayBuffer());
+      if (pub.length !== 32) throw new Error('release.pub must be 32 bytes, as written by sxi keygen.');
+      const challenge = await api('POST', `${path}/challenge`);
+      if (!challenge.ok) {
+        report(node, challenge, '');
+        return;
+      }
+      const signature = await signWith(data.get('key'), challenge.data.message);
+      const done = await api('POST', path, { name: data.get('name'), public_key: b64(pub), challenge: challenge.data.challenge, signature });
+      report(node, done, `Key registered, ID ${done.data.id ?? ''}. Save its delegation:`);
+      if (done.ok) {
+        node.querySelector('.acct-result')?.append(h('span', { class: 'acct-downloads' }, download('release.certs', unb64(done.data.delegation)), download('store-root.pub', unb64(done.data.root_public))));
+        node.reset();
+        await showKeys();
+      }
+    });
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Add a key'), register));
+
+    const trust = await api('GET', '/v1/trust');
+    if (trust.ok) {
+      const t = trust.data;
+      content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Store trust'),
+        table(['', ''], [
+          ['Revocation epoch', h('span', {}, String(t.revocation_epoch ?? 0), ' ', h('span', { class: 'acct-hint' }, 'declare at least this in your SXI spec as revocation_epoch'))],
+          ['Delegation epoch', String(t.delegation_epoch ?? '')],
+          ['Revoked keys', String(list(t.revoked, 'revoked').length)],
+          ['Revocation list', t.revocations_url ? h('a', { href: t.revocations_url }, t.revocations_url) : ''],
+        ], '')));
+    }
+  }, { enrolled: true });
+</script>

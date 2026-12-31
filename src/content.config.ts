@@ -11,6 +11,7 @@ const news = defineCollection({
     description: z.string(),
     draft: z.boolean().default(false),
     page: z.boolean().default(false),
+    tags: z.array(z.string()).default([]),
   }),
 });
 

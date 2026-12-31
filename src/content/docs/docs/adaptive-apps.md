@@ -1,10 +1,9 @@
 ---
 title: Adaptive apps
-description: Make a libsingularity app work on a desktop, a tablet, a phone and a TV, with one code base and no per-device branches.
+description: Make a libsinty app work on a desktop, a tablet, a phone and a TV, with one code base and no per-device branches.
 ---
 
-An app built with libsingularity, the library Sinty apps are built with, already adapts without extra code. Every
-`Singularity.Widgets.Window` follows the [form factor](/docs/screens/) of the
+An app built with libsinty, the library Sinty apps are built with, already adapts without extra code. The window of libsinty (`Singularity.Widgets.Window` in code) follows the [form factor](/docs/screens/) of the
 screen it is on:
 
 - on a tablet and a phone, menus and rows get larger touch targets and windows
@@ -26,9 +25,13 @@ X-Sinty-FormFactors=desktop;tablet;phone;tv
 
 or in code, which takes precedence:
 
-```vala
-var app = new Singularity.Application ("org.example.App", ApplicationFlags.DEFAULT_FLAGS);
-app.form_factors = { "desktop", "tablet", "phone", "tv" };
+```foundation
+var kinds = texts.NewList()
+kinds.Append("desktop")
+kinds.Append("tablet")
+kinds.Append("phone")
+kinds.Append("tv")
+application.SetFormFactors(kinds)
 ```
 
 An app that declares form factors without `tv` runs on a TV in compatibility
@@ -42,19 +45,16 @@ and mixers are not. Every app is always in **All Apps**.
 
 ## Know the current form factor
 
-```vala
-switch (window.form_factor) {
-    case Singularity.FormFactorKind.TV:
-        break;
-    case Singularity.FormFactorKind.PHONE:
-        break;
-    default:
-        break;
+```foundation
+match window.FormFactor() {
+    Tv: { showShelves() }
+    Phone: { showList() }
+    _: { showGrid() }
 }
 
-window.form_factor_changed.connect ((previous) => {
-    update_layout ();
-});
+window.OnFormFactorChanged(fn(previous sinty.FormFactorKind) void {
+    updateLayout()
+})
 ```
 
 `window.form_factor_compat` is true while the window runs in compatibility mode.
@@ -83,11 +83,11 @@ When one form factor needs a different widget tree, not just different sizes,
 use `AdaptiveBin`. It calls your builder again whenever the form factor of its
 window changes:
 
-```vala
-var body = new Singularity.Widgets.AdaptiveBin ((kind) => {
-    if (kind == Singularity.FormFactorKind.TV) return build_shelves ();
-    return build_grid ();
-});
+```foundation
+const body = sinty.NewAdaptiveBin(fn(kind sinty.FormFactorKind) sit.WidgetRef {
+    if kind == .Tv return buildShelves()
+    buildGrid()
+})
 ```
 
 Keep the state outside the builder, in the model, so a rebuild loses nothing.
@@ -97,20 +97,20 @@ Keep the state outside the builder, in the model, so a rebuild loses nothing.
 `SplitView` shows a list next to its detail on wide windows and one of them at a
 time on narrow ones:
 
-```vala
-var split = new Singularity.Widgets.SplitView (list, detail);
-split.attach_back_bubble (window);
-list_view.activate.connect (() => split.show_detail = true);
+```foundation
+const split = sinty.NewSplitView(list, detail)
+split.AttachBackBubble(window)
+discard open.OnClicked(fn() void capture(split) { split.SetShowDetail(true) })
 ```
 
-`collapsed` says whether only one pane fits. When collapsed, the back bubble and
-the Back key return from the detail to the list and emit `back_requested`.
-`list_width` and `detail_min_width` set where it collapses.
+`Collapsed()` says whether only one pane fits. When collapsed, the back bubble and
+the Back key return from the detail to the list and call the handler set with `OnBackRequested`.
+`SetListWidth` and `SetDetailMinWidth` set where it collapses.
 
 ## On a TV
 
 - Every action must be reachable by focus. Buttons, rows and grid children are
-  reachable; custom drawing areas need `focusable = true` and key handling.
+  reachable; custom drawing areas need `SetCanFocus(true)` and key handling.
 - Hold OK opens the item's `menu.popup` action, the same as a right click, so
   context menus work with a remote.
 - Back follows the back button of the app's toolbar even when the TV header

@@ -1,0 +1,33 @@
+---
+import Developer from '../../../layouts/Developer.astro';
+
+const steps = [
+  { t: 'Join the developer program', d: 'The service checks sign-in, profile details and current agreement acceptance. Legal texts and public enrolment are not published.', href: '/developer/account/membership/', a: 'Membership' },
+  { t: 'Create a team', d: 'Apps, keys and testers belong to a team. Apps are free in the first version, and an optional HTTP or HTTPS donation address can be stored.', href: '/developer/account/team/', a: 'Team' },
+  { t: 'Register a release key', d: 'Make an Ed25519 key with sxi keygen and sign the five-minute challenge. Registration needs a strong sign-in. The Store root returns a release delegation.', href: '/developer/account/keys/', a: 'Keys' },
+  { t: 'Create the app', d: 'Use a lowercase reverse-DNS identifier with at least three segments, equal to the SXI spec id. Fill in the Store details people see.', href: '/developer/account/apps/', a: 'Apps' },
+  { t: 'Build and sign', d: 'Raise sequence above every earlier upload, set revocation_epoch from GET /v1/trust, include a Linux entry for each architecture, then run sxi build and tar the bundle directory.', href: '/developer/distribute/signing/', a: 'Signing' },
+  { t: 'Upload', d: 'Send a 1 byte to 64 MiB tar archive with SHA-256 in parts of at most 524,288 bytes. The service checks paths, files, signatures, team key, sequence and epoch, then packs the image as Draft.', href: '/developer/distribute/review-guidelines/', a: 'Upload checks' },
+  { t: 'Test it', d: 'Give a Draft or another build that is not Rejected or Withdrawn to a beta group or paired test devices. Beta distribution does not require review.', href: '/developer/distribute/beta/', a: 'Beta testing' },
+  { t: 'Submit for review', d: 'Submit a Draft with reviewer notes and an optional minimum system build. A reviewer claims it before approval; rejection stores a reason.', href: '/developer/distribute/review-guidelines/', a: 'Review guidelines' },
+  { t: 'Release', d: 'Release an Approved build to 10 to 100 percent in steps of ten. Change the share or withdraw it. Withdrawal does not uninstall devices.', href: '/developer/distribute/updates-and-versions/', a: 'Updates and versions' },
+];
+---
+
+<Developer title="Submit an app - Sinty OS Developer" current="distribute">
+  <section class="hero">
+    <h1>Submit an app</h1>
+    <p class="lede">The technical flow implemented by the developer service, which is not open for public submission.</p>
+  </section>
+  <div class="acct">
+    <div class="acct-notice acct-warn" role="note">
+      <h2>The developer account and Store submission are not open</h2>
+      <p>The steps below describe the current service implementation, not a public offer or finalized policy. Agreements, brand rules, appeals and the publication date remain undecided. Apps are free in the first version. A team can save an optional donation address, but the Store does not currently publish it. See <a href="/developer/distribute/how-apps-reach-users/">How apps reach users</a> for current publication options.</p>
+    </div>
+    <ol class="acct-steps">
+      {steps.map((s) => (
+        <li><div><h3>{s.t}</h3><p>{s.d} <a href={s.href}>{s.a}</a></p></div></li>
+      ))}
+    </ol>
+  </div>
+</Developer>

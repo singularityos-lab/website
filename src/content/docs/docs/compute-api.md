@@ -19,16 +19,18 @@ input: decoding and scaling images, building thumbnails, highlighting a file,
 parsing a large document, compiling a script. Calls that take microseconds cost
 more in lookups than they save.
 
-## From Vala, with libsingularity
+## From Foundation, with libsinty
 
-`Singularity.Compute` loads the library at run time, so your app has no hard
+`SharedCompute()` loads the library at run time, so your app has no hard
 dependency on it.
 
-```vala
-uint8[] key = Singularity.Compute.key ("thumbnail", "%s\n%lld\n%d".printf (path, mtime, size).data);
-uint8[] png = Singularity.Compute.shared ().call (7, key, () => {
-    return render_thumbnail (path, size);
-});
+```foundation
+const input = path + "\n" + format.I64(changed) + "\n" + format.I32(size)
+const key = sinty.ComputeKey("thumbnail", bytes.FromText(input))
+const source = text.Copy(path)
+const picture = sinty.SharedCompute().Call(7, key, fn() own bytes.Bytes capture($source, size) {
+    renderThumbnail(source, size)
+})
 ```
 
 - The first argument is a **region**, a number you choose for each kind of

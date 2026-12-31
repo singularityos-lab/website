@@ -1,0 +1,38 @@
+---
+import Base from './Base.astro';
+import '../styles/developer.css';
+import '../styles/developer-theme.css';
+import { sections } from '../data/developer.js';
+
+const { title, current = '' } = Astro.props;
+---
+
+<Base title={title}>
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      root.dataset.developerPortal = 'true';
+      let stored = null;
+      try { stored = localStorage.getItem('starlight-theme'); } catch {}
+      const theme = stored === 'light' || stored === 'dark'
+        ? stored
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      root.dataset.theme = theme;
+    })();
+  </script>
+  <nav class="dev-bar">
+    <div class="dev-bar-inner">
+      <a class="dev-home" href="/developer">Developer</a>
+      <div class="dev-links">
+        {sections.map((s) => (
+          <a href={`/developer/${s.id}`} class={current === s.id ? 'on' : ''}>{s.title}</a>
+        ))}
+      </div>
+      <a class="btn dev-account" href="/developer/account">Account</a>
+    </div>
+  </nav>
+  <div class="dev-page" data-pagefind-body="true">
+    {current && <p class="dev-context">Sinty Desktop is a desktop for Linux distributions. Sinty OS is a complete operating system, with Sinty Desktop inside. Here you write, sign and publish apps for both.</p>}
+    <slot />
+  </div>
+</Base>

@@ -1,0 +1,51 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Review" lede="Builds and transfers waiting for review. Builds are ordered by app identifier and build sequence: take one, check it against the review guidelines, then approve or reject it with a reason the developer sees." current="review">
+</AccountPage>
+
+<script>
+  import { start, api, h, table, report, list, when, day, button, notice } from '../../../scripts/account.js';
+
+  const root = document.getElementById('acct-root');
+  start(root, async (content, me) => {
+    if (!me.reviewer) {
+      content.append(notice('info', 'Reviewers only', 'Your account is not a reviewer of the Store.'));
+      return;
+    }
+    const queue = await api('GET', '/v1/review/queue');
+    if (!queue.ok) {
+      report(content, queue, '');
+      return;
+    }
+    const call = (url, body, done) => async () => {
+      const r = await api('POST', url, body);
+      report(content, r, done);
+      if (r.ok) setTimeout(() => location.reload(), 1200);
+    };
+    const builds = list(queue.data, 'builds');
+    content.append(h('p', { class: 'acct-hint' }, 'Read the ', h('a', { href: '/developer/distribute/review-guidelines/' }, 'App Review Guidelines'), ' before deciding.'),
+      h('section', { class: 'acct-section' }, h('h2', {}, 'Queue'),
+        table(['App', 'Build', 'Version', 'State', 'Notes', 'Needs', 'Updated', ''], builds.map((b) => {
+          const base = `/v1/review/${encodeURIComponent(b.app)}/${b.sequence}`;
+          const reason = h('input', { 'aria-label': `Reason for rejecting ${b.app} build ${b.sequence}`, placeholder: 'reason shown to the developer', size: 26 });
+          const actions = b.state === 'Submitted'
+            ? h('div', { class: 'acct-cell-actions' }, button('Take', call(`${base}/claim`, undefined, `You are reviewing ${b.app} build ${b.sequence}.`)),
+               h('span', { class: 'acct-field' }, reason), button('Reject', () => call(`${base}/reject`, { reason: reason.value }, `${b.app} build ${b.sequence} rejected.`)()))
+            : h('div', { class: 'acct-cell-actions' }, button('Approve', call(`${base}/approve`, undefined, `${b.app} build ${b.sequence} approved.`)),
+               h('span', { class: 'acct-field' }, reason), button('Reject', () => call(`${base}/reject`, { reason: reason.value }, `${b.app} build ${b.sequence} rejected.`)()));
+          return [h('code', {}, b.app), String(b.sequence), b.version, b.state === 'InReview' ? `In review${b.reviewer ? `, ${b.reviewer_label || b.reviewer}` : ''}` : b.state, b.notes ?? '', b.min_os ?? '', when(b.updated), h('span', { class: 'acct-actions' }, actions)];
+        }), 'Nothing is waiting for review.')));
+    const moves = list((await api('GET', '/v1/review/transfers')).data, 'transfers');
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Transfers'),
+      h('p', { class: 'acct-hint' }, 'Check that the new publisher name belongs to the organization at that address.'),
+      table(['What', 'From', 'To', 'New name', 'On', ''], moves.map((t) => {
+        const reason = h('input', { 'aria-label': `Reason for refusing the transfer of ${t.app || t.team}`, placeholder: 'reason shown to the receiver', size: 26 });
+        const base = `/v1/review/transfers/${t.code}`;
+        return [h('code', {}, t.app || t.team), t.from, `${t.accepted_label}`, t.name || t.target, day(t.effective), h('div', { class: 'acct-cell-actions' },
+          button('Approve', call(`${base}/approve`, undefined, 'Transfer approved.')),
+          h('span', { class: 'acct-field' }, reason), button('Refuse', () => call(`${base}/reject`, { reason: reason.value }, 'Transfer refused.')()))];
+      }), 'No transfers are waiting.')));
+  });
+</script>

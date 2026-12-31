@@ -1,0 +1,64 @@
+---
+const icons = [['clock', 'Clock'], ['camera-tracciati', 'Camera'], ['calendar', 'Calendar'], ['store', 'Store'], ['music', 'Music'], ['weather', 'Weather']];
+const { sizes } = Astro.props;
+---
+
+{sizes ? (
+  <div class="im im-sizes not-content" data-sizes="calendar">
+    {[16, 24, 32, 48, 64, 96].map((s) => <figure><canvas data-side={s}></canvas><figcaption>{s} px</figcaption></figure>)}
+  </div>
+) : (
+  <div class="im not-content">
+    {icons.map(([id, name]) => <button type="button" data-moving={id}><canvas></canvas><span>{name}</span></button>)}
+  </div>
+)}
+
+<script>
+  import { openIcon, paint } from '../scripts/iride-article.js';
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ratio = Math.max(1, devicePixelRatio || 1);
+  const once = (node, run) => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); run(); } }, { threshold: 0.4 }).observe(node);
+  document.querySelectorAll('[data-moving]').forEach((button, i) => once(button, async () => {
+    const canvas = button.querySelector('canvas');
+    const side = Math.min(256, Math.round(96 * ratio));
+    const file = await openIcon(button.dataset.moving, 'hero');
+    const still = await file.still(side);
+    const motion = file.motion(side);
+    let busy = false;
+    const play = () => {
+      if (busy || calm || !motion) return paint(canvas, still);
+      busy = true;
+      let start;
+      const step = (now) => {
+        start ??= now;
+        const image = motion.frame(now - start);
+        paint(canvas, image ?? still);
+        if (image) requestAnimationFrame(step); else busy = false;
+      };
+      requestAnimationFrame(step);
+    };
+    paint(canvas, still);
+    setTimeout(play, 300 + i * 260);
+    button.addEventListener('click', play);
+    button.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') play(); });
+  }));
+  document.querySelectorAll('[data-sizes]').forEach((row) => once(row, async () => {
+    const file = await openIcon(row.dataset.sizes);
+    for (const canvas of row.querySelectorAll('[data-side]')) {
+      paint(canvas, await file.still(+canvas.dataset.side));
+      canvas.style.width = canvas.style.height = canvas.dataset.side + 'px';
+    }
+  }));
+</script>
+
+<style is:global>
+  .im { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 26px; margin: 24px 0; padding: 26px 16px; border-radius: 18px; background: #101012; color: #f2f2f2; font-size: 0.85rem; }
+  [data-theme='light'] .im { background: #ececef; color: #1d1d1f; }
+  .im button { display: grid; justify-items: center; gap: 8px; border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .im button canvas { width: 96px; height: 96px; }
+  .im:not(.im-sizes) { display: grid; grid-template-columns: repeat(3, max-content); }
+  .im-sizes { align-items: end; }
+  .im-sizes canvas { display: block; flex: none; width: 16px; max-width: none; }
+  .im figure { display: grid; justify-items: center; gap: 8px; margin: 0; }
+</style>

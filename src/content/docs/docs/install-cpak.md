@@ -13,6 +13,9 @@ on a spare machine or virtual machine and keep another working login session
 available.
 :::
 
+The first version of this was presented in
+[Singularity Desktop meets cpak](/news/singularity-desktop-embraces-cpak/).
+
 ## Install cpak
 
 Follow the official [cpak installation guide](https://cpak.it/docs/install),

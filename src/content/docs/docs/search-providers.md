@@ -47,34 +47,32 @@ Keep it quick: it runs on every keystroke.
 
 ## An in-process provider
 
-For results that need live state or richer activation, implement the
-`SearchProvider` interface from libsingularity inside a [plugin](/docs/plugins/)
-and register it. A provider has an `id`, a `name`, and a `search()` that returns
-results:
+For results that need live state or richer activation, make
+a `SearchProvider` of libsinty, the library Sinty apps are built with, inside a [plugin](/docs/plugins/) and register it
+with `context.AddSearchProvider`. A provider has an id, a name and a function that
+receives the query and hands back the results:
 
-```vala
-public class WebSearchProvider : Object, Singularity.SearchProvider {
-    public string id   { get { return "web"; } }
-    public string name { get { return "Web"; } }
-
-    public async List<Singularity.SearchResult> search (string query, Cancellable? cancellable) throws Error {
-        var results = new List<Singularity.SearchResult> ();
-        var r = new Singularity.SearchResult (this, "Search the web for " + query,
-            null, "web-browser-symbolic");
-        r.score = 0.5;
-        r.activated.connect (() => {
-            try { Process.spawn_command_line_async ("xdg-open https://example.com/?q=" + query); }
-            catch (Error e) {}
-        });
-        results.append (r);
-        return results;
-    }
+```foundation
+fn webSearch() sinty.SearchProvider {
+    sinty.NewSearchProvider("web", "Web", .Plugin, fn(
+        query String, $cancelled Option<concurrent.Cancellation>, $answer fn($col.Vec<sinty.SearchResult>) void
+    ) void {
+        discard cancelled
+        const address = "https://example.com/?q=" + query
+        var found = sinty.NewSearchResultFrom("web", "Web", "Search the web for " + query,
+            .None, .Some("web-browser-symbolic"), .None, .None)
+        found.Score = 0.5
+        discard found.OnActivated(fn() void capture($address) { openAddress(address) })
+        var results = col.NewVec<sinty.SearchResult>()
+        results.Push($found)
+        answer($results)
+    })
 }
 ```
 
 Register it from your plugin's `activate()` with `ctx.add_search_provider (...)`.
 A `SearchResult` carries a title, an optional description and icon, a `score`, and
-an `activated` signal you connect to. The emoji search that ships enabled is a
+a handler set with `OnActivated`. The emoji search that ships enabled is a
 provider of exactly this kind.
 
 ## How results are ranked

@@ -40,7 +40,7 @@ Recovery is careful with your data:
 
 - A destructive action (a wipe, or a reinstall that replaces the system) asks you
   to confirm you are the owner, using your [PIN](/docs/os/pin-and-encryption/) or
-  your [recovery code](/docs/os/recovery-code/). A stolen machine cannot simply be
+  your [recovery code](/docs/os/recovery-code/). A stolen machine cannot be
   wiped and reused, and a stray choice cannot erase you.
 - Reinstalling the system does not, by itself, target your encrypted data area. But
   recovery is also where a deliberate wipe lives, so read the confirmation before

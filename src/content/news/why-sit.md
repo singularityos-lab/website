@@ -2,6 +2,7 @@
 title: Why I forked GTK, and why it is called SIT
 date: 2026-10-26
 description: "Singularity apps now run on SIT, our own fork of GTK 4. Same binary interface, so every GTK 4 app keeps working, plus the few things a desktop like ours could not do without."
+tags: [developer]
 ---
 
 For a long time I told myself I would never fork a toolkit. A fork is a promise to keep merging someone else's work forever, and GTK moves fast. Then I spent a year writing the same workaround in five apps, and the promise started to look cheaper than the workarounds.

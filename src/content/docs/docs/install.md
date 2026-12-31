@@ -80,6 +80,9 @@ removal.
 Check the [requirements](/docs/os/requirements/), then follow
 [Install Sinty OS](/docs/os/install/).
 
+[Try Sinty OS](/docs/getting-started/#try-sinty-os) opens the same system in a
+window and erases it when you close it.
+
 ## Build from source
 
 The build runs in a container, so the system needs only Git, Make and either

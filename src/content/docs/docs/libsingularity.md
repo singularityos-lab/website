@@ -3,6 +3,13 @@ title: libsingularity primitives
 description: A reference of the UI building blocks every Sinty app reuses.
 ---
 
+:::caution[Previous path]
+This page is about apps written in Vala with libsingularity. They still run and still
+get fixes. New apps are written in the Foundation language: start from
+[Build an app](/docs/build-an-app/), and see
+[Components](/developer/design/components/) for the widgets.
+:::
+
 libsingularity is the shared GTK4 framework under the shell and every first-party
 app. Build from its primitives and your app inherits the desktop's look, behavior,
 and accent for free; app-specific classes are for the genuinely unique parts only.

@@ -2,6 +2,7 @@
 title: How Liquid Glass works
 date: 2026-10-26
 description: "The dock, menus and notifications in Singularity are made of glass that bends what is behind it. Here is what actually happens, from the compositor down to a single toggle inside a window."
+tags: [developer]
 ---
 
 People ask me whether the glass is a blurred screenshot. It isn't. It is drawn live, every frame, from whatever really sits behind the surface, and it bends near the edges the way a thick piece of glass does. There are two places where this happens, and they work differently.

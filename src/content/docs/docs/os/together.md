@@ -36,7 +36,7 @@ happens when you let go:
   here. It goes on running on the device it came from.
 - **... Cannot Move to ...**: the app cannot continue on another device.
 
-Apps built on libsingularity move with their state. The other device draws the
+The apps of Sinty Desktop, and any app built with its library, libsinty, move with their state. The other device draws the
 moved app and compares its picture with the original, ignoring video and
 animations, to check that it arrived exactly as it was.
 

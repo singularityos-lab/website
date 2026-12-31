@@ -3,6 +3,13 @@ title: vetro
 description: The concise UI language that compiles to GTK at build time.
 ---
 
+:::caution[Previous path]
+This page is about apps written in Vala with vetro. They still run and still
+get fixes. New apps are written in the Foundation language: start from
+[Build an app](/docs/build-an-app/), and see
+[Components](/developer/design/components/) for the widgets.
+:::
+
 Every Sinty app authors its interface in `.vetro` files. vetro is a small,
 declarative language for describing a GTK widget tree, compiled to a standard GTK
 `.ui` file at build time. There is no runtime cost: what ships is plain, fast GTK

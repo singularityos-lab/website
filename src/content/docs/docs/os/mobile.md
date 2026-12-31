@@ -17,7 +17,7 @@ on it today.
 ## Form factor and scale
 
 The form factor (desktop, tablet, phone, TV or watch) is derived from the size
-of the built-in screen. Apps read it through libsingularity and adapt their
+of the built-in screen. Apps read it through libsinty, the library they are built with, and adapt their
 layout: an app with a list and a detail view shows one at a time on a phone, with
 a back button, instead of both side by side.
 

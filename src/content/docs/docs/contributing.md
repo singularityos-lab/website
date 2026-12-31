@@ -14,13 +14,13 @@ taking on the whole desktop at once. Pick the piece you care about.
   [Widgets](/docs/widgets/).
 - **Apps** are the next step. Each app is its own repository, and the demo app
   is there as a template to copy. See [Build an App](/docs/build-an-app/).
-- **The shell, libsingularity, and the compositor integration** are the deeper
+- **The shell, libsinty (the library the apps are built with), and the compositor integration** are the deeper
   end, for shaping how the desktop behaves. See [Under the Hood](/docs/under-the-hood/).
 
 ## Build it first
 
 Get the system building before you change it. The full build is one command from
-the meta repo; a single component builds on its own against `libsingularity`. See
+the meta repo; a single component builds on its own against `libsinty`. See
 [Build from source](/docs/build-from-source/) and
 [Repositories](/docs/repositories/).
 

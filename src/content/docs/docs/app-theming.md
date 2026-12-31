@@ -1,12 +1,15 @@
 ---
 title: Theming third-party apps
-description: How labwc, GTK3, GTK4 and (soon) Qt apps pick up the Sinty Desktop look.
+description: How window title bars, GTK3, GTK4 and (soon) Qt apps pick up the Sinty Desktop look.
 ---
 
-First-party Sinty apps read their style directly from libsingularity, the library Sinty apps are built with, so
+First-party Sinty apps read their style directly from libsinty, the library Sinty apps are built with, so
 they always match the desktop. Third-party apps are themed through a few
 separate channels, one per toolkit, that together make foreign windows look at
 home and follow your accent.
+
+Why this takes so many answers is told in
+[Every app asks differently](/news/every-app-asks-differently/).
 
 ## Window title bars
 
@@ -21,7 +24,7 @@ mode is chosen.
 
 Sinty Desktop ships a complete GTK theme, called `Singularity`, the old name of the desktop, for
 third-party GTK apps. It is built at compile time from the same visual tokens
-libsingularity uses for the shell (accent-tinted window and titlebar surfaces,
+libsinty uses for the shell (accent-tinted window and titlebar surfaces,
 our radii, our selection colors), on top of a widget base, so a foreign GTK app
 ends up resembling a first-party one rather than plain Adwaita.
 
@@ -30,7 +33,7 @@ GTK Apps**. While it is on, the manual GTK theme selectors are locked and the
 desktop keeps the GTK theme and the light or dark preference in sync for you.
 
 First-party apps are unaffected: they pin an empty seam theme and keep reading
-their style from libsingularity, never from this theme.
+their style from libsinty, never from this theme.
 
 The accent reaches GTK apps in two ways:
 

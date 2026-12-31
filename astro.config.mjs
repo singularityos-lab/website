@@ -1,16 +1,25 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import foundationGrammar from './scripts/foundation-grammar.mjs';
+import developerMarkdown from './scripts/developer-markdown.mjs';
 
 export default defineConfig({
   site: 'https://sinty.dev',
+  devToolbar: { enabled: false },
+  markdown: { rehypePlugins: [developerMarkdown] },
   integrations: [
     starlight({
       title: 'Sinty OS',
-      favicon: '/icon.svg',
       description: 'Sinty OS - A new operating system.',
+      favicon: '/icon.svg',
+      components: {
+        Head: './src/components/DeveloperStarlightHead.astro',
+        TableOfContents: './src/components/DeveloperTableOfContents.astro',
+        PageTitle: './src/components/docs/PageTitle.astro',
+      },
       logo: { src: './src/assets/logo.svg', alt: 'Sinty OS', replacesTitle: true },
-      components: { PageTitle: './src/components/docs/PageTitle.astro' },
-      customCss: ['@fontsource-variable/montserrat', './src/styles/tokens.css', './src/styles/starlight-skins.css'],
+      customCss: ['@fontsource-variable/montserrat', './src/styles/tokens.css', './src/styles/starlight-skins.css', './src/styles/developer-theme.css'],
+      expressiveCode: { themes: ['starlight-dark'], shiki: { langs: [foundationGrammar] } },
       sidebar: [
         {
           label: 'Start here',
@@ -124,11 +133,10 @@ export default defineConfig({
             { label: 'Under the Hood', slug: 'docs/under-the-hood' },
             { label: 'Repositories', slug: 'docs/repositories' },
             { label: 'Build from source', slug: 'docs/build-from-source' },
-            { label: 'vetro', slug: 'docs/vetro' },
-            { label: 'Build an App', slug: 'docs/build-an-app' },
-            { label: 'libsingularity primitives', slug: 'docs/libsingularity' },
+            { label: 'Build your first app', slug: 'developer/develop/first-app' },
             { label: 'Adaptive apps', slug: 'docs/adaptive-apps' },
-            { label: 'SIT and Liquid Glass', slug: 'docs/sit' },
+            { label: 'How sit works', slug: 'docs/sit' },
+            { label: 'SIT reference', slug: 'developer/reference/sit' },
             { label: 'Theming', slug: 'docs/theming' },
             { label: 'Wallpaper packs', slug: 'docs/wallpaper-packs' },
             { label: 'Plugins', slug: 'docs/plugins' },
@@ -201,6 +209,13 @@ export default defineConfig({
             { label: 'Managing services with atomctl', slug: 'docs/atom-init/atomctl' },
           ],
         },
+        { label: 'Developer: Discover', collapsed: true, autogenerate: { directory: 'developer/discover' } },
+        { label: 'Developer: Design', collapsed: true, autogenerate: { directory: 'developer/design' } },
+        { label: 'Developer: Develop', collapsed: true, autogenerate: { directory: 'developer/develop' } },
+        { label: 'Developer: Distribute', collapsed: true, autogenerate: { directory: 'developer/distribute' } },
+        { label: 'Developer: Support', collapsed: true, autogenerate: { directory: 'developer/support' } },
+        { label: 'libsinty reference', collapsed: true, autogenerate: { directory: 'developer/reference/libsinty' } },
+        { label: 'SIT reference', collapsed: true, autogenerate: { directory: 'developer/reference/sit' } },
         {
           label: 'The bigger picture',
           items: [

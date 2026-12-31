@@ -32,7 +32,7 @@ into the system, and Sinty OS applies it in the gentlest way that is still safe:
   the shared desktop library, ask first. Choose **Apply Now** from the update
   icon in the dock or from Settings, under **Updates**. Parts of the desktop
   restart for a moment; your open apps and your work stay where they are. If
-  you would rather not, the update simply waits for the next restart.
+  you would rather not, the update waits for the next restart.
 - **Log out and back in.** Updates to the compositor, sound, screen sharing, or
   the toolkit apps are drawn with are downloaded and checked, but applied only
   when you log out. The login screen shows the loading screen while it happens,

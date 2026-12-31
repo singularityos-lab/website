@@ -2,6 +2,7 @@
 title: Apps moved to vetro
 date: 2026-05-20
 description: Every first-party app now authors its interface in concise .vetro files.
+tags: [developer]
 ---
 
 Every first-party app now authors its interface in concise `.vetro` files. vetro is our own small, declarative language for describing a GTK widget tree, compiled to a standard GTK `.ui` file at build time. Less boilerplate, more consistency.

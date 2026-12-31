@@ -1,0 +1,154 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Apps" lede="Store details, builds, review and release of your team's apps. Apps are free; team donation links can be saved but are not currently published by the Store." current="apps">
+</AccountPage>
+
+<script>
+  import { start, api, h, field, form, table, report, list, when, param, teamPicker, button } from '../../../scripts/account.js';
+
+  const root = document.getElementById('acct-root');
+  const tone = { Draft: '', Submitted: 'acct-state-warn', InReview: 'acct-state-warn', Approved: 'acct-state-ok', Released: 'acct-state-ok', Rejected: 'acct-state-bad', Withdrawn: 'acct-state-bad' };
+  const label = { InReview: 'In review' };
+  const state = (s) => h('span', { class: `acct-state ${tone[s] ?? ''}` }, label[s] ?? s);
+  const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const b64 = (bytes) => {
+    let out = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) out += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(out);
+  };
+
+  function details(app) {
+    return [
+      app ? null : field('Identifier', h('input', { name: 'id', required: true, minlength: 3, maxlength: 128, pattern: '(?=.{3,128}$)[a-z]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z]([a-z0-9-]{0,61}[a-z0-9])?){2,}', placeholder: 'dev.example.notes', autocomplete: 'off' }), 'At least three segments, 3 to 128 bytes. Each segment starts with a lowercase letter and ends with a letter or digit. It cannot change.'),
+      field('Name', h('input', { name: 'name', required: true, value: app?.name ?? '' })),
+      field('Summary', h('input', { name: 'summary', maxlength: 120, value: app?.summary ?? '' }), 'One line under the name.'),
+      field('Description', h('textarea', { name: 'description' }, app?.description ?? '')),
+      field('Homepage', h('input', { name: 'homepage', type: 'url', value: app?.homepage ?? '' })),
+      field('Licence', h('input', { name: 'license', placeholder: 'GPL-3.0-or-later', value: app?.license ?? '' }), 'An SPDX identifier.'),
+      field('Categories', h('input', { name: 'categories', placeholder: 'Office', value: app?.categories ?? '' }), 'Comma separated.'),
+      field('Icon address', h('input', { name: 'icon', type: 'url', value: app?.icon ?? '' })),
+    ];
+  }
+  const bodyOf = (data) => Object.fromEntries(['id', 'name', 'summary', 'description', 'homepage', 'license', 'categories', 'icon']
+    .filter((k) => data.has(k)).map((k) => [k, data.get(k)]));
+
+  async function showApp(content, id) {
+    const result = await api('GET', `/v1/apps/${encodeURIComponent(id)}`);
+    if (!result.ok) {
+      report(content, result, '');
+      return;
+    }
+    const app = result.data;
+    const path = `/v1/apps/${encodeURIComponent(id)}`;
+    const act = (name, sequence, body, done) => async () => {
+      const r = await api('POST', `${path}/builds/${sequence}/${name}`, body);
+      report(content, r, done);
+      if (r.ok) setTimeout(() => location.reload(), 1200);
+    };
+    const percent = (sequence, verb, current = 100) => {
+      const select = h('select', { 'aria-label': `Share of devices for build ${sequence}` },
+        [10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((p) => h('option', { value: p, selected: p === current }, `${p}%`)));
+      return h('span', { class: 'acct-actions' }, h('span', { class: 'acct-hint' }, verb === 'release' ? 'Release share' : 'New share'),
+        h('span', { class: 'acct-field' }, select),
+        button(verb === 'release' ? 'Release' : 'Change share', () => act(verb, sequence, { percent: Number(select.value) },
+          verb === 'release' ? `Build ${sequence} released.` : `Build ${sequence} now reaches ${select.value}% of devices.`)()));
+    };
+    const builds = list(app.builds, 'builds').slice().sort((a, b) => b.sequence - a.sequence);
+    content.append(h('p', { class: 'acct-back' }, h('a', { href: `/developer/account/apps/?team=${encodeURIComponent(app.team)}` }, 'All apps')),
+      h('section', { class: 'acct-section' }, h('h2', {}, `${app.name} `, h('code', {}, app.id)),
+        h('p', { class: 'acct-hint' }, `Publisher ${app.publisher ?? app.team}. `, app.donation_url ? ['Saved donation link, not currently published by the Store: ', h('a', { href: app.donation_url }, app.donation_url), '.'] : 'No donation link saved.'),
+        table(['Build', 'Version', 'State', 'Share', 'Uploaded', ''], builds.map((b) => {
+          const actions = [];
+          if (b.state === 'Draft') {
+            const minOs = h('input', { 'aria-label': `Oldest system build for build ${b.sequence}`, placeholder: 'min OS, such as 26A205', size: 18 });
+            const notes = h('input', { 'aria-label': `Notes for the reviewer, build ${b.sequence}`, placeholder: 'notes for the reviewer', size: 22 });
+            actions.push(h('span', { class: 'acct-actions' }, h('span', { class: 'acct-field' }, notes), h('span', { class: 'acct-field' }, minOs),
+              button('Submit for review', () => act('submit', b.sequence, { notes: notes.value, min_os: minOs.value.trim() }, `Build ${b.sequence} submitted for review.`)())));
+          }
+          if (b.state === 'Approved') actions.push(percent(b.sequence, 'release'));
+          if (b.state === 'Released') actions.push(percent(b.sequence, 'rollout', b.rollout));
+          if (['Draft', 'Submitted', 'InReview', 'Approved', 'Released'].includes(b.state)) {
+            actions.push(button('Withdraw', () => confirm(`Withdraw build ${b.sequence}?`) && act('withdraw', b.sequence, undefined, `Build ${b.sequence} withdrawn.`)()));
+          }
+          return [
+            String(b.sequence),
+            b.version,
+            h('span', {}, state(b.state), b.reason ? h('p', { class: 'acct-hint' }, `Reason: ${b.reason}`) : null, b.min_os ? h('p', { class: 'acct-hint' }, `Needs ${b.min_os}`) : null),
+            b.state === 'Released' ? `${b.rollout}%` : '',
+            when(b.uploaded),
+            h('div', { class: 'acct-cell-actions' }, actions),
+          ];
+        }), 'No builds yet. Upload one below.')));
+
+    const upload = form('Upload a build', [
+      field('Bundle archive, .tar', h('input', { name: 'archive', type: 'file', accept: '.tar,application/x-tar', required: true }),
+        'Make it from the directory sxi build wrote: tar -cf notes.tar -C Notes.sxi .'),
+    ], 'Upload', async (data, node) => {
+      const file = data.get('archive');
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const progress = h('p', { class: 'acct-hint', role: 'status' }, 'Checking the archive');
+      node.append(progress);
+      const sha256 = hex(await crypto.subtle.digest('SHA-256', bytes));
+      const started = await api('POST', `${path}/uploads`, { size: bytes.length, sha256 });
+      if (!started.ok) {
+        progress.remove();
+        report(node, started, '');
+        return;
+      }
+      const { upload: id, parts, part_size: size } = started.data;
+      for (let n = 0; n < parts; n++) {
+        progress.textContent = `Sending part ${n + 1} of ${parts}`;
+        const sent = await api('PUT', `/v1/uploads/${encodeURIComponent(id)}/parts/${n}`, b64(bytes.subarray(n * size, (n + 1) * size)), { text: true });
+        if (!sent.ok) {
+          progress.remove();
+          report(node, sent, '');
+          return;
+        }
+      }
+      progress.textContent = 'Verifying the bundle';
+      const done = await api('POST', `/v1/uploads/${encodeURIComponent(id)}/finish`);
+      progress.remove();
+      report(node, done, `Build ${done.data.sequence ?? ''}, version ${done.data.version ?? ''}, verified and saved as a draft.`);
+      if (done.ok) setTimeout(() => location.reload(), 1500);
+    });
+    const edit = form('Store details', details(app), 'Save', async (data, node) => {
+      const done = await api('PUT', path, bodyOf(data));
+      report(node, done, 'Store details saved.');
+    });
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'New build'), upload),
+      h('section', { class: 'acct-section' }, h('h2', {}, 'Product page'), edit));
+  }
+
+  start(root, async (content) => {
+    if (param('app')) {
+      await showApp(content, param('app'));
+      return;
+    }
+    const teams = list((await api('GET', '/v1/teams')).data, 'teams');
+    if (!teams.length) {
+      content.append(h('p', { class: 'acct-empty' }, 'Apps belong to a team. ', h('a', { href: '/developer/account/team/' }, 'Create or join a team'), ' first.'));
+      return;
+    }
+    const chosen = param('team') || teams[0].id;
+    content.append(teamPicker(teams, chosen, (id) => location.assign(`/developer/account/apps/?team=${encodeURIComponent(id)}`)));
+    const apps = list((await api('GET', `/v1/teams/${encodeURIComponent(chosen)}/apps`)).data, 'apps');
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Apps'),
+      table(['App', 'Identifier', 'Builds', 'Latest'], apps.map((a) => {
+        const builds = list(a.builds, 'builds').slice().sort((x, y) => y.sequence - x.sequence);
+        return [
+          h('a', { href: `/developer/account/apps/?app=${encodeURIComponent(a.id)}` }, a.name || a.id),
+          h('code', {}, a.id),
+          String(builds.length),
+          builds[0] ? h('span', {}, `${builds[0].version} `, state(builds[0].state)) : '',
+        ];
+      }), 'No apps yet.')));
+    const create = form('Create an app', details(null), 'Create', async (data, node) => {
+      const done = await api('POST', `/v1/teams/${encodeURIComponent(chosen)}/apps`, bodyOf(data));
+      report(node, done, 'App created.');
+      if (done.ok) location.assign(`/developer/account/apps/?app=${encodeURIComponent(data.get('id'))}`);
+    });
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'New app'), create));
+  }, { enrolled: true });
+</script>

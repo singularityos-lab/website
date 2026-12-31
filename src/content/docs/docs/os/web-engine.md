@@ -10,7 +10,18 @@ from the desktop.
 
 ## Embedding a web view
 
-Write your app against **WebKitGTK 6.0** (GTK 4), exactly as on any other Linux
+In a Foundation app, add `sinty.webview` to `foundation.package` and use its
+`WebView`, a sit widget:
+
+```foundation
+const page = webview.NewWebView()
+page.Load("https://sinty.dev")
+window.SetContent(page)
+```
+
+### Apps written for WebKitGTK
+
+Write it against **WebKitGTK 6.0** (GTK 4), exactly as on any other Linux
 system. On Sinty OS, `libwebkitgtk-6.0.so.4` and `libjavascriptcoregtk-6.0.so.1`
 are provided by Fotone with the same binary interface, so the same build runs
 everywhere and gets the Sinty features on Sinty OS without code changes.

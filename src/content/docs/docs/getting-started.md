@@ -12,6 +12,7 @@ ready to copy.
 | | What you get | What you need |
 | --- | --- | --- |
 | [Sinty OS](/docs/os/install/) | The whole system: signed, encrypted, with Sinty Desktop inside | A computer that meets the [requirements](/docs/os/requirements/) and a disk to erase |
+| [Try Sinty OS](#try-sinty-os) | The same system in a window, erased when you close it | Linux on x86-64, with virtualization |
 | [Sinty Desktop](/docs/install/) | The desktop and its apps next to what you already use | Arch, Fedora, NixOS, Nobara, openSUSE Tumbleweed, Solus, Ubuntu, Vanilla OS or Void |
 | [Sinty Desktop with cpak](/docs/install-cpak/) | The same desktop in a package apart from the system | Any distribution where cpak runs |
 | [From source](/docs/build-from-source/) | The desktop built by you, all of it or a few components | Git, Make and podman or docker |
@@ -22,6 +23,21 @@ ready to copy.
 then follow [Install Sinty OS](/docs/os/install/) to write it to a USB stick and
 start from it. [First boot](/docs/os/first-boot/) covers the PIN and the recovery
 code.
+
+## Try Sinty OS
+
+Download the file from its
+[releases](https://github.com/singularityos-lab/try-sinty-os/releases/latest),
+make it executable and run it:
+
+```sh
+chmod +x try-sinty-os
+./try-sinty-os
+```
+
+It downloads the system, checks its signature and starts it in a window. It needs
+a Wayland session, virtualization turned on in the firmware, 4 GB of memory and
+2 GB of free space.
 
 ## Sinty Desktop
 

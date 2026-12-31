@@ -6,7 +6,7 @@ description: What the TPM does in Sinty OS, and why your data is bound to the ma
 Sinty OS ties your encryption to the specific machine using a **TPM** (Trusted
 Platform Module), the small security chip in modern PCs. This is what makes your
 data bound to the device: even with the right [PIN](/docs/os/pin-and-encryption/),
-the same disk will not simply decrypt in another computer.
+the same disk will not decrypt in another computer.
 
 ## What the TPM does
 

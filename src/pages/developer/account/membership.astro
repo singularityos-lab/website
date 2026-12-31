@@ -1,0 +1,58 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Membership" lede="Join the developer program: the name reviewers and the Store show, where we reach you, and the agreements you accept." current="membership">
+</AccountPage>
+
+<script>
+  import { start, api, h, notice, field, form, table, report, list, when } from '../../../scripts/account.js';
+
+  const root = document.getElementById('acct-root');
+  start(root, async (content, me) => {
+    const result = await api('GET', '/v1/agreements');
+    const agreements = list(result.data, 'agreements').map((a) => ({ ...a, url: a.url?.startsWith('/') ? '/developer/support/agreements/' : a.url }));
+    content.append(h('section', { class: 'acct-section' },
+      h('h2', {}, 'Agreements'),
+      table(['Agreement', 'Version', 'Status', ''], agreements.map((a) => [
+        a.url ? h('a', { href: a.url }, a.title) : a.title,
+        a.version,
+        h('span', { class: `acct-state ${a.accepted ? 'acct-state-ok' : 'acct-state-warn'}` }, a.accepted ? 'Accepted' : 'Not accepted'),
+        me.enrolled && !a.accepted ? h('button', { type: 'button', class: 'btn', onclick: async () => {
+          const done = await api('POST', `/v1/agreements/${encodeURIComponent(a.id)}/accept`);
+          report(content, done, `${a.title} accepted.`);
+          if (done.ok) location.reload();
+        } }, 'Accept') : '',
+      ]), 'No agreement metadata was returned.')));
+
+    const options = me.enrolled ? null : await api('GET', '/v1/auth/options');
+    if (options?.data?.enrollment === false) {
+      content.append(notice('info', 'Not taking new members yet', 'The developer program is closed to new members for now.'));
+      return;
+    }
+    const profile = me.profile ?? {};
+    const boxes = agreements.map((a) => h('label', { class: 'acct-check' },
+      h('input', { type: 'checkbox', name: 'accept', value: a.id, checked: a.accepted, required: true }),
+      h('span', {}, 'I accept ', a.url ? h('a', { href: a.url }, a.title) : a.title, `, version ${a.version}`)));
+    const enroll = form(me.enrolled ? 'Your profile' : 'Join the developer program', [
+      field('Public name', h('input', { name: 'display_name', required: true, autocomplete: 'name', value: profile.name ?? '' }),
+        'Shown to reviewers and, for a personal team, in the Store.'),
+      field('Contact email', h('input', { name: 'contact_email', type: 'email', required: true, autocomplete: 'email', value: profile.email ?? '' }),
+        'Where the Store writes about reviews and your account. Not shown publicly.'),
+      boxes,
+    ], me.enrolled ? 'Save' : 'Join', async (data, node) => {
+      const done = await api('POST', '/v1/enroll', {
+        display_name: data.get('display_name'),
+        contact_email: data.get('contact_email'),
+        accept: data.getAll('accept'),
+      });
+      report(node, done, me.enrolled ? 'Profile saved.' : 'You are enrolled. Create a team next.');
+      if (done.ok) {
+        if (!me.enrolled) node.append(h('div', { class: 'acct-actions' }, h('a', { class: 'btn btn-solid', href: '/developer/account/team/' }, 'Create a team')));
+        setTimeout(() => location.reload(), 1200);
+      }
+    });
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, me.enrolled ? 'Profile' : 'Enrol'), enroll,
+      me.enrolled && profile.enrolled ? h('p', { class: 'acct-hint' }, `Enrolled ${when(profile.enrolled)}.`) : null));
+  });
+</script>

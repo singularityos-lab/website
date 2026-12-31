@@ -1,205 +1,161 @@
 ---
 title: Build an App
-description: Create a Singularity app with libsingularity, meson, and vetro.
+description: Write a Sinty app in Foundation with sit and libsinty.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-A Sinty app is a GTK4 application that builds against `libsingularity`, uses
-its UI primitives, authors its interface in [vetro](/docs/vetro/), and follows the
-desktop conventions.
+A Sinty app is a program written in [Foundation](https://lang.foundation), a compiled programming language. It
+draws with [sit](https://github.com/singularityos-lab/sit), the widget toolkit, and
+takes its window, dialogs, rows and theme from
+[libsinty](https://github.com/singularityos-lab/libsinty). Both come from the
+public Foundation registry, so the compiler downloads them for you.
 
-## Start from the demo
+## What you need
 
-The fastest way in is `singularity-demo`, the template app. It is small, it puts
-the [primitives](/docs/libsingularity/) on screen, and it shows the exact wiring
-of vetro, Vala, meson, resources, and the `.desktop` file. Read it and copy from
-it:
-
-- Source: [github.com/singularityos-lab/singularity-demo](https://github.com/singularityos-lab/singularity-demo)
-
-The rest of this page is a complete hello world that mirrors how the demo is put
-together.
+- The Foundation SDK 1.7.1 or later.
+- `clang`, `lld` and the development packages of the libraries sit uses. The
+  [Containerfile](https://github.com/singularityos-lab/packaging/blob/main/build/Containerfile)
+  of the packages has the full list for Debian.
 
 ## The project
 
-A minimal app is a handful of files. The interface is described in
-`ui/main.vetro`, the behavior lives in Vala, and meson runs the
-[vetro](/docs/vetro/) transpiler and bundles the result. The `.vetro` file is
-optional, you could hand-write the GTK `.ui`, but it is the recommended way to
-author UI.
-
 ```
 hello/
-  meson.build
-  resources/hello.gresource.xml
-  ui/main.vetro
-  src/main.vala
-  src/app.vala
-  src/window.vala
+  foundation.package
+  src/main.fn
+  src/window.fn
 ```
 
 <Tabs>
-<TabItem label="ui/main.vetro">
+<TabItem label="foundation.package">
 
-```text
-Template(class: "HelloWindow", parent: "SingularityWidgetsWindow") {
-    VBox(id: "content", hexpand: true, vexpand: true,
-         halign: "center", valign: "center", spacing: 12) {
-        Label(id: "greeting", label: "Hello, Singularity").cssClass("title-1")
+```txt
+format foundation.package/v1
+name hello
+version 0.1.0
+language 1
+target linux
+source src
+dependency sit ^1.0.0 registry foundation
+dependency sinty ^0.2.6 registry foundation
+dependency texts ^0.1.15 registry foundation
+```
+
+</TabItem>
+<TabItem label="src/main.fn">
+
+```rust
+package main
+
+import sinty
+import sit
+import std.text
+import texts
+
+fn activated() u64 { 1 }
+
+fn asked() u64 { 2 }
+
+fn closed() u64 { 3 }
+
+fn main(args [String]) i32 {
+    var arguments = texts.NewList()
+    arguments.Append("hello")
+    var at usize = 0
+    while at < len(args) {
+        arguments.Append(text.Copy(args[at]))
+        at += 1
     }
+    const runtime = sinty.Start("dev.example.hello", "Hello")
+    const application = sinty.NewApplication("dev.example.hello", runtime.Emitter(), true, activated(), asked())
+    sinty.RunApplication($application, arguments, fn(application sinty.Application) i32 capture($runtime) {
+        serve(runtime, application)
+    })
+}
+
+/// Opens a window every time the app is started and ends when the last one closes.
+fn serve(runtime sinty.Runtime, application sinty.Application) i32 {
+    var open = 0
+    while true {
+        const event = runtime.Next() else { return 0 }
+        if event.Code == closed() {
+            open -= 1
+            if open <= 0 return 0
+        } else {
+            newHelloWindow(application, runtime.Emitter()).Present()
+            open += 1
+        }
+    }
+    0
 }
 ```
 
 </TabItem>
-<TabItem label="src/window.vala">
+<TabItem label="src/window.fn">
 
-```vala
-using Gtk;
+```rust
+package main
 
-[GtkTemplate (ui = "/dev/example/hello/ui/main.ui")]
-public class HelloWindow : Singularity.Widgets.Window {
-    [GtkChild] private unowned Gtk.Box   content;
-    [GtkChild] private unowned Gtk.Label greeting;
+import sinty
+import sit
 
-    public HelloWindow (Gtk.Application app) {
-        Object (application: app);
-        set_title ("Hello");
-        set_default_size (480, 320);
-        set_content (content);
-
-        add_bubble_icon ("face-smile-symbolic", "Wave", () => {
-            greeting.label = "Hello again";
-        });
-    }
+fn newHelloWindow(application sinty.Application, emitter sinty.Emitter) sinty.AppWindow {
+    const window = sinty.NewAppWindowFor(application, "Hello", 480, 320, emitter, closed())
+    const greeting = sit.NewLabel("Hello, Sinty Desktop")
+    greeting.AddCssClass("title-1")
+    greeting.SetHexpand(true)
+    greeting.SetVexpand(true)
+    window.SetContent(greeting)
+    discard window.AddBubbleIcon("face-smile-symbolic", "Wave", fn() void capture(greeting) {
+        greeting.SetText("Hello again")
+    })
+    window
 }
-```
-
-</TabItem>
-<TabItem label="src/app.vala">
-
-```vala
-using Gtk;
-
-public class HelloApp : Singularity.Application {
-    public HelloApp () {
-        Object (application_id: "dev.example.hello",
-                flags: ApplicationFlags.DEFAULT_FLAGS);
-    }
-
-    protected override void activate () {
-        new HelloWindow (this).present ();
-    }
-}
-```
-
-</TabItem>
-<TabItem label="src/main.vala">
-
-```vala
-int main (string[] args) {
-    return new HelloApp ().run (args);
-}
-```
-
-</TabItem>
-<TabItem label="resources/hello.gresource.xml">
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<gresources>
-  <gresource prefix="/dev/example/hello">
-    <file>ui/main.ui</file>
-  </gresource>
-</gresources>
-```
-
-</TabItem>
-<TabItem label="ui/meson.build">
-
-```text
-vetro = find_program('vetro')
-
-main_ui = custom_target('main_ui',
-  input: 'main.vetro',
-  output: 'main.ui',
-  command: [vetro, '--in', '@INPUT@', '--out', '@OUTPUT@'],
-)
-```
-
-</TabItem>
-<TabItem label="meson.build">
-
-```text
-project('hello', ['vala', 'c'])
-
-gtk_dep = dependency('gtk4')
-libsingularity_dep = dependency('singularity-1.0',
-  fallback: ['libsingularity', 'libsingularity_dep'],
-)
-
-if not meson.is_subproject() and libsingularity_dep.type_name() == 'internal'
-  add_project_arguments(
-    '--vapidir=' + join_paths(meson.project_build_root(), 'subprojects', 'libsingularity'),
-    language: 'vala')
-endif
-
-subdir('ui')
-
-gnome = import('gnome')
-resources = gnome.compile_resources('hello-resources',
-  'resources/hello.gresource.xml',
-  source_dir: [meson.current_source_dir(), meson.current_build_dir()],
-  dependencies: main_ui,
-)
-
-executable('hello',
-  files('src/main.vala', 'src/app.vala', 'src/window.vala') + [resources],
-  dependencies: [gtk_dep, libsingularity_dep],
-  install: true,
-)
 ```
 
 </TabItem>
 </Tabs>
 
-The `meson.build` depends on `singularity-1.0` with a subproject fallback for
-in-tree builds. The `--vapidir` line points `valac` at libsingularity's API when
-it is built in-tree, and the resource's `source_dir` includes the build directory
-because `main.ui` is generated there. When building standalone, `libsingularity`
-must be installed and
-visible to `pkg-config`. Its installed `singularity-1.0.pc` pulls in the C
-dependencies, and the shipped `singularity-1.0.deps` tells `valac` which Vala
-packages to add transitively (including `gtksourceview-5`), so you do not have to
-list them by hand. If `pkg-config --exists singularity-1.0` fails, add the install
-prefix:
+`main` hands the arguments to the application. Starting the app a second time
+does not start a second process: the first one receives the event and opens
+another window.
+
+`AddBubbleIcon` puts a button in the bubble at the top of the window. Clicking it
+changes the text.
+
+## Build and run
 
 ```sh
-export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH
+foundation package update . --compiler "$(command -v foundationc)"
+foundationc build . -o hello
+./hello
 ```
 
-The demo's `meson.build` shows the full picture, including the `.desktop` file, the
-icon, and translations.
+`package update` writes `foundation.lock`, which holds the exact versions of the
+packages. Commit it with the sources.
 
-## Use the primitives
+This links sit and libsinty into the program. The apps in the Sinty Desktop packages use
+the shared libraries of the desktop instead, through the build in the
+[packaging](https://github.com/singularityos-lab/packaging) repository.
 
-`libsingularity` provides the building blocks every app should reuse: rows and
-groups, the search entry, context menus, the source view wrapper, cards, chips,
-and the accent-aware style system. App-specific classes are for genuinely unique
-widgets only. The full set is in the [primitives reference](/docs/libsingularity/).
+## See every widget
 
-## Settings, safely
+[singularity-demo](https://github.com/singularityos-lab/singularity-demo) shows
+the widgets of libsinty on screen, with the source next to them. Install it from
+the Store, or read `singularity-demo/src/pages.fn`.
 
-Read shared preferences from the `dev.sinty.desktop` schema, but never assume it
-is installed. Construct settings through the safe helper so a missing schema
-degrades to defaults instead of aborting:
+## Read settings
 
-```vala
-var settings = Singularity.Core.safe_settings ("dev.sinty.desktop");
-if (settings != null) {
-    // read keys
+Shared preferences are in the `dev.sinty.desktop` schema, which is missing when
+the app runs in another desktop. `SafeSettings` returns nothing in that case:
+
+```rust
+match sinty.SafeSettings("dev.sinty.desktop") {
+    Some(settings): { /* read keys */ }
+    None: {}
 }
 ```
 
-To let users change your app's own settings from the desktop's Apps page, see
+To let people change the settings of your app from the Apps page, see
 [Exposing app settings](/docs/exposing-settings/).

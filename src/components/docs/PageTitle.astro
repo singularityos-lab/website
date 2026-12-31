@@ -1,16 +1,20 @@
 ---
 const { id, entry } = Astro.locals.starlightRoute;
+const developer = id.startsWith('developer/');
 const section = /^docs\/(os\/|atom-|singularity-os)/.test(id)
   ? 'Sinty OS is a complete operating system based on Linux. Sinty Desktop, the desktop inside it, can also be installed on other distributions.'
   : id.startsWith('docs/apps/')
   ? 'One of the Sinty apps, made for Sinty Desktop, a desktop for Linux distributions, and for Sinty OS, a complete operating system.'
   : id.startsWith('docs/')
     ? 'Sinty Desktop is a desktop for Linux distributions. Sinty OS is a complete operating system, with Sinty Desktop inside. Commands and files still use the old name, singularity.'
-    : '';
+    : developer
+      ? 'Sinty Desktop is a desktop for Linux distributions. Sinty OS is a complete operating system, with Sinty Desktop inside. Apps are written in Foundation, a compiled language whose files end in .fn, with two libraries: sit draws the widgets, libsinty adds the windows and the services of the desktop. They are delivered as SXI apps, which are signed bundles.'
+      : '';
 ---
 
-{section && <p class="page-context">{section}</p>}
-<h1 id="_top" class:list={{ first: !section }}>{entry.data.title}</h1>
+{!developer && section && <p class="page-context">{section}</p>}
+<h1 id="_top" class:list={{ first: developer || !section }}>{entry.data.title}</h1>
+{developer && <p class="page-context">{section}</p>}
 
 <style>
   .page-context {

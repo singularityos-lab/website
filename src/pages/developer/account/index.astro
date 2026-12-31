@@ -1,0 +1,40 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Account" lede="Your developer account: membership, team, signing keys, apps, testers and reports. You sign in with a Sinty account, your own or one of your organization." current="overview">
+</AccountPage>
+
+<script>
+  import { start, api, h, notice } from '../../../scripts/account.js';
+
+  const root = document.getElementById('acct-root');
+  start(root, async (content, me) => {
+    const pending = me.agreements_pending ?? [];
+    const options = me.enrolled ? null : await api('GET', '/v1/auth/options');
+    if (options?.data?.enrollment === false) {
+      content.append(notice('info', 'Not taking new members yet', 'You are signed in, but the developer program is closed to new members for now.'));
+    } else if (!me.enrolled) {
+      content.append(notice('info', 'Join the developer program',
+        'Set the name reviewers and the Store show, a contact address, and accept the agreements.',
+        h('a', { class: 'btn btn-solid', href: '/developer/account/membership/' }, 'Join')));
+    } else if (pending.length) {
+      content.append(notice('warn', 'New agreements to accept',
+        `Accept ${pending.join(', ')} to keep publishing.`,
+        h('a', { class: 'btn btn-solid', href: '/developer/account/membership/' }, 'Review agreements')));
+    }
+    const teams = me.teams ?? [];
+    const rows = [
+      ['Membership', me.enrolled ? 'Enrolled' : 'Not enrolled', '/developer/account/membership/'],
+      ['Sign-ins', `${(me.signins ?? []).map((s) => s.label).join(', ')}. ${Number(me.recovery_codes) ? `${me.recovery_codes} recovery codes left` : 'No recovery codes yet'}`, '/developer/account/sign-ins/'],
+      ['Teams', teams.length ? teams.map((t) => `${t.name || t.id} (${t.role})`).join(', ') : 'None yet', '/developer/account/team/'],
+      ['Keys', 'Release keys and their delegations', '/developer/account/keys/'],
+      ['Apps', 'Store details, builds, review and release', '/developer/account/apps/'],
+      ['Testers and devices', 'Beta groups and test devices', '/developer/account/testers/'],
+      ['Crashes and statistics', 'Opt-in and aggregated only', '/developer/account/crashes/'],
+    ];
+    if (me.reviewer) rows.push(['Review', 'Builds and transfers waiting for review', '/developer/account/review/']);
+    content.append(h('div', { class: 'rows' }, rows.map(([title, text, href]) =>
+      h('a', { class: 'row dev-row', href }, h('h3', {}, title), h('p', {}, text)))));
+  });
+</script>

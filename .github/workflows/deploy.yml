@@ -32,6 +32,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Build static site
         run: npm run build
+        env:
+          PUBLIC_DEVELOPER_API: https://developer-api.sinty.dev
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

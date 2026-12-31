@@ -84,7 +84,7 @@ erased `super` partition.
 
 From then on the phone updates itself like any Sinty OS device.
 
-## Things worth knowing
+## What to expect
 
 - **Android stays on slot B.** If Sinty OS on slot A fails to start several times
   in a row, the bootloader falls back to Android on slot B. Android then formats

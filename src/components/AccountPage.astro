@@ -1,0 +1,32 @@
+---
+import Developer from '../layouts/Developer.astro';
+
+const { title, lede, current, section = 'account', nav = true } = Astro.props;
+const pages = [
+  { id: 'overview', t: 'Overview', href: '/developer/account/' },
+  { id: 'membership', t: 'Membership', href: '/developer/account/membership/' },
+  { id: 'signin', t: 'Sign-ins', href: '/developer/account/sign-ins/' },
+  { id: 'team', t: 'Team', href: '/developer/account/team/' },
+  { id: 'keys', t: 'Keys', href: '/developer/account/keys/' },
+  { id: 'apps', t: 'Apps', href: '/developer/account/apps/' },
+  { id: 'testers', t: 'Testers and devices', href: '/developer/account/testers/' },
+  { id: 'crashes', t: 'Crashes and statistics', href: '/developer/account/crashes/' },
+];
+---
+
+<Developer title={`${title} - Sinty OS Developer`} current={section}>
+  <section class="hero">
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+  </section>
+  <div class="acct">
+    {nav && (
+      <nav class="acct-nav" aria-label="Account">
+        {pages.map((p) => <a href={p.href} aria-current={p.id === current ? 'page' : undefined}>{p.t}</a>)}
+      </nav>
+    )}
+    <slot name="before" />
+    <div id="acct-root" aria-live="polite"></div>
+    <slot />
+  </div>
+</Developer>

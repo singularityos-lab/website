@@ -3,6 +3,7 @@ title: One library became two
 date: 2026-06-20
 description: The big change this time is under the hood, the system backends moved out of the shell into their own library, plus the Bluetooth and Wi-Fi toggles finally do what you press and the square corners are gone.
 draft: false
+tags: [developer]
 ---
 
 The headline this time is not something you can see in a screenshot. I pulled all the system plumbing out of the shell and put it in its own library. It is the least flashy thing I have shipped and probably the one that will matter most over time. On top of that the Bluetooth and Wi-Fi toggles finally listen to you, the device list keeps up, and the square corners that kept creeping into apps are gone.

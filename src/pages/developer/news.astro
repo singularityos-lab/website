@@ -1,0 +1,29 @@
+---
+import Developer from '../../layouts/Developer.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('news', ({ data }) => !data.draft && data.tags.includes('developer')))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const fmt = (d) => d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Developer title="Developer news - Sinty OS Developer" current="discover">
+  <section class="hero">
+    <h1>Developer news</h1>
+    <p class="lede">Articles from the project's news about the libraries, the toolkit, the tools and the platform an app is built on.</p>
+  </section>
+
+  <section class="section">
+    <div class="news-list">
+      {posts.map((p) => (
+        <a class="news-item" href={`/news/${p.id}`}>
+          <div class="news-date">{fmt(p.data.date)}</div>
+          <h2 class="news-title">{p.data.title}</h2>
+          <p>{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+    <p class="dev-note">All articles, for users and developers, are on the <a href="/news">News</a> page.</p>
+  </section>
+</Developer>

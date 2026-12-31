@@ -1,0 +1,98 @@
+---
+import data from '../data/icon-anatomy.json';
+
+const names = { clock: 'Clock', camera: 'Camera', music: 'Music', files: 'Files' };
+const says = {
+  clock: { feet: 'The feet, behind everything', 'bell-left': 'Left bell and its rim', 'bell-right': 'Right bell and its rim', hammer: 'The hammer between the bells', case: 'Case, dial, numbers and hands' },
+  camera: { bezel: 'Body and knurled ring', ring: 'Inner ring', caption: 'The engraved text', lens: 'Lens barrel', iris: 'The blades', pupil: 'The opening', glass: 'Reflections on the glass' },
+  music: { disc: 'The record and its grooves', reflections: 'Two bands of light', edge: 'The rim, drawn by the compiler', label: 'The paper label' },
+  files: { spine: 'Back of the folder', 'face-front': 'Front of the folder', light: 'Light inside and on the front', edge: 'The rim, drawn by the compiler' },
+};
+---
+
+<div class="ia not-content" data-anatomy>
+  <div class="ia-bar">
+    <div role="group" aria-label="Icon">{Object.keys(data).map((id, i) => <button type="button" data-icon={id} aria-pressed={i === 0 ? 'true' : 'false'}>{names[id]}</button>)}</div>
+    <label><input type="checkbox" data-grid /> Grid</label>
+  </div>
+  {Object.entries(data).map(([id, d], i) => (
+    <div class="ia-one" data-one={id} hidden={i > 0}>
+      <div class="ia-stage">
+        <div class="ia-sheets" style={`--n:${d.pieces.length}`}>
+          {d.pieces.map(([piece, layers, rims], k) => (
+            <div class="ia-sheet" data-piece={k} style={`--k:${k}`}>
+              {layers.map((l) => <img src={`/developer/icons/${id}/${l}`} alt="" />)}
+              {rims.length > 0 && <svg viewBox={`0 0 ${d.canvas} ${d.canvas}`} aria-hidden="true">{rims.map((r) => <path d={r} />)}</svg>}
+            </div>
+          ))}
+          <svg class="ia-grid" viewBox={`0 0 ${d.canvas} ${d.canvas}`} aria-hidden="true">
+            <rect x="0.5" y="0.5" width={d.canvas - 1} height={d.canvas - 1} />
+            <path d={`M${d.canvas / 2} 0V${d.canvas}M0 ${d.canvas / 2}H${d.canvas}M0 0L${d.canvas} ${d.canvas}M${d.canvas} 0L0 ${d.canvas}`} />
+            <rect class="box" x={d.box[0]} y={d.box[1]} width={d.box[2] - d.box[0]} height={d.box[3] - d.box[1]} />
+          </svg>
+        </div>
+      </div>
+      <ol>{d.pieces.map(([piece], k) => <li data-of={k}>{says[id][piece]}</li>)}</ol>
+    </div>
+  ))}
+  <label class="ia-pull"><span>Together</span><input type="range" min="0" max="100" value="0" data-pull aria-label="Take the icon apart" /><span>Apart</span></label>
+</div>
+
+<script>
+  document.querySelectorAll('[data-anatomy]').forEach((root) => {
+    const pull = root.querySelector('[data-pull]');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let touched = false;
+    const set = (v) => { pull.value = v; root.style.setProperty('--pull', v / 100); };
+    pull.addEventListener('input', () => { touched = true; set(+pull.value); });
+    root.querySelector('[data-grid]').addEventListener('change', (e) => root.classList.toggle('grid', e.target.checked));
+    root.querySelectorAll('[data-icon]').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-icon]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      root.querySelectorAll('[data-one]').forEach((o) => { o.hidden = o.dataset.one !== b.dataset.icon; });
+    }));
+    root.querySelectorAll('[data-of]').forEach((li) => {
+      const one = li.closest('[data-one]');
+      li.addEventListener('pointerenter', () => one.querySelectorAll('[data-piece]').forEach((p) => p.classList.toggle('dim', p.dataset.piece !== li.dataset.of)));
+      li.addEventListener('pointerleave', () => one.querySelectorAll('.dim').forEach((p) => p.classList.remove('dim')));
+    });
+    set(0);
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      if (calm) return set(100);
+      const start = performance.now();
+      const step = (now) => {
+        if (touched) return;
+        const t = Math.min(1, Math.max(0, (now - start - 500) / 1400));
+        set(100 * (1 - (1 - t) ** 3));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.5 }).observe(root);
+  });
+</script>
+
+<style is:global>
+  .ia { --pull: 0; margin: 24px 0; padding: 18px; border-radius: 18px; background: #101012; color: #f2f2f2; }
+  [data-theme='light'] .ia { background: #ececef; color: #1d1d1f; }
+  .ia-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.9rem; }
+  .ia-bar > div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ia button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 99px; font: inherit; color: inherit; background: color-mix(in srgb, currentColor 10%, transparent); cursor: pointer; }
+  .ia button[aria-pressed='true'] { background: #1a5fb4; color: #fff; }
+  .ia-one:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 20px; }
+  .ia-stage { height: 330px; display: grid; place-items: center; perspective: 1100px; overflow: hidden; }
+  .ia-sheets { position: relative; width: 210px; height: 210px; transform-style: preserve-3d; transform: rotateX(calc(var(--pull) * 54deg)) rotateZ(calc(var(--pull) * -34deg)); }
+  .ia-sheet, .ia-grid { position: absolute; inset: 0; transition: opacity 0.2s; transform: translateZ(calc((var(--k) - (var(--n) - 1) / 2) * var(--pull) * min(58px, 260px / var(--n)))); }
+  .ia-sheet { outline: 1px solid color-mix(in srgb, currentColor calc(var(--pull) * 22%), transparent); }
+  .ia-sheet > * { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .ia-sheet path { fill: none; stroke: #fff; stroke-width: 2; opacity: 0.6; }
+  .ia-sheet.dim { opacity: 0.12; }
+  .ia-grid { transform: none; fill: none; stroke: #ff5a8a; stroke-width: 1; opacity: 0; }
+  .ia-grid .box { stroke: #33c7ff; stroke-width: 2; }
+  .ia.grid .ia-grid { opacity: calc(1 - var(--pull)); }
+  .ia ol { margin: 0; padding-left: 1.3em; font-size: 0.88rem; line-height: 1.35; }
+  .ia li { padding: 5px 0; }
+  .ia-pull { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; }
+  .ia-pull input { flex: 1; accent-color: #3584e4; }
+  @media (max-width: 640px) { .ia-one:not([hidden]) { grid-template-columns: 1fr; } .ia-stage { height: 270px; } }
+</style>

@@ -50,7 +50,7 @@ ninja -C build
 DESTDIR=$PWD/stage ninja -C build install
 ```
 
-Link against the system libraries (GTK, SIT, libsingularity, Fotone) instead of
+Link against the system libraries (sit for the widgets, libsinty for the rest of the desktop, Fotone for web pages) instead of
 bundling them. Leave headers, `pkgconfig` and `vala` files out of the payload.
 
 When installed, the system links these files from the app's `share` into

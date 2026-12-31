@@ -2,6 +2,7 @@
 title: Plugins, new screens, and a stack of fixes
 date: 2026-06-11
 description: Files can take plugins now, the greeter and lock screen were redesigned, and a long list of bugs is gone.
+tags: [developer]
 ---
 
 I am changing how I write these. From this one on the devlogs are split into sections, so you can jump straight to what you care about and skip the rest. This update has a couple of things I am genuinely happy about and a long tail of fixes, so let me walk through it.

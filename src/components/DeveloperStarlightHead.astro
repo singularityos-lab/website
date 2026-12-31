@@ -1,0 +1,13 @@
+---
+import DefaultHead from '@astrojs/starlight/components/Head.astro';
+
+const pathname = Astro.url.pathname;
+const developer = pathname === '/developer' || pathname.startsWith('/developer/');
+---
+
+<DefaultHead />
+{developer && (
+  <script is:inline>
+    document.documentElement.dataset.developerPortal = 'true';
+  </script>
+)}

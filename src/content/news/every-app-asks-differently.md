@@ -2,6 +2,7 @@
 title: Every app asks differently
 date: 2026-06-10
 description: "The desktop had the right answers all along. The trouble was that every foreign toolkit asks for them in its own dialect, and if you don't reply in the exact shape it expects, it shrugs and falls back to its defaults."
+tags: [developer]
 ---
 
 A run of days that all turned out to be the same lesson wearing different clothes. The desktop knew the accent colour, the cursor theme, the button layout, the menu. It was publishing all of it. And yet app after app ignored it and fell back to some grey default, and each time the reason was the same: the app was asking for that fact in a dialect I wasn't answering.

@@ -1,0 +1,18 @@
+---
+import DefaultTableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+import { withIdentifierBreaks } from '../../scripts/developer-markdown.mjs';
+
+const { toc } = Astro.locals.starlightRoute;
+const breakItem = (item: any): any => ({
+  ...item,
+  text: withIdentifierBreaks(item.text),
+  children: item.children.map(breakItem),
+});
+
+// Keep generated anchors unchanged while allowing long identifiers to wrap at word boundaries.
+if (toc) {
+  Astro.locals.starlightRoute.toc = { ...toc, items: toc.items.map(breakItem) };
+}
+---
+
+<DefaultTableOfContents />

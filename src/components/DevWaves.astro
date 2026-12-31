@@ -1,0 +1,89 @@
+<canvas class="dev-waves" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('canvas.dev-waves');
+  const ctx = canvas?.getContext('2d');
+  if (canvas && ctx) {
+    const cols = 56;
+    const rows = 30;
+    const near = 1.2;
+    const far = 9;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let visible = false;
+    let start = performance.now();
+
+    const lift = (x: number, z: number, t: number) =>
+      0.22 * Math.sin(x * 1.1 + z * 0.9 - t * 0.9) +
+      0.14 * Math.sin(x * 2.3 - z * 1.4 + t * 1.3) +
+      0.08 * Math.sin(z * 3.1 + t * 0.7);
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw(still.matches ? 0 : (performance.now() - start) / 1000);
+    };
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, width, height);
+      const focal = width * 0.55;
+      const horizon = height * 0.36;
+      const eye = 1.1;
+      const spread = 7;
+      const points: { x: number; y: number }[][] = [];
+      for (let r = 0; r < rows; r++) {
+        const z = near + (far - near) * (r / (rows - 1));
+        const line: { x: number; y: number }[] = [];
+        for (let c = 0; c < cols; c++) {
+          const x = -spread + (2 * spread * c) / (cols - 1);
+          const y = lift(x, z, t);
+          line.push({ x: width / 2 + (x * focal) / z, y: horizon + ((eye - y) * focal) / z });
+        }
+        points.push(line);
+      }
+      ctx.lineWidth = 1;
+      const ink = document.documentElement.dataset.theme === 'light' ? '0,0,0' : '255,255,255';
+      for (let r = 0; r < rows; r++) {
+        ctx.strokeStyle = `rgba(${ink},${0.55 * (1 - r / rows) ** 1.4})`;
+        ctx.beginPath();
+        points[r].forEach((p, c) => (c ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.stroke();
+      }
+      for (let c = 0; c < cols; c++) {
+        for (let r = 1; r < rows; r++) {
+          ctx.strokeStyle = `rgba(${ink},${0.45 * (1 - r / rows) ** 1.4})`;
+          ctx.beginPath();
+          ctx.moveTo(points[r - 1][c].x, points[r - 1][c].y);
+          ctx.lineTo(points[r][c].x, points[r][c].y);
+          ctx.stroke();
+        }
+      }
+    };
+
+    const tick = (now: number) => {
+      frame = 0;
+      if (!visible || document.hidden || still.matches) return;
+      draw((now - start) / 1000);
+      frame = requestAnimationFrame(tick);
+    };
+
+    const play = () => {
+      if (frame || !visible || document.hidden || still.matches) return;
+      frame = requestAnimationFrame(tick);
+    };
+
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      play();
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', play);
+    still.addEventListener('change', () => (still.matches ? draw(0) : play()));
+  }
+</script>

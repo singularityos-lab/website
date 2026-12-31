@@ -1,0 +1,108 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Testers and devices" lede="Beta groups give a build to invited testers before review. Paired test devices of your team receive every beta group." current="testers">
+</AccountPage>
+
+<script>
+  import { start, api, h, field, form, table, report, list, when, param, teamPicker, button } from '../../../scripts/account.js';
+
+  const root = document.getElementById('acct-root');
+
+  async function joined(content) {
+    const mine = list((await api('GET', '/v1/beta')).data, 'groups');
+    const join = form('Join a beta group', [
+      field('Invitation code', h('input', { name: 'code', required: true, autocomplete: 'off' })),
+    ], 'Join', async (data, node) => {
+      const done = await api('POST', `/v1/beta/${encodeURIComponent(data.get('code').trim())}/join`);
+      report(node, done, 'You joined. Add this collection on your devices: ');
+      if (done.ok) {
+        node.querySelector('.acct-result')?.append(h('code', {}, done.data.collection_url ?? ''));
+        setTimeout(() => location.reload(), 1500);
+      }
+    });
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Groups you test'),
+      table(['App', 'Group', 'Build', 'Collection'], mine.map((g) => [h('code', {}, g.app), g.name, g.build ? String(g.build) : 'none yet', h('code', {}, g.collection_url)]), 'You do not test any app.'),
+      join));
+  }
+
+  async function groups(content, apps) {
+    for (const app of apps) {
+      const path = `/v1/apps/${encodeURIComponent(app.id)}/beta`;
+      const result = await api('GET', path);
+      if (!result.ok) continue;
+      const builds = list(app.builds, 'builds').filter((b) => !['Rejected', 'Withdrawn'].includes(b.state)).sort((a, b) => b.sequence - a.sequence);
+      const rows = list(result.data, 'groups').map((g) => {
+        const select = h('select', { 'aria-label': `Build for ${g.name}` }, builds.map((b) => h('option', { value: b.sequence, selected: b.sequence === g.build }, `${b.sequence}, ${b.version}`)));
+        return [
+          g.name,
+          h('code', {}, g.invite_code ?? ''),
+          builds.length ? h('span', { class: 'acct-actions' }, h('span', { class: 'acct-field' }, select), button('Give build', async () => {
+            const done = await api('POST', `${path}/${encodeURIComponent(g.id)}/build`, { sequence: Number(select.value) });
+            report(content, done, `${g.name} now tests build ${select.value}.`);
+            if (done.ok) setTimeout(() => location.reload(), 1200);
+          })) : 'no build to give',
+          list(g.testers, 'testers').map((sub) => h('span', { class: 'acct-actions' }, sub, button('Remove', async () => {
+            const done = await api('DELETE', `${path}/${encodeURIComponent(g.id)}/testers/${encodeURIComponent(sub)}`);
+            report(content, done, `${sub} removed from ${g.name}.`);
+            if (done.ok) setTimeout(() => location.reload(), 1200);
+          }))),
+        ];
+      });
+      const create = form(null, [field('New group', h('input', { name: 'name', required: true, placeholder: 'Friends' }))], 'Create group', async (data, node) => {
+        const done = await api('POST', path, { name: data.get('name') });
+        report(node, done, `Group created. Invitation code: ${done.data.invite_code ?? ''}`);
+        if (done.ok) setTimeout(() => location.reload(), 1500);
+      });
+      content.append(h('section', { class: 'acct-section' }, h('h2', {}, `Beta groups of ${app.name || app.id}`),
+        table(['Group', 'Invitation code', 'Build', 'Testers'], rows, 'No beta groups yet.'), create));
+    }
+  }
+
+  async function devices(content, team) {
+    const path = `/v1/teams/${encodeURIComponent(team)}/devices`;
+    const result = await api('GET', path);
+    const items = list(result.data, 'devices');
+    let challenge = null;
+    const message = h('code', {}, '');
+    const ask = button('Get a challenge', async () => {
+      const c = await api('POST', `${path}/challenge`);
+      report(content, c, 'Challenge ready. Sign it on the device.');
+      if (c.ok) {
+        challenge = c.data;
+        message.textContent = c.data.message;
+      }
+    });
+    const pair = form('Pair a test device', [
+      h('div', { class: 'acct-field' }, h('span', { class: 'acct-hint' }, 'The device signs this message with its SDB identity key:'), message, h('span', {}, ask)),
+      field('Name', h('input', { name: 'name', required: true, placeholder: 'Pixel 7 Pro' })),
+      field('SDB identity public key, base64', h('input', { name: 'public_key', required: true, autocomplete: 'off' }), 'The raw 32-byte Ed25519 key of the device.'),
+      field('Signature, base64', h('input', { name: 'signature', required: true, autocomplete: 'off' }), 'The base64 Ed25519 signature of the challenge message.'),
+    ], 'Pair', async (data, node) => {
+      if (!challenge) throw new Error('Get a challenge first.');
+      const done = await api('POST', path, { name: data.get('name'), public_key: data.get('public_key').trim(), challenge: challenge.challenge, signature: data.get('signature').trim() });
+      report(node, done, `${data.get('name')} paired. It receives every beta group of the team.`);
+      if (done.ok) setTimeout(() => location.reload(), 1500);
+    });
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Test devices'),
+      result.ok ? table(['Device', 'Identity', 'Paired', 'By', ''], items.map((d) => [d.name, h('code', { class: 'acct-id' }, d.id), when(d.paired), d.by_label || d.by, button('Unpair', async () => {
+        const done = await api('DELETE', `${path}/${encodeURIComponent(d.id)}`);
+        report(content, done, `${d.name} unpaired.`);
+        if (done.ok) setTimeout(() => location.reload(), 1200);
+      })]), 'No paired devices.') : h('p', { class: 'acct-empty' }, 'Test devices are not available in this version of the service.'),
+      result.ok ? pair : null));
+  }
+
+  start(root, async (content, me) => {
+    await joined(content);
+    if (!me.enrolled) return;
+    const teams = list((await api('GET', '/v1/teams')).data, 'teams');
+    if (!teams.length) return;
+    const chosen = param('team') || teams[0].id;
+    content.append(teamPicker(teams, chosen, (id) => location.assign(`/developer/account/testers/?team=${encodeURIComponent(id)}`)));
+    const apps = list((await api('GET', `/v1/teams/${encodeURIComponent(chosen)}/apps`)).data, 'apps');
+    await groups(content, apps);
+    await devices(content, chosen);
+  });
+</script>

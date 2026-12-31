@@ -1,0 +1,30 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="System status" lede="Whether the Store, the update feed, the Foundation Registry and the signing service are working, as checked by the developer service." section="support" nav={false}>
+</AccountPage>
+
+<script>
+  import { start, api, h, table, notice, when, list } from '../../../scripts/account.js';
+
+  const tone = { operational: 'acct-state-ok', degraded: 'acct-state-warn', down: 'acct-state-bad' };
+  const words = { operational: 'Operational', degraded: 'Degraded', down: 'Down', unknown: 'Unknown' };
+  const root = document.getElementById('acct-root');
+  start(root, async (content) => {
+    const result = await api('GET', '/v1/status');
+    if (!result.ok) {
+      content.append(notice('error', 'Status unavailable', `The service answered ${result.status}.`));
+      return;
+    }
+    const overall = result.data.status ?? 'unknown';
+    content.append(
+      h('p', { class: 'acct-status-line' }, h('span', { class: `acct-state ${tone[overall] ?? ''}` }, words[overall] ?? overall), ` Checked ${when(result.data.checked)}`),
+      table(['System', 'State', 'Detail', 'Answer time'], list(result.data, 'systems').map((s) => [
+        s.name ?? s.id,
+        h('span', { class: `acct-state ${tone[s.status] ?? ''}` }, words[s.status] ?? s.status),
+        s.detail ?? '',
+        s.latency_ms === undefined ? '' : `${s.latency_ms} ms`,
+      ]), 'No checks reported.'));
+  }, { public: true });
+</script>

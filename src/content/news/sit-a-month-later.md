@@ -2,6 +2,7 @@
 title: "SIT: A new async architecture and apps that never freeze"
 date: 2026-11-21
 description: "SIT now has a task engine that moves slow work off the GTK main thread, both for Singularity apps and for unmodified GTK 4 applications. This post describes the architecture, the measurements, the rendering work around it and the new touch handling."
+tags: [developer]
 ---
 
 A month ago I described [why I forked GTK](/news/why-sit). At that point SIT added a few visual features on top of GTK 4.22.4: visual transforms, the window border, frame statistics and glass. Since then most of the work has gone into scheduling: where slow operations run and how their results get back to the user interface.

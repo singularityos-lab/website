@@ -8,6 +8,9 @@ and a project in its own right: an open-source system for atomic and reproducibl
 deployment of the operating system on Linux devices, from small boards to desktops
 and servers.
 
+The reasons are in
+[Singularity OS and Atom Loops](/news/singularity-os-and-atom-loops/).
+
 ## The idea
 
 An update should be one simple, logical transaction: download, verify, switch.

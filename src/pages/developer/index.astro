@@ -1,0 +1,49 @@
+---
+import Developer from '../../layouts/Developer.astro';
+import DevWaves from '../../components/DevWaves.astro';
+import { sections } from '../../data/developer.js';
+
+const start = [
+  { t: 'Get the SDK', d: 'Foundation SDK for Linux, macOS and Windows.', href: '/developer/develop' },
+  { t: 'Build your first app', d: 'From an empty project to the Store.', href: '/developer/develop/first-app/' },
+  { t: 'Human Interface Guidelines', d: 'Make it feel native on every screen.', href: '/developer/design' },
+  { t: 'Publish in the Store', d: 'Package, sign, submit, release.', href: '/developer/distribute' },
+];
+const count = (s) => s.groups.reduce((n, g) => n + g.items.length, 0);
+---
+
+<Developer title="Developer - Sinty OS">
+  <section class="dev-hero">
+    <DevWaves />
+    <div class="dev-hero-inner">
+      <h1 class="dev-title">Build for Sinty OS.</h1>
+      <p class="dev-lede">Sinty OS is a Linux operating system with its own desktop, Sinty Desktop. You write an app once, in the Foundation language, and it adapts to desktop, tablet, phone, TV and watch. These pages take you from the first window to the Store.</p>
+      <div class="dev-cta">
+        <a class="btn btn-solid" href="/developer/develop">Start developing</a>
+        <a class="btn" href="/developer/account">Developer account</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Start here</h2>
+    <div class="grid dev-grid dev-grid-4">
+      {start.map((i) => (
+        <a class="cell" href={i.href}><h3>{i.t}</h3><p>{i.d}</p></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">The portal</h2>
+    <div class="rows">
+      {sections.map((s) => (
+        <a class="row dev-row" href={`/developer/${s.id}`}>
+          <h3>{s.title}</h3>
+          <p>{s.lede}<span class="dev-count">{count(s)} pages</span></p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+</Developer>

@@ -1,0 +1,152 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Team" lede="Apps, keys, test devices and beta groups belong to a team. Invite people with a code and give each one a role." current="team">
+</AccountPage>
+
+<script>
+  import { start, api, h, field, form, table, report, list, when, day, param, teamPicker, button } from '../../../scripts/account.js';
+
+  const roles = { owner: 'everything, including owners', admin: 'members, keys, publishing', developer: 'apps and builds', viewer: 'read only' };
+  const root = document.getElementById('acct-root');
+
+  start(root, async (content, me) => {
+    const teams = list((await api('GET', '/v1/teams')).data, 'teams');
+    const chosen = param('team') || teams[0]?.id || '';
+
+    const join = form('Join a team', [
+      field('Invitation code', h('input', { name: 'code', required: true, autocomplete: 'off' })),
+    ], 'Join', async (data, node) => {
+      const done = await api('POST', `/v1/invites/${encodeURIComponent(data.get('code').trim())}/accept`);
+      report(node, done, 'You joined the team.');
+      if (done.ok) location.assign(`/developer/account/team/?team=${encodeURIComponent(done.data.id ?? '')}`);
+    });
+    const create = form('Create a team', [
+      field('Identifier', h('input', { name: 'id', required: true, minlength: 2, maxlength: 40, pattern: '[a-z][a-z0-9-]{1,39}', autocomplete: 'off' }), '2 to 40 bytes. Starts with a lowercase letter, then lowercase letters, digits and dashes. It cannot change.'),
+      field('Name', h('input', { name: 'name', required: true }), 'Shown in the Store as the publisher.'),
+      field('Donation link', h('input', { name: 'donation_url', type: 'url' }), 'Optional. Saved with the team but not currently published by the Store; apps are free.'),
+    ], 'Create', async (data, node) => {
+      const done = await api('POST', '/v1/teams', { id: data.get('id'), name: data.get('name'), donation_url: data.get('donation_url') ?? '' });
+      report(node, done, 'Team created.');
+      if (done.ok) location.assign(`/developer/account/team/?team=${encodeURIComponent(data.get('id'))}`);
+    });
+
+    const receive = form('Receive a team or an app', [
+      field('Transfer code', h('input', { name: 'code', required: true, autocomplete: 'off', spellcheck: 'false' }), 'The present owner gives it to you.'),
+    ], 'Look at it', async (data, node) => {
+      const code = data.get('code').trim();
+      const found = await api('GET', `/v1/transfers/${encodeURIComponent(code)}`);
+      report(node, found, '');
+      if (!found.ok) return;
+      const t = found.data;
+      const whole = !t.app;
+      const own = teams.filter((x) => x.role === 'owner' && x.id !== t.team);
+      const accept = form(whole ? `Take over the team ${t.team_name || t.team}` : `Take over ${t.app}`, [
+        h('p', { class: 'acct-hint' }, `From ${t.from}. Apps: ${(t.apps ?? []).join(', ') || 'none'}. `,
+          t.refused ? `The last name was refused: ${t.refused}.` : 'App identifiers, installs, reviews and statistics stay. You sign the next builds with your own keys.'),
+        whole ? field('Publisher name', h('input', { name: 'name', required: true, maxlength: 80 }), 'Shown in the Store. We check that it is yours.')
+          : field('Your team', h('select', { name: 'team', required: true }, own.map((x) => h('option', { value: x.id }, x.name || x.id)))),
+      ], 'Accept', async (answer, inner) => {
+        const done = await api('POST', `/v1/transfers/${encodeURIComponent(code)}/accept`, whole ? { name: answer.get('name') } : { team: answer.get('team') });
+        report(inner, done, 'Accepted. We review it, and the present owners can still cancel.');
+        if (done.ok) setTimeout(() => location.reload(), 1200);
+      });
+      node.replaceWith(accept);
+    });
+
+    if (!teams.length) {
+      content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Your teams'),
+        h('p', { class: 'acct-empty' }, 'You are not in a team yet. Create one, or join one with a code.'),
+        h('div', { class: 'acct-split' }, create, join, receive)));
+      return;
+    }
+
+    content.append(teamPicker(teams, chosen, (id) => location.assign(`/developer/account/team/?team=${encodeURIComponent(id)}`)));
+    const team = await api('GET', `/v1/teams/${encodeURIComponent(chosen)}`);
+    if (!team.ok) {
+      report(content, team, '');
+      return;
+    }
+    const t = team.data;
+    const mine = t.role;
+    const canManage = mine === 'owner' || mine === 'admin';
+    const path = `/v1/teams/${encodeURIComponent(chosen)}`;
+
+    const roleSelect = (member) => {
+      const select = h('select', { 'aria-label': `Role of ${member.label}` },
+        Object.keys(roles).map((r) => h('option', { value: r, selected: r === member.role }, r)));
+      select.addEventListener('change', async () => {
+        const done = await api('PUT', `${path}/members/${encodeURIComponent(member.sub)}`, { role: select.value });
+        report(content, done, `${member.label} is now ${select.value}.`);
+        if (done.ok) setTimeout(() => location.reload(), 1200);
+      });
+      return select;
+    };
+    const members = list(t.members, 'members');
+    content.append(h('section', { class: 'acct-section' },
+      h('h2', {}, t.name || t.id),
+      h('p', { class: 'acct-hint' }, `Your role: ${mine}. `, t.donation_url ? ['Saved donation link, not currently published by the Store: ', h('a', { href: t.donation_url }, t.donation_url)] : 'No donation link saved.'),
+      table(['Member', 'Role', 'Since', ''], members.map((m) => [
+        m.sub === me.sub ? `${m.label} (you)` : m.label,
+        canManage ? h('span', { class: 'acct-field' }, roleSelect(m)) : m.role,
+        when(m.since),
+        canManage || m.sub === me.sub ? button(m.sub === me.sub ? 'Leave' : 'Remove', async () => {
+          const done = await api('DELETE', `${path}/members/${encodeURIComponent(m.sub)}`);
+          report(content, done, m.sub === me.sub ? 'You left the team.' : `${m.label} removed.`);
+          if (done.ok) location.reload();
+        }) : '',
+      ]), 'No members.')));
+
+    if (canManage) {
+      const invite = form('Invite someone', [
+        field('Role', h('select', { name: 'role' }, Object.entries(roles).filter(([r]) => r !== 'owner').map(([r, d]) => h('option', { value: r }, `${r}: ${d}`)))),
+      ], 'Make an invitation code', async (data, node) => {
+        const done = await api('POST', `${path}/invites`, { role: data.get('role') });
+        report(node, done, '');
+        if (done.ok) {
+          node.querySelector('.acct-result')?.remove();
+          node.append(h('p', { class: 'acct-result acct-ok', role: 'status' }, 'Share this code. It works once, until ', when(done.data.expires), ': ', h('code', {}, done.data.code)));
+        }
+      });
+      content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Invitations'), invite));
+    }
+
+    if (mine === 'owner') {
+      const open = list((await api('GET', `${path}/transfers`)).data, 'transfers');
+      const apps = list((await api('GET', `${path}/apps`)).data, 'apps');
+      const give = form('Hand it to another organization', [
+        field('What', h('select', { name: 'app' }, h('option', { value: '' }, 'The whole team, with every app'), apps.map((a) => h('option', { value: a.id }, `Only ${a.name || a.id}`)))),
+        field('Address of the new organization', h('input', { name: 'organization', required: true, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', placeholder: 'id.company.com' }),
+          'Only somebody of that organization can accept, for example you, once you have a company account.'),
+        h('label', { class: 'acct-check' }, h('input', { type: 'checkbox', name: 'keep', checked: true }), h('span', {}, 'The present members stay, as developers. Leave it off when you sell.')),
+      ], 'Make a transfer code', async (data, node) => {
+        const done = await api('POST', `${path}/transfers`, { organization: data.get('organization').trim(), app: data.get('app'), keep_members: data.get('keep') === 'on' });
+        report(node, done, '');
+        if (done.ok) {
+          node.querySelector('.acct-result')?.remove();
+          node.append(h('p', { class: 'acct-result acct-ok', role: 'status' }, `Give this code to somebody of ${done.data.organization}, before ${day(done.data.expires)}: `, h('code', {}, done.data.code)));
+        }
+      });
+      content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Transfer'),
+        h('p', { class: 'acct-hint' }, 'For a new company, a sale or an app that changes hands. Both sides confirm on a Sinty device, we check the new name, and every owner can cancel until the day it happens.'),
+        open.length ? table(['What', 'To', 'State', ''], open.map((t) => [
+          t.app || 'The whole team', t.organization,
+          t.state === 'accepted' ? `Accepted by ${t.accepted_label}, ${t.reviewed ? `on ${day(t.effective)}` : 'in review'}` : h('span', {}, 'Waiting, code ', h('code', {}, t.code)),
+          button('Cancel', async () => {
+            const done = await api('DELETE', `/v1/transfers/${t.code}`);
+            report(content, done, 'Transfer cancelled.');
+            if (done.ok) setTimeout(() => location.reload(), 1200);
+          }),
+        ]), '') : null, give));
+    }
+
+    const audit = await api('GET', `${path}/audit`);
+    if (audit.ok) {
+      const entries = list(audit.data, 'entries').slice().reverse();
+      content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Activity'),
+        table(['When', 'Who', 'What', 'On'], entries.map((e) => [when(e.at), e.label || e.actor, e.action, e.target]), 'Nothing yet.')));
+    }
+    content.append(h('section', { class: 'acct-section' }, h('h2', {}, 'Other teams'), h('div', { class: 'acct-split' }, create, join, receive)));
+  }, { enrolled: true });
+</script>

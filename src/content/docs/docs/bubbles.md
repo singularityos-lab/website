@@ -44,11 +44,11 @@ always in the same place.
 
 ## For app authors
 
-An app does not build this by hand. It builds on libsingularity's window, which
+An app does not build this by hand. It builds on the window of libsinty, the library Sinty apps are built with, which
 owns the bubble bar, and adds its controls through a small set of calls for icon
 buttons, text and accent pills, labels, menus, and a search field. The app
 chooses whether the bar floats over the content or reserves its space. See
-[libsingularity primitives](/docs/libsingularity/).
+[Components](/developer/design/components/).
 
 ## When decorations are server-side
 

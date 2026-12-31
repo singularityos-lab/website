@@ -1,0 +1,18 @@
+---
+import AccountPage from '../../../components/AccountPage.astro';
+---
+
+<AccountPage title="Contact developer relations" lede="Developer relations, account help and review appeals are not open yet." section="support" nav={false}>
+  <div class="acct-notice acct-warn" role="note">
+    <h2>No contact or appeal route yet</h2>
+    <p>The developer service has no contact endpoint. No review appeal, partnership or hardware support process is published here. Account opening and these channels remain undecided.</p>
+  </div>
+  <section class="acct-section">
+    <h2>Project channels</h2>
+    <div class="rows">
+      <a class="row dev-row" href="/developer/support/forums/"><h3>Forums and trackers</h3><p>Issue channels and the status of a general developer forum.</p></a>
+      <a class="row dev-row" href="/developer/support/report-a-bug/"><h3>Report a bug</h3><p>Issue trackers for Sinty Desktop, libsinty and SIT.</p></a>
+      <a class="row dev-row" href="/developer/support/security/"><h3>Security reports</h3><p>The private SIT advisory channel and the status of a project-wide security contact.</p></a>
+    </div>
+  </section>
+</AccountPage>

@@ -32,7 +32,7 @@ The center groups notifications by app. A single notification shows as one row;
 when an app has sent several, they collapse into a group with a header that shows
 the app's icon, its name, a preview of the latest, and a count. Expand the group
 to read them all, clear a whole group from its header, or clear everything at once.
-When there is nothing left, the center simply says so.
+When there is nothing left, the center says so.
 
 ## Do Not Disturb
 

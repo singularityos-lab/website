@@ -1,0 +1,149 @@
+---
+title: App icons
+description: How a Sinty app icon is drawn, piece by piece, with real icons you can take apart, its grid, light, sizes and motion, and where each file goes.
+sidebar:
+  order: 2
+---
+
+import IconAnatomy from '../../../../components/IconAnatomy.astro';
+import IconMotion from '../../../../components/IconMotion.astro';
+
+An app has two kinds of icon. The **colour icon** stands for the app in the
+dock, the launcher, the Store and its own welcome page. **Symbolic icons** are
+the small one-colour glyphs on buttons and rows. They are made and installed
+differently.
+
+## Take one apart
+
+These are the real layers of four system icons, the same SVG files the compiler
+reads. Pull the slider, choose another icon, or point at a name to find its piece.
+
+<IconAnatomy />
+
+An icon is an object seen from the front, built from back to front out of flat
+SVG layers. Layers that move together share a **piece**: the hammer of the clock
+is one, the blades of the camera are another. Divide the icon by what moves, not
+by color.
+
+## Grid
+
+Turn on **Grid** above and put the icon back together. The pink square is the
+canvas, 236 units a side in all four. The blue one is the `box`: the body of the
+object, without its shadow.
+
+- The box follows the object. A folder is wide and a clock is round: do not
+  stretch them to the same outline.
+- Leave the space around the box free. The shadow needs it.
+- Put the edges of the box on whole units. From 32 pixels up, the compiler moves
+  them to whole pixels, so the outline stays sharp.
+
+## Light and rim
+
+The light comes from above. You draw the materials, such as the grooves of the
+record or the reflections on the lens. You do not draw two things:
+
+| Do not draw | Write in `iride.json` | Why |
+| --- | --- | --- |
+| The bright rim | `rim`, the outline as a path | Its width is set in pixels, so it is still there at 32 |
+| The shadow | `shadow`, with offset, blur, color and opacity | It is computed again for every size |
+
+## Sizes
+
+An `.iride` file has a separate bitmap for each size, drawn from the layers and
+never enlarged. This is one file, at its real sizes:
+
+<IconMotion sizes />
+
+Below 32 pixels small parts turn into noise. For those sizes a layer can name a
+`retouch`: a simpler drawing, or nothing at all.
+
+```json title="iride.json"
+{"layer": "layers/dot.svg", "retouch": [
+  {"up_to": 20},
+  {"up_to": 28, "layer": "layers/dot-small.svg"}
+]}
+```
+
+Up to 20 pixels this dot is not drawn, up to 28 it uses the small drawing, and
+from 32 it is the full one.
+
+## Motion
+
+The icon does what its object does, then it is still. Point at one, or press it.
+These files are played by libiride, the library the desktop uses.
+
+<IconMotion />
+
+- Motion ends on the still icon. Each track says only where a piece starts.
+- It lasts at most one second, and at most half a second in the dock.
+- It never delays what the icon opens.
+- It does not play with **Reduce Motion**, with power saving, or when the person
+  turns **Animated Icons** off.
+
+These are the first swings of the clock's hammer, copied from its source. It
+starts 17 degrees to one side, then each track carries it across:
+
+```json title="iride.json"
+{"piece": "hammer", "origin": [118, 130], "tracks": [
+  {"kind": "rotate", "from": [-17], "at": 250, "duration": 70, "ease": "linear"},
+  {"kind": "rotate", "from": [34], "at": 320, "duration": 80, "ease": "linear"},
+  {"kind": "rotate", "from": [-34], "at": 400, "duration": 80, "ease": "linear"}
+]}
+```
+
+[The article on Iride](/news/iride/) shows the whole family in motion and why the
+format exists. Every field is in the
+[format specification](https://github.com/singularityos-lab/iride/blob/main/SPEC.md).
+
+### Build and play it
+
+```sh
+iride build data/icons/org.example.notes org.example.notes.iride
+iride check org.example.notes.iride
+```
+
+Install the `.iride` next to the SVG of the same name. When an image shows that
+icon, the toolkit finds the file and plays it. To choose the moment yourself, use
+`IconMotionPlayWhenShown(image)`, `IconMotionPlay(image, limitMs, detail, delayMs)`
+and `IconMotionStop(image)`; `IconMotionAnimated(image)` tells whether there is a
+motion at all.
+
+## Install the colour icon
+
+Ship an SVG named after your app ID in the hicolor theme, the fallback theme
+SIT searches whatever the current theme is:
+
+```text
+share/icons/hicolor/scalable/apps/org.example.notes.svg
+```
+
+That is enough for the icon to show everywhere. An SXI app has its SVG icon
+linked into the hicolor theme on install, under `/run/sxi/share/icons`, and is
+found by name. See
+[SXI apps](/docs/os/sxi-apps/#building-an-app-for-sxi).
+
+Use the colour icon wherever an icon is shown large, such as the icon of a
+`WelcomePage` set with `SetIconName`. The toolkit's own pages draw symbolic
+icons at 24 pixels and colour icons at 32 pixels and above; `StatusPage`, and
+the action rows of a `WelcomePage`, show the full-colour version of an icon
+when the theme has one. Below that size use a symbolic icon.
+
+## Symbolic icons
+
+Symbolic icons stay SVG and stay still. Name them with the `-symbolic` suffix,
+which is how SIT recognizes them, and draw them in one colour with no shading:
+SIT recolours them to follow the text colour. Use the icons of the system icon
+theme, named `Singularity`, where one fits. Install your own under
+`share/icons/hicolor/scalable/actions/` or bundle them in the app's resources,
+which SIT counts as part of the hicolor theme.
+
+## Before you ship
+
+- The object stands free, with no rounded square, plate or tile behind it.
+- The light comes from above in every piece.
+- You looked at it at 16, 24, 32 and 48 pixels, on a light and on a dark
+  background.
+- With the motion stopped at any moment, it is still recognizable.
+
+[Icon template](/developer/design/icon-template/) lists the files and where each
+one goes.

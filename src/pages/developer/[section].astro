@@ -1,0 +1,18 @@
+---
+import Developer from '../../layouts/Developer.astro';
+import DevGroup from '../../components/DevGroup.astro';
+import { sections } from '../../data/developer.js';
+
+export function getStaticPaths() {
+  return sections.filter((s) => s.id !== 'account').map((s) => ({ params: { section: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+---
+
+<Developer title={`${s.title} - Sinty OS Developer`} current={s.id}>
+  <section class="hero">
+    <h1>{s.title}</h1>
+    <p class="lede">{s.lede}</p>
+  </section>
+  {s.groups.map((g) => <DevGroup group={g} />)}
+</Developer>

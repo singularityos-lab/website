@@ -29,7 +29,7 @@ technology Android uses), not a single whole-disk passphrase:
   [Hardware security and the TPM](/docs/os/hardware-security/)).
 - The encryption key is wrapped by **two things at once**: your PIN, and the
   machine's hardware security. Both are needed to unlock, which is why the same
-  data will not simply decrypt on another machine even with the right PIN.
+  data will not decrypt on another machine even with the right PIN.
 
 ![The PIN goes to the TPM, which unseals the user key](/tpm-sealing.png)
 
